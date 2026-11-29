@@ -44,12 +44,14 @@ def expanded_catalog():
         x["href"] = x["id"] + "/"
         x["title"] = alias["title"]
         x["kind"] = alias["kind"]
-        x["visibility"] = "archive"
-        x["curation_reason"] = "Restored historical catalog-context alias; preserves an established URL without duplicating a featured publication."
+        x["visibility"] = alias.get("visibility", "archive")
+        x["curation_reason"] = ("Restored to the public catalog by the author." if x["visibility"] != "archive" else "Restored historical catalog-context alias; preserves an established URL without duplicating a featured publication.")
         x["catalog_alias_of"] = canonical_id
         x["archive_path"] = ""
         x["source_file"] = ""
-        x["order"] = 2000 + n
+        x["order"] = alias.get("order", 2000 + n)
+        if alias.get("card_text"):
+            x["card_text"] = alias["card_text"]
         x["classification_note"] = (
             "Historical catalog context restored from the 106-item pre-migration "
             f"publication library. This card shares its verified document with “{canonical['title']}”."
