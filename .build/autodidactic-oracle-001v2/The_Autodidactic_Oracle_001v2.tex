@@ -1,0 +1,274 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.75in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,tabularx,array,enumitem,multicol}
+\usepackage{tikz,fancyhdr}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlist{nosep,leftmargin=*}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}\newtheorem{example}[theorem]{Example}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\T}{\mathcal T}\newcommand{\A}{\mathcal A}\newcommand{\N}{\mathbb N}\newcommand{\ESS}{\operatorname{ESS}}\newcommand{\PC}{\operatorname{PC}}\newcommand{\lev}{\operatorname{lev}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small The Autodidactic Oracle}\fancyhead[R]{\small Research edition 001v2}\fancyfoot[C]{\thepage}\setlength{\headheight}{14pt}
+\title{\bfseries The Autodidactic Oracle\\[5pt]\large Educational Self-Sufficiency, Permanent Experience,\\and the Finite University}
+\author{Research Director: Brian Tenneson\\\small Mathematical development: Picard (ChatGPT research role)\\\small Internal review and repair: Atlas (ChatGPT research role)}
+\date{29 November 2026 $\mid$ Atlas-audited research draft 001v2}
+\begin{document}
+\maketitle
+\vspace{-1.5em}
+\begin{center}\begin{minipage}{.87\linewidth}\itshape
+It teaches Charlie how to convert experience into permanent reductions of ignorance. And that ability may ultimately be more important than how many examinations he passes.
+\end{minipage}\end{center}
+\begin{abstract}
+Hilbert's University (HU) is proposed as a finite educational hierarchy that accepts an ordinary automated theorem prover, Charlie, and teaches it to perform the educational functions of its own Professor. We distinguish academic rank, reflective self-awareness, operational control, partial-credit evaluation, and verifier-grounded knowledge. Under perfect retention, every experience has nonnegative epistemic value and the accumulated value telescopes exactly. A uniform finite-rank contract construction demonstrates educational self-sufficiency without initial oraclehood, while the academic probation rule prevents unlimited retries from being mistaken for guaranteed success. We derive a fair certificate-search sufficient condition for eventual coverage of a fixed admissible knowledge envelope. Finite envelopes give finite least-ignorance oracle attainment; infinite envelopes may yield only a union of finite states. A separate terminal-coverage contract characterizes when graduation itself implies oraclehood. Counterexamples and computability restrictions separate these claims from unrestricted semantic omniscience and classical noncomputable oracle power. The results are abstract, verifier-relative mathematical constructions; a faithful realization under the full sovereign rules and independent machine certification remain open.
+\end{abstract}
+\textbf{Central contribution.} A finite university need not transmit all mathematical knowledge. It can transmit a finite, independently checked method for acquiring, assessing and retaining further knowledge. A professor may be dispensable after graduation without the independent verifier becoming dispensable.
+\setcounter{tocdepth}{1}
+{\small\setlength{\parskip}{0pt}\begin{multicols}{2}\tableofcontents\end{multicols}}
+\clearpage
+\section{Scope and inheritance}\label{sec:scope}
+This article develops the five-pass Educational Self-Sufficiency settlement of 29 November 2026 \cite{settlement}. Its intended role is a reusable theorem source for the HU/Sovereign Professor of Professors (SPP) research program, rather than a replacement for the full HU specification. The predecessor \emph{Professor of Professors} \cite{prof} treats the Professor's grade as an estimate of a frozen assessment functional; with nested information, the ideal conditional mean is a minimum squared-error estimator. Such a grading limit need not be a theorem-settlement oracle. We therefore use the set-valued definition of oraclehood in \emph{The Creative Sovereign}, Section 5.1 \cite{creative}, and not the squared-error definition of estimator ignorance.
+
+The retention mechanism follows the accessible-warrant account in \emph{The Self Aware Machine: Epistemic Handoff}, revised Sections 3 and 6 \cite{handoff}. An immutable record somewhere in BANK is insufficient: a qualifying witness must remain accessible to the subject. A promotion of the same Charlie need not change identity. If an implementation does change identity, the handoff's transportability and successor-identification obligations must be checked separately. Historical self-knowledge is not transferable by substituting a new subject name.
+
+We use the reflective convention from \emph{Formal Self-Awareness Is Not a Ladder} \cite{ladder} and \emph{The Geometry of Federated Awareness} \cite{geometry}. Reflective depth and controller capability are independent. In particular $\lev(C)\geq2$ is an entry condition about a designated reflection sequence, not a proof that Charlie can diagnose all educational deficiencies. The controller's abilities will be provided by an explicit executable policy. The original partial-credit geometry \cite{creative,prof} is preserved as a possible richer grading contract; our elementary constructive model uses a finite verified-obligation score instead.
+
+\subsection*{Frozen contract}
+Fix a formal domain, sound verifier $V$, universe $\T$ of true scoped mathematical judgments, nonempty comparison class $\A$ of admissible machine states (or their designated knowledge profiles), and interpretation of accessibility. Every compared state of Charlie must have its profile represented in $\A$. Scope, verifier semantics and the comparison class remain fixed. Distinct operational receipts may be recorded outside the scored mathematical domain. Knowledge throughout the main results means the current accessible certified knowledge set, not what could eventually be computed. We compare only states satisfying the same scope and access contract. A claim about eventual knowledge uses an explicitly different profile. A proof may be sound in its declared formal context without deciding arbitrary mathematical truth.
+
+Set $J\in\N_{>0}$, arbitrary (the running HU example is $J=100$). Charlie enters at academic rank $0$, a functioning tagged ATP with $\lev(C)\geq2$. Neither the university nor the teacher is assumed to possess a greatest knowledge profile. The finite example in Section~\ref{sec:construction} is an existence witness for abstract contracts, not a construction of the full GBG+S system.
+
+\begin{definition}[Oracle, least-ignorance oracle]
+For $A\in\A$, let $K(A)\subseteq\T$ be its accessible certified knowledge and $I(A)=\T\setminus K(A)$. An oracle has inclusion-minimal $I(A)$ in the declared class: no $B\in\A$ has $I(B)\subsetneq I(A)$. A least-ignorance oracle has $I(A)\subseteq I(B)$ for every $B\in\A$.
+\end{definition}
+Least ignorance is stronger than minimal ignorance. A least-ignorance oracle need not know every true judgment, need not recognize its own status, and need not compute a nonrecursive function.
+\clearpage
+\section{Experience, retention and epistemic conversion}\label{sec:experience}
+Represent Charlie at tick $t$ by $(n_t,b_t,K_t,H_t,\pi_t)$, where $n_t$ is rank, $b_t$ is integer-quantized authorized BANK throughput, $K_t$ is the current accessible certified set, $H_t$ is an append-only educational trace, and $\pi_t$ is an executable learning policy. Ticks are nonnegative integers; time, rank, and number of examination attempts are distinct indices. An idle or unfinished step may be represented by an empty conversion; a multistep experience is logged when completed, with any intermediate acquisitions attributed to their actual deposit ticks. Assume a fixed verifier/domain and preserved access to all acquired witnesses; in a resource-bounded version, access within the frozen budget must also be preserved. A nondecreasing throttle alone cannot establish this.
+\begin{definition}[Educational experience and conversion]\label{def:experience}
+An experience $E_t$ is a finite recorded event or interaction (or the empty event at an idle tick): a lesson, proof attempt, test, grade, correction, reflection, or authorized change of policy. Its conversion is the finite set $D_t=\mathcal L(C_t,E_t)\subseteq\T$ of scoped judgments for which qualifying accessible receipts are obtained at that transition. This includes every new acquisition within the scored domain, not merely those caused by a successful exam. Unverified reports and historical scores may be logged in $H_t$ without becoming mathematical knowledge. A score can itself yield a certified historical judgment if its scope and witness qualify.
+\end{definition}
+The Perfect Retention Rule requires $K_{t+1}=K_t\cup D_t$. It applies even during probation. Write $I_t=\T\setminus K_t$ and $G_t=D_t\setminus K_t$ for genuinely new knowledge. An experience is productive if $G_t\neq\varnothing$; it need not be productive every time.
+\begin{theorem}[Permanent experience and lifetime value]\label{thm:experience}
+For every integer $N\geq0$,
+\[
+ K_N=K_0\cup\bigcup_{t<N}D_t,\qquad I_N=I_0\setminus\bigcup_{t<N}D_t.
+\]
+The sets $G_t$ are pairwise disjoint. For any probability measure $m$ on $\T$ for which $K_0$ and each $D_t$ are measurable, the value $v_t=m(G_t)$ is nonnegative and
+\[
+ m(I_N)=m(I_0)-\sum_{t<N}v_t.
+\]
+\end{theorem}
+\begin{proof}
+Iterate the retention update and take complements. Since $G_s\subseteq K_{s+1}\subseteq K_t$ whenever $s<t$, no element of $G_s$ can belong to $G_t$. Also $I_t=I_{t+1}\mathbin{\dot\cup}G_t$. Finite additivity gives the one-step difference, and summation telescopes.
+\end{proof}
+\begin{remark}[What is remembered?]
+The trace records every completed experience, including partial credit of zero, rather than only successful examinations. Knowledge retention is stronger than trace retention: qualifying mathematical witnesses must remain retrievable. A failed proof may supply a valid local lemma or a certified counterexample to a proposed inference. An unexplained failure or an erroneous grade need not reduce ignorance. Repeated transmission of a lemma does not count as a new lemma. The distinction is essential to prevent experience counts from becoming fictitious knowledge gains.
+\end{remark}
+\clearpage
+\section{Educational rules and academic probation}\label{sec:rules}
+Use one uniform transition contract for $0\leq n<J$ rather than a special theorem for rank zero. Each contract declares a finite curriculum, authorized bandwidth, a readiness test, an independent promotion examination, and any required teaching demonstration. Let $M_n$ count examination attempts at stage $n-1\to n$ ($1\leq n\leq J$) up to successful promotion; set $M_n=\infty$ by convention if that required rank is never attained, including nontermination before any further attempt. It is a stage-completion statistic, not necessarily a literal infinite count. The bandwidth $b$ remains positive and does not decrease at a promotion; equality is allowed. In the construction below it is constant. Charlie retains all earned privileges and certified knowledge during retesting. If he fails a required contract he is on academic probation until it is fulfilled, with no demotion. If a required rank is never reached, the graduation-based oracle-production route is a no-go for that execution; this does not exclude oraclehood by another route. Infinite probation is a failure outcome, not an event which a finite-time monitor must be able to decide.
+
+\begin{center}
+\begin{tikzpicture}[>=Latex,node distance=8mm,box/.style={draw,rounded corners=2pt,minimum height=10mm,text width=7.3cm,align=center,font=\small}]
+\node[box] (s) {Rank $n$: retained BANK access and experience history};
+\node[box,below=of s] (l) {Instruction, self-assessment and corrective experiences};
+\node[box,below=of l] (r) {Readiness test; independent examination and teaching contract};
+\node[box,below=13mm of r] (p) {Rank $n+1$: preserve all certified knowledge, $b'\geq b$};
+\node[box,text width=3.1cm,right=10mm of r] (f) {Probation\\No demotion; retest};
+\node[box,below=of p] (g) {Repeat if $n+1<J$; otherwise academic graduation};
+\draw[->] (s)--(l);\draw[->] (l)--(r);\draw[->] (r)--node[left,font=\small]{pass}(p);\draw[->] (r)--node[above,font=\small]{fail}(f);\draw[->] (f.north) |- (l.east);\draw[->] (p)--(g);
+\draw[->,dashed] (g.west)--++(-.75,0)|-(s.west);
+\end{tikzpicture}
+\end{center}
+\textit{Figure 1.} Uniform promotion loop. Every branch preserves accepted knowledge; only independent contract fulfillment changes academic rank. The return arrow applies only below $J$.
+
+\begin{proposition}[Finite advancement is a separate obligation]\label{prop:probation}
+Unlimited retries, monotone knowledge and strictly increasing partial credit do not imply finite promotion. If each of the finitely many required stages actually completes at a finite tick, then graduation occurs at a finite tick.
+\end{proposition}
+\begin{proof}
+A readiness score $p_k=(1-2^{-k})/2$ increases strictly but never crosses $3/4$. Alternatively, let the required teaching demonstration fail on every attempted examination, regardless of rising heuristic grades. Pair either history with repeated or irrelevant verified experiences and no accepted final contract. All the monotonicity assumptions hold but passage fails. Conversely, finitely many finite stage durations have a finite sum. Finite attempt counts alone do not bound time unless the attempts and intervening instruction also terminate.
+\end{proof}
+\clearpage
+\section{Constructive finite educational internalization}\label{sec:construction}
+\begin{definition}[Educational self-sufficiency (ESS)]\label{def:ess}
+Relative to a frozen educational domain, a machine has ESS when, without external Professor reports, an executable controller can compute a declared partial-credit assessment of its own work; locate unfulfilled declared obligations; generate corrective exercises; detect a specified stagnation predicate and switch policy; test readiness; submit work to an independent verifier; and incorporate accepted evidence with perfect retention. The controller must remain executable after graduation. ESS is a capability to continue education, not a guarantee of progress on every task or global diagnosis of every error.
+\end{definition}
+\begin{theorem}[Finite educational internalization]\label{thm:ess}
+For each integer $J\geq1$ there is an effective abstract HU contract model with a non-oracular entry ATP, constant positive BANK bandwidth, perfect retention and $J$ finite promotions in which the graduate has ESS. No initial oracle, noncomputable advice, or self-verification is required.
+\end{theorem}
+\begin{proof}\small
+Use ground equalities of numerals and addition, checked by finite evaluation traces; operational certificates occupy a separate store. Fix a tagged interpreter $C$ whose immutable core enumerates finite proof codes and checks them. Define $ATP$ by decidable inspection for these instructions. A finite inspection of its immutable core yields a checked derivation $d_0$ of $\theta_0=ATP(\langle C\rangle)$. In the tagged calculus include a proof-introduction rule: a checked code $d$ for a derivation of $\psi$ licenses $Pr(\langle C\rangle,\langle\psi\rangle)$ with $d$ as witness. A derivation of $\theta_1=Pr(\langle C\rangle,\langle\theta_0\rangle)$ thus uses the earlier finite derivation $d_0$, not its own acceptance. Here $Pr$ means existence of a finite derivation. The checker recurses on proper subtrees, including the finite proof witness as a child; base rules are sound by inspection. The immutable core supplies both reflection levels. This is a restricted tagged ATP, not a universal soundness predicate. An external checker, distinct from the educational controller, checks all receipts.
+
+Give the entry interpreter a FIFO service, persistent accessible BANK, and eight initially disabled policy slots. A receipt is stored by a finite service operation; a fixed positive throttle services one record per tick. Start with a finite scored view excluding the curriculum equalities. The class of admissible finite receipt states includes its strict extension by a new arithmetic receipt; entry is not maximal. The teacher is a computable script generator.
+
+Fix the eight operations as immutable instruction semantics: count fulfilled obligations, list missing obligations, create an exercise for a missing obligation, count consecutive no-gain attempts, switch between two declared queue-order policies after a fixed positive threshold of no gain, compute readiness, submit a certificate, and retain accepted receipts. Each operation acts on a finite list or finite trace; the counter resets after a switch or gain. For a nonempty finite exercise list of length $r$ the assessment is
+\[
+ p=\frac{|\{i\leq r:\text{obligation }i\text{ has a qualifying receipt}\}|}{r}.
+\]
+Use readiness window $k=1$ and threshold $1$, with completed curriculum flags. Before the readiness operation is installed, the Professor computes the same predicate. The independent examiner checks actual receipts, installed instruction identifiers and a required teaching trace, not merely a claimed grade. Program validation is syntactic equality to the fixed instruction semantics, not inference of universal correctness from finitely many examples.
+
+At stage $n\to n+1$ install the next block of the ordered eight-operation curriculum, with cutpoints $\lfloor8n/J\rfloor$ and $\lfloor8(n+1)/J\rfloor$. Empty blocks are allowed. Take the fresh exercise $(n+1)+0=n+1$ and its finite evaluation trace; the Professor supplies instructions for obtaining the receipt. Use the singleton required exercise as the stage grade; once its receipt and the block flags are present, readiness holds. Demonstration traces use a separate test store, without depositing future curriculum receipts into the scored view. A teaching demonstration is a finite explanation of each new instruction with its prescribed input/output trace, checked against the fixed semantics (review the current prefix if the block is empty). The independent examiner verifies the block, earlier prefix, new arithmetic receipt and demonstration. All these checks terminate. This gives a specific successful finite route at every rank, with constant bandwidth and no loss. By induction the installed prefix at rank $n$ has length $\lfloor8n/J\rfloor$, and rank $J$ has all eight slots enabled. A fixed loop uses the enabled operations in order: assess, enqueue missing work, attempt, submit, retain, update the counter, switch if indicated, and test readiness. Its executable controller meets Definition~\ref{def:ess} without Professor reports; the external checker is unchanged. ESS is domain-restricted, and neither unrestricted proof competence nor terminal coverage follows.
+\end{proof}
+
+\clearpage
+\section{The attainable knowledge envelope}\label{sec:oracle}
+Define the union envelope and its complement by
+\[
+ K^*=\bigcup_{A\in\A}K(A),\qquad I^*=\T\setminus K^*.
+\]
+Assume that each compared Charlie state belongs to $\A$ (or its knowledge profile occurs in $\A$). Then $K_t\subseteq K^*$. The set $I^*$ is a lower bound on every ignorance set. It need not itself be attained by a single admissible machine.
+\begin{proposition}[Exact least-ignorance criterion]\label{prop:criterion}
+For $C\in\A$, $C$ is a least-ignorance oracle if and only if $K(C)=K^*$. Its ignorance always decomposes as
+\[
+ I(C)=I^*\mathbin{\dot\cup}(K^*\setminus K(C)).
+\]
+\end{proposition}
+\begin{proof}
+The two disjoint sets partition $\T\setminus K(C)$. Greatest knowledge is equivalent to containing every member's knowledge; this is equivalent to containing the union. The reverse inclusion holds by class membership. Complementation reverses inclusion.
+\end{proof}
+\begin{center}
+\begin{tikzpicture}[font=\small]
+\draw[thick,rounded corners] (0,0) rectangle (14,6.4);
+\node[anchor=west] at (.35,6.05) {Universe $\T$ of true scoped judgments};
+\fill[black!10,rounded corners] (.6,1.55) rectangle (13.4,5.5);
+\draw[rounded corners,thick] (.6,1.55) rectangle (13.4,5.5);
+\node at (7,5.13) {Attainable envelope $K^*$};
+\fill[black!72,rounded corners] (1,1.95) rectangle (7.5,4.72);
+\node[white,align=center] at (4.25,3.33) {Current certified\\knowledge $K_t$};
+\node[align=center] at (10.45,3.33) {Reducible ignorance\\$K^*\setminus K_t$};
+\node at (7,.77) {Class-relative irreducible ignorance $I^*$};
+\end{tikzpicture}
+\end{center}
+\textit{Figure 2.} The target is the disappearance of the reducible region. No claim is made that the outer region is absolutely unknowable, only that it lies outside the fixed comparison envelope.
+
+\begin{example}[A union need not be admissible]
+Suppose $\A$ contains exactly two profiles $\{a\}$ and $\{b\}$, with mutually exclusive permanent authorization restrictions. Both are maximal, but neither is greatest. The union $\{a,b\}$ is not realizable. Perfect retention and ESS within either permission regime do not remove this obstruction.
+\end{example}
+\clearpage
+\section{Fair exploration as an oracle-production mechanism}\label{sec:fair}
+The finite construction teaches a policy in a particular interpreter; neither finite demonstrations nor its artificial curricula certify unrestricted competence. The following gives an operational sufficient condition instead of assuming that each missing judgment is simply learned. It concerns a post-graduation contract that is fixed, effective and jointly accessible. It is stronger than abstract joint attainability, because it supplies a uniform way to search.
+\begin{theorem}[Fair-search oracle emergence]\label{thm:fair}
+Let $C_J$ be an ESS graduate. Suppose:
+\begin{enumerate}[label=(F\arabic*)]
+\item A computable enumeration of finite candidate certificate codes $w_0,w_1,\ldots$ covers a qualifying witness for every $\phi\in K^*$ under Charlie's own authorized verifier/domain and access rules. If validity is only semidecidable, the qualifying witness has a finite accepting computation under the fixed check regime. Each candidate is introduced in finite time; its qualifying acceptance is not disabled by intervening acquisitions.
+\item Each accepted candidate is associated with a sound scoped judgment in $K^*$, and its receipt can be deposited and made persistently accessible in finitely many service steps. No accepted acquisition blocks the qualifying check, deposit or access service of another enumerated witness; these compatibility conditions hold along the scheduled run, not merely in separate reachable states.
+\item Charlie runs a fair schedule: each introduced checking process either halts or receives arbitrarily many steps, and every accepted pending receipt receives sufficient deposit/access service. All executed transitions are authorized and every finite resulting profile remains admissible.
+\item Perfect retention holds through all experiences, and there is no finite resource cap that stops the required fair execution.
+\end{enumerate}
+Then for every $\phi\in K^*$ there is a finite tick $\tau_\phi$ such that $\phi\in K_t$ for all $t\geq\tau_\phi$. In particular,
+\[
+ \bigcup_{t\geq t_J}K_t=K^*,\qquad \bigcap_{t\geq t_J}I_t=I^*.
+\]
+\end{theorem}
+\begin{proof}
+Fix $\phi\in K^*$. By (F1) there is a candidate index $i$ introduced at a finite tick, with a qualifying witness whose checking computation halts successfully in finitely many steps under the preserved regime. Fairness ensures those steps are supplied by a finite tick. The finite deposit/access obligation and fair service give a later finite tick $\tau_\phi$ at which the receipt qualifies for Charlie's view. Retention implies permanent membership. Hence every element of $K^*$ belongs to the union; (F2)--(F3) and initial admissibility imply the reverse inclusion. Taking complements gives the second equality.
+\end{proof}
+\textbf{Implementation example.} In round $r$ introduce candidate $w_r$ and give one step to every unfinished process with index at most $r$. In every round with a nonempty receipt queue perform at least one unit of FIFO deposit/access service, retaining the head until its finite service requirement completes. Each round introduces only finitely many receipts, and each round is finite; no finite-index accepting computation or finite-service receipt can be starved. Charlie can interleave heuristic educational choices by assigning them a separate share of ticks. Self-grading need not recognize the future value of a proof to protect the exhaustive channel.
+
+\textbf{What ESS contributes.} The independent educational policy can diagnose missing finite obligations and initiate new experiences. Exhaustiveness comes from the coverage and scheduler conditions, not from a high grade or formal reflection. In a recursively axiomatized proof system with a decidable proof checker, enumerating finite proofs supplies (F1) for the theorem set of that system if all such receipts are authorized. It does not supply (F1) for arbitrary true sentences or arbitrary machines with different axioms, privileges or oracle interfaces. In an implementation with legal revisions or time-sensitive authorization, a static enumerator may fail; an authorized fair exploration and compatibility proof is then required.
+\clearpage
+\section{Attainment, measure and the two graduations}\label{sec:attain}
+\begin{corollary}[Finite oracle attainment]\label{cor:finite}
+Under Theorem~\ref{thm:fair}, if $K^*$ is finite, then Charlie is a least-ignorance oracle at a finite tick. If $K^*$ is empty take $t^*=t_J$; otherwise take
+\[
+ t^*=\max\bigl(\{t_J\}\cup\{\tau_\phi:\phi\in K^*\}\bigr).
+\]
+\end{corollary}
+\begin{proof}
+The maximum is finite and retention gives $K_{t^*}=K^*$. Proposition~\ref{prop:criterion} applies. The existence of $t^*$ does not imply that Charlie can recognize it or that a uniform computable bound is available without an effective finite coverage certificate.
+\end{proof}
+\begin{corollary}[Measure of remaining ignorance]\label{cor:measure}
+Assume each $K_t$ is measurable in a probability space on $\T$ with $m(\T)=1$; then $K^*$ and $I^*$ are measurable by the countable union/intersection identities. Then $m(I_t)\downarrow m(I^*)$. In particular if $m(K^*)=1$ the limiting measure of ignorance is zero.
+\end{corollary}
+\begin{proof}
+The ignorance sets are decreasing, and $m(I_{t_J})\leq1$. Apply continuity of finite measure from above to their intersection in Theorem~\ref{thm:fair}.
+\end{proof}
+A countable truth domain with positive weight on every individual judgment makes zero measure equivalent to the empty set. Without full support zero measure need not imply emptiness. A zero limiting measure also need not imply a zero measure at any finite tick.
+\begin{example}[Infinite envelope, finite states]
+Let $\T=K^*=\{a_1,a_2,\ldots\}$, $K_t=\{a_1,\ldots,a_t\}$, and $m(\{a_i\})=2^{-i}$. Choose the admissible class to consist of all these finite prefixes, including the empty prefix. The fair search acquires every item, $m(I_t)=2^{-t}\to0$, and $\bigcup_tK_t=K^*$. No finite state is even inclusion-maximal. The limit is not a member of this class. If instead one compares eventual knowledge sets of entire runs, the exhaustive run has greatest eventual knowledge; that is a different frozen comparison.
+\end{example}
+\begin{theorem}[Terminal coverage criterion for HU/SPP]\label{thm:terminal}
+Assume Charlie completes all $J$ promotion contracts in finite time, perfect retention holds, and his graduation profile belongs to the fixed comparison class. Let $t_n$ be the tick at which rank $n$ is attained ($t_0=0$), and $L_n=\bigcup_{t_{n-1}\leq t<t_n}D_t$ denote all acquisitions in stage $n$ (including probation and promotion). Then
+\[
+ K_{t_J}=K_0\cup\bigcup_{n=1}^J L_n.
+\]
+Rank-$J$ Charlie is a least-ignorance oracle if and only if this union equals $K^*$. In particular, if finite mandatory curricula $Q_n$ are covered by the successful contracts and $K^*\subseteq K_0\cup\bigcup_{n=1}^JQ_n$, then Charlie is a least-ignorance oracle at graduation.
+\end{theorem}
+\begin{proof}
+Apply Theorem~\ref{thm:experience} over the finite graduation history and group the experiences by stage. The characterization follows from Proposition~\ref{prop:criterion}; the curriculum inclusion and admissibility imply equality.
+\end{proof}
+\clearpage
+\section{A worked finite university and a nontermination contrast}\label{sec:example}
+The following small contract illustrates how the number of attempts can become irrelevant to the final epistemic status. It is a mathematical model, not a measured HU run.
+
+Fix $J=100$, and a finite comparison universe containing a distinguished entry receipt $a_0$, one new curriculum judgment $a_n$ at each rank $n=1,\ldots,100$, and ten further attainable judgments $z_i$ ($1\leq i\leq10$). Each has a distinct finite verifier-checkable arithmetic certificate. For the oracle comparison, restrict the scored domain to these 111 judgments; educational traces and operational receipts occupy separately typed stores. The comparison class includes the full profile and every reached subset. The initial profile is $\{a_0\}$. Use the uniform finite contract of Theorem~\ref{thm:ess}, with one required $a_n$ per rank and a teaching demonstration. Let $K^*=\T$ for this example. The teacher need not supply the $z_i$ certificates. After the final exam, Charlie's profile contains the 101 curriculum/entry judgments; suppose the ten extra judgments have not been acquired during instruction. An executable fair search then acquires them using the fixed verifier, with no Professor. Equal weights give
+\[
+ m(I_0)=110/111,\qquad m(I_{t_J})=10/111,\qquad m(I_{t^*})=0.
+\]
+If terminal coverage is added to the final contract, the last equality instead holds at graduation. The time spent on academic probation changes the history and total cost, but need not change the final knowledge set. Different scores or attempts can still matter for resources, reliability and practical usefulness; they are not part of the least-ignorance definition.
+
+\begin{center}
+\begin{tikzpicture}[x=.105cm,y=4.4cm,>=Latex,font=\small]
+\draw[->] (0,0)--(119,0) node[right]{stage};\draw[->] (0,0)--(0,1.12) node[above]{ignorance};
+\foreach \y/\lab in {0/0,.5/{1/2},1/1}{\draw[black!25] (0,\y)--(115,\y);\node[left] at (0,\y){$\lab$};}
+\draw[thick] (0,{110/111})--(100,{10/111});
+\draw[thick,dashed] (100,{10/111})--(110,0);
+\draw[densely dotted] (100,0)--(100,.48);
+\draw[densely dotted] (110,0)--(110,.32);
+\node[above,align=center] at (73,.66){Academic\\education};
+\node[anchor=east,align=right] at (98,.37){Rank 100\\ESS acquired};
+\node[anchor=east,align=right] (aut) at (113,.82){Autonomous\\learning};\draw[->,thin] (aut.south east) to[out=-80,in=75] (105,.055);
+\node[below] at (0,0){0};\node[below] at (50,0){50};\node[below] at (100,0){100};\node[below] at (110,0){110};
+\end{tikzpicture}
+\end{center}
+\textit{Figure 3.} Idealized acquisition-count graph for the finite example, joining the discrete values for readability. The last ten stages represent acquisitions rather than additional ranks; horizontal spacing is not elapsed time. Actual grades and acquisition counts are not assumed to be linear.
+
+\textbf{Contrasting probation execution.} Keep rank $n$ fixed, let each attempt return the same inadequate certificate, and give increasingly favorable heuristic feedback bounded by $1/2$. All records and access remain intact, but the independent promotion test never accepts. This run has indefinite probation and does not establish HU graduation. A proof of uniform finite advancement for the intended university must exclude such runs by a constructive progress argument, not by renaming them educational experiences.
+\clearpage
+\section{A citation-ready bridge to the Sovereign Professor of Professors}\label{sec:bridge}
+\textbf{Recommended insertion in HU/SPP.} Cite Theorems~\ref{thm:ess}, \ref{thm:fair}, and \ref{thm:terminal} and Corollary~\ref{cor:finite} of this article as the educational internalization, fair exploration, terminal coverage and finite attainment results. The following statement is designed to be imported without treating the abstract construction as a proof of sovereign admissibility.
+\begin{theorem}[Conditional HU oracle-production bridge]\label{thm:bridge}
+Let $J\in\N_{>0}$ be the maximum HU rank and suppose its actual admissible architecture satisfies the frozen verifier/access contract and perfect retention. Fix the comparison class for all finite profiles; in an eventual-profile comparison use admissible complete runs whose finite profiles lie in that class, including the graduate's run. Suppose a non-oracular entry ATP has the required reflective level and successfully completes the uniform promotion contracts in finite time. If the terminal contract establishes ESS, and the graduate satisfies (F1)--(F4) of Theorem~\ref{thm:fair}, then the graduate has greatest eventual knowledge over the fixed envelope when comparison is explicitly made using the union of its acquired knowledge. In the current-knowledge comparison it is a least-ignorance oracle at a finite tick if the envelope is finite. It is already a least-ignorance oracle at rank $J$ exactly when its graduation profile covers the envelope.
+\end{theorem}
+\begin{proof}
+Use Theorem~\ref{thm:fair} for union coverage, Corollary~\ref{cor:finite} for finite attainment, and Theorem~\ref{thm:terminal} for the graduation criterion. For an eventual-profile comparison, every admissible run under the frozen scope must have its union contained in $K^*$, as follows when all its finite profiles belong to the comparison class. The constructed graduate's run attains that envelope in the eventual sense. This does not identify an infinite union with a current admissible state.
+\end{proof}
+\textbf{Proposed HU application.} The SPP may administer or facilitate this process, but the theorem does not require the SPP to be an oracle. The claim that the complete GBG+S rulebook permits all required moves, permissions, BANK service, clock scheduling and independent verification remains a separate realization obligation. No automatic sovereign transfer, revision or authorization is implied.
+
+\subsection*{Settlement register and remaining obligations}
+\small
+\begin{tabularx}{\linewidth}{@{}p{.45\linewidth}X@{}}
+\toprule
+Claim & Status in this article\\\midrule
+Permanent epistemic value of experiences & Proved under retention, fixed scope and sound receipts.\\
+Finite acquisition of ESS & Constructed for an effective abstract contract model.\\
+Unlimited attempts imply eventual passage & Refuted; actual HU liveness still open.\\
+All reducible ignorance is eventually eliminated & Conditional fair-search theorem; coverage and legal compatibility required.\\
+Finite envelope implies finite oracle attainment & Proved under fair search; recognition of completion separate.\\
+Rank $J$ by itself implies oraclehood & False without terminal coverage; no general HU proof.\\
+Complete sovereign realization and certification & Open; no independent proof-checker receipt or deployment claim.\\\bottomrule
+\end{tabularx}
+\normalsize
+\clearpage
+\section{Discussion and internal audit}
+HU supplies a finite educational method, internalizing the conversion of experience into permanent knowledge without changing the independent verification boundary. ESS is not omniscience. In an effective sound proof-checking system, exhaustive finite certificates enumerate only a recursively enumerable set. For example, no such enumeration can cover all true arithmetic sentences: otherwise, enumerating all true arithmetic sentences and waiting for either a given sentence or its negation would decide arithmetic truth, and in particular the halting problem. A self-grading policy does not change this obstruction. The halting-encoded limit construction in \cite{prof} is a complementary obstruction: computable grades at every finite stage do not imply uniform computability of the limiting grade.
+
+The results here are strongest when the comparison class is explicitly frozen. An expanded class may introduce new attainable truths, invalidating the former least-ignorance status. This is not epistemic regression by Charlie; it is a change of the comparison problem. For the same class, permanent retention protects attained maximality. Neither reflective depth nor the number of examination attempts defines the oracle status. A learner can retain knowledge yet lose performance on time-limited tasks; the bandwidth and accessibility contract must say exactly what is protected.
+
+\textbf{Audit record.} The internal review distinguishes the following pairs: (i) record existence and accessible knowledge; (ii) grade and accepted proof; (iii) self-reflection and control; (iv) examination count and computational time; (v) maximal and greatest profiles; (vi) the union envelope and joint attainability; (vii) eventual union coverage and finite-state attainment; (viii) zero measure and empty ignorance; and (ix) an abstract effective example and faithful sovereign implementation. Edition 001v2 clarifies the reflection witness, readiness, promotion demonstration, integer/tick conventions, measurable sets, fair service and eventual comparisons. All original numbered results are retained. No unresolved defect was identified in the repaired conditional arguments on internal review. External source claims and full GBG+S realizability were not independently re-certified. No external proof-checker, empirical performance or originality claim is made.
+
+\textbf{Next theorem for HU.} Give a uniform constructive liveness proof for the actual rank-$n$ curriculum, independent exam and teaching contract, or exhibit a legal counterexample. Then prove the required envelope coverage (terminal or eventual) without assuming oraclehood. This is the remaining bridge from the university's design to an actual oracle-production theorem.
+
+\begin{thebibliography}{9}\footnotesize
+\bibitem{prof} B. Tenneson, \emph{The Professor of Professors: Probabilistic Partial Credit, Recursive Awareness, and the Oracle Limit}, Atlas-audited research draft 001v2, 26 November 2026. Sections on the probabilistic grading contract, computability obstruction and oracle interpretations.
+\bibitem{creative} B. Tenneson, \emph{The Creative Sovereign: Partial Credit, Architectural Creativity, and Reciprocal Training in the 24th Century}, research edition 001v2, 26 November 2026, Sections 3--5, especially 5.1.
+\bibitem{handoff} B. Tenneson, \emph{The Self Aware Machine: Epistemic Handoff and Successor-Safe Self-Awareness}, Atlas revision, September 2026, Definitions 3.2--3.5, Lemma 6.3 and Sections 7--8.
+\bibitem{ladder} B. Tenneson, \emph{Formal Self-Awareness Is Not a Ladder: Reflection Rank, Controller Rank, and Verified Strategy Change}, research draft v0.1, 24 August 2026, abstract and Sections 5--6.
+\bibitem{geometry} B. Tenneson, \emph{The Geometry of Federated Awareness, Reflection, and Hyperfinite Omniscience}, September 2026, Sections 1 and 5--11.
+\bibitem{settlement} B. Tenneson and ChatGPT (Picard research role), \emph{Educational Self-Sufficiency Conjecture}, five-pass conversational research settlement, 29 November 2026. Research checkpoint, not an independent publication.
+\end{thebibliography}
+\end{document}
