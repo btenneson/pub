@@ -1,0 +1,255 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.8in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,array,tabularx,enumitem}
+\usepackage{pgfplots,tikz,fancyhdr}
+\usetikzlibrary{arrows.meta,positioning}
+\pgfplotsset{compat=1.18}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlist{nosep,leftmargin=*}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\A}{\mathcal A}\newcommand{\K}{\mathcal K}\newcommand{\I}{\mathcal I}
+\newcommand{\dd}{\,\mathrm d}
+\pagestyle{fancy}\fancyhf{}\lhead{The Mathematics of Machine Education}\rhead{Atlas-audited edition 001v2}\cfoot{\thepage}
+\setlength{\headheight}{14pt}
+\begin{document}
+\thispagestyle{empty}
+\begin{center}
+{\LARGE\bfseries The Mathematics of Machine Education}\par\vspace{5pt}
+{\large Lesson Accumulation, Bandwidth Exposure, and Educational Investment in Automated Theorem Provers}\par\vspace{12pt}
+Research Director: Brian Tenneson\\
+Mathematical development: Picard (ChatGPT research role)\\
+Internal mathematical review: Atlas (ChatGPT research role)\\
+29 November 2026 $\cdot$ Atlas-audited edition 001v2
+\end{center}
+\begin{quote}\itshape
+It teaches Charlie how to convert experience into permanent reductions of ignorance.
+\end{quote}
+\begin{abstract}
+We recast the author's base-two repeated-input mathematics as an educational model for one-to-one instruction between automated theorem provers (ATPs). Instruction increases effective knowledge-access throughput; between lessons, the temporary component of throughput can decay without deleting any certified mathematics. A first-order balance law yields exact finite-window responses, repeated-lesson peaks and troughs, a finite saturation criterion and cumulative area formulas. The area under a bandwidth curve measures potential lemma transmissions; distinct certified acquisitions and their epistemic value are separately accounted. The model extends to unequal teachers and lesson kernels, discrete computational ticks, continuous instruction, general autonomous decay and multi-coordinate educational states. A resource-allocation layer distinguishes productive exposure from expensive repetition, and a test-readiness rule separates stabilization of a teaching regimen from certified academic advancement. The mathematics is conditional on declared operational and measurement contracts, not a claim that ATPs empirically follow exponential learning laws. The resulting framework supports, but does not settle, the oracle-production program of Hilbert's University.
+\end{abstract}
+\textbf{Principal distinction.} A professor can stimulate a student's ability to retrieve and use knowledge without changing the student's verifier. Certified facts are retained. Only the temporary service capacity is allowed to dissipate.
+{\small\setlength{\parskip}{0pt}\tableofcontents}
+\clearpage
+\section{A bandwidth-consuming educational relationship}
+Let $P$ be a professor ATP and $C$ its student. The teacher selects a finite sequence of scoped mathematical judgments, proof certificates, corrections and exercises. A protected interface conveys records to the student under an authorized throughput limit. In a minimal implementation the professor sends a canonical judgment, certificate and dependencies; Charlie queues it, checks the certificate through the independent verifier, and deposits accepted receipts in accessible BANK. Duplicate receipts are logged rather than counted as new knowledge. A verifier independent of the student's own scoring controller checks each certificate before admission. No teacher or student grade substitutes for this check. We freeze the formal scope, verifier, record identity convention and accessibility policy.
+
+\begin{center}
+\begin{tikzpicture}[node distance=11mm, every node/.style={font=\small},box/.style={draw,rounded corners,minimum height=15mm,text width=34mm,align=center},>=Latex]
+\node[box] (p) {Professor ATP\\selects lesson};
+\node[box,right=of p] (b) {Bandwidth gate\\charged transfer};
+\node[box,right=of b] (v) {Independent verifier\\accept or reject};
+\node[box,below=of v] (k) {Accessible BANK\\certified records};
+\node[box,left=of k] (c) {Charlie\\self-assessment};
+\node[box,left=of c] (h) {Experience log\\feedback, attempts};
+\draw[->] (p)--(b);\draw[->] (b)--(v);\draw[->] (v)--node[right,font=\scriptsize]{accept} (k);\draw[->] (k)--(c);\draw[->] (c)--(h);\draw[->] (h)--(p);
+\end{tikzpicture}
+\end{center}
+\textbf{Figure 1.} The one-to-one lesson circuit. Rejected attempts may be recorded in the experience log, while only qualifying receipts enter the student's certified knowledge.
+
+\begin{definition}[Three educational quantities]
+Let $K_C(t)$ be Charlie's set of accessible certified judgments, $B(t)$ his potential throughput (lemma records per tick), and $F(t)$ the actual completed transfer rate. Require $0\le F(t)\le B(t)\le b_{\rm auth}(t)$, the authorized service cap. Counts refer to canonical record identifiers; the first acquisition of a distinct judgment is a separate event. For a finite observation interval define
+\[\A(T)=\int_0^T B(t)\dd t,\qquad X(T)=\int_0^T F(t)\dd t.\]
+$\A$ is capacity exposure and $X$ is utilized exposure. In a tick model these integrals become sums; in a continuous approximation counts may be fractional.
+\end{definition}
+The protected permanent-memory rule of \emph{The Autodidactic Oracle} [2] is $K_C(s)\subseteq K_C(t)$ whenever $s\le t$. Thus $I_C(t)=\mathcal T\setminus K_C(t)$ never grows for a fixed truth domain $\mathcal T$. If we use the phrase ``ignorance gain'' for temporary loss of readiness, we must not identify it with growth of $I_C$. Instead the temporary loss is an increase of a service deficit relative to a declared target. A higher throughput may permit more rapid retrieval of an already-known lemma; it need not create a new theorem.
+
+\textbf{Interpretation of the ordinate.} The principal lesson curve below is an effective rate of access to knowledge, not a count of all knowledge acquired so far. Its area has units of records; the separate accumulated knowledge curve is nondecreasing. This choice is necessary to preserve the original accumulation equations without contradicting perfect retention. For a finite curriculum $Q$ with measurable sets and $m(Q)>0$, its weighted coverage fraction $m(K_C\cap Q)/m(Q)$ lies in $[0,1]$.
+\clearpage
+\section{Single lesson and base-two dissipation}
+Write $b_0\ge0$ for a fixed baseline throughput and $Y(t)=B(t)-b_0\ge0$ for the additional service capacity induced by teaching. The first-order model is
+\begin{equation}
+Y'(t)=u(t)-kY(t),\qquad k=\frac{\ln 2}{h}>0.
+\label{eq:ode}
+\end{equation}
+Assume $u\ge0$ is locally integrable. Here $u$ is a coaching input measured in throughput units per tick; $h$ is a half-life of the temporary contribution, not of certified knowledge. We assume the resulting $B$ fits within the authorized cap; a capped or state-dependent controller requires a modified law. This is a model of activation and retrieval, not a law of proof discovery. With no coaching, $Y(t)=Y(0)2^{-t/h}$. Variation of constants gives
+\begin{equation}
+Y(t)=Y(0)2^{-t/h}+\int_0^t u(s)2^{-(t-s)/h}\dd s.
+\label{eq:conv}
+\end{equation}
+For a lesson of duration $x>0$ with constant $u=q>0$, starting with zero additional capacity, its response is
+\begin{equation}
+\ell(t)=\begin{cases}
+0,&t<0,\\
+(q/k)(1-2^{-t/h}),&0\le t\le x,\\
+a2^{-(t-x)/h},&t>x,
+\end{cases}\qquad a=\frac qk(1-2^{-x/h}).
+\label{eq:lesson}
+\end{equation}
+The peak contribution $a$ is reached at lesson completion. A linear rising approximation has $\ell(t)/a=t/x$ for $0\le t\le x$; the exact normalized rise is $(1-2^{-t/h})/(1-2^{-x/h})$. The approximation becomes uniform as $x/h\to0$ (Taylor expansion at zero). Both have the same normalized tail. Unless stated otherwise we use the exact response in \eqref{eq:lesson}.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=.91\linewidth,height=2.9in,xlabel={Time since lesson starts (in units of $x$)},ylabel={Normalized added throughput},xmin=0,xmax=4,ymin=0,ymax=1.08,grid=major,legend style={at={(.97,.94)},anchor=north east,font=\small}]
+\addplot[black,thick,domain=0:1,samples=80]{(1-2^(-2*x))/(1-2^(-2))};\addlegendentry{Exact rise, $x/h=2$}
+\addplot[black,dashed,domain=0:1]{x};\addlegendentry{Linear ramp}
+\addplot[black,thick,domain=1:4,samples=100,forget plot]{2^(-2*(x-1))};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\textbf{Figure 2.} Instructional activation and post-lesson dissipation. The same lesson can have different parameters for a different student or professor. No certified record is erased by the falling curve.
+\clearpage
+\section{Repeated lessons and finite saturation}
+Suppose identical lessons begin at $0,P,2P,\ldots$ with $0<x<P$. Set $r=2^{-P/h}\in(0,1)$. At $T=(n-1)P+x+\tau$ after $n\ge1$ completed lessons, $0\le\tau\le P-x$, with initial $Y(0)=0$, superposition yields the source paper's geometric structure [1, Sec. 5]:
+\begin{equation}
+\boxed{Y_n(\tau)=a2^{-\tau/h}\frac{1-r^n}{1-r}.}
+\label{eq:peaks}
+\end{equation}
+The peak $p_n=a(1-r^n)/(1-r)$ and the trough just before the next lesson $v_n=p_n2^{-(P-x)/h}$ converge to
+\[p_\infty=\frac{a}{1-r},\qquad v_\infty=p_\infty2^{-(P-x)/h},\qquad \frac{p_\infty}{v_\infty}=2^{(P-x)/h}.\]
+Proof: at the end of the $n$th lesson the first $n-1$ contributions are $ar,\ldots,ar^{n-1}$; each decays by the common factor $2^{-\tau/h}$ until the next input. For $Y(0)=0$ the state during a lesson is below its constant-input equilibrium $q/k$, hence rises through the lesson window. The added throughput is bounded; the physical throughput is $b_0+Y$. An initial excess $Y(0)>0$ adds its decaying contribution and may change monotonicity of the peaks.
+
+\begin{theorem}[Finite peak stabilization]\label{thm:stabilize}
+For $0<\epsilon<1$, the first completed lesson whose peak is within relative tolerance $\epsilon$ of the limiting peak is
+\[\boxed{n_\epsilon=\left\lceil\frac hP\log_2\frac1\epsilon\right\rceil.}\]
+For a required added-throughput level $0<\theta<p_\infty$, the first peak reaching $\theta$ is
+\[ n_\theta=\left\lceil\frac hP\log_2\frac{p_\infty}{p_\infty-\theta}\right\rceil.\]
+If $\theta\ge p_\infty$, no finite peak reaches it.
+\end{theorem}
+\begin{proof}
+The relative shortfall is $(p_\infty-p_n)/p_\infty=r^n$. Solve the two inequalities $r^n\le\epsilon$ and $r^n\le 1-\theta/p_\infty$. Since $r^n>0$ at finite $n$, exact saturation never occurs.
+\end{proof}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=.91\linewidth,height=2.55in,xlabel={Completed lessons},ylabel={Fraction of limiting peak},xmin=0,xmax=9,ymin=0,ymax=1.16,xtick={0,1,...,9},grid=major]
+\addplot[black,thick,mark=*] coordinates {(0,0)(1,.5)(2,.75)(3,.875)(4,.9375)(5,.96875)(6,.984375)(7,.9921875)(8,.99609375)(9,.998046875)};
+\addplot[black,dashed,domain=0:9]{.95};\node[anchor=south east,font=\small] at (axis cs:8.8,1.035){95\% saturation criterion (dashed)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\textbf{Figure 3.} When $P=h$, the fifth lesson reaches more than 95\% of its asymptotic peak. Saturation is a scheduling signal, not a certificate of competence.
+\clearpage
+\section{The accumulated area so far}
+The accumulated area is the exact accounting bridge between lesson dynamics and potential service; actual expenditures require a separate utilization and cost ledger. Define $U(T)=\int_0^T u(t)\dd t$. Integrate \eqref{eq:ode} to obtain the following identity.
+\begin{theorem}[Cumulative educational exposure]\label{thm:area}
+For integrable coaching input on $[0,T]$ and the absolutely continuous solution of \eqref{eq:ode},
+\begin{equation}
+\boxed{\A(T)=b_0T+\frac h{\ln2}\left[Y(0)+U(T)-Y(T)\right].}
+\label{eq:area}
+\end{equation}
+Equivalently the additional area is $Y(0)(1-e^{-kT})/k+\int_0^T u(s)(1-e^{-k(T-s)})/k\dd s$.
+\end{theorem}
+\begin{proof}
+Integrate $Y'=u-kY$ and rearrange. Alternatively integrate \eqref{eq:conv} and exchange the integrals on the finite triangular domain; the inner exponential integral is $(1-e^{-k(T-s)})/k$.
+\end{proof}
+At an arbitrary time during or after repeated lessons, $U(T)=q\sum_{j\ge0}\min\{x,\max(0,T-jP)\}$ (only finitely many nonzero summands). This gives area even while a lesson is underway. At $T=(n-1)P+x+\tau$ after $n$ completed lessons and before the next, $U(T)=nqx$ and
+\begin{equation}
+\boxed{\A_n(\tau)=b_0[(n-1)P+x+\tau]+\frac h{\ln2}[nqx-Y_n(\tau)].}
+\label{eq:arean}
+\end{equation}
+The formula assumes $Y(0)=0$. It includes the full rising portions, tails, and overlaps of the past responses; it is not merely the area of the most recent lesson. With fixed positive input $q,x$ and period $P$, the peak remains bounded while $\A_n(0)/n\to b_0P+qx/k$. In periodic steady state the added area per period is exactly $qx/k$, because $Y$ returns to the same state each cycle. A single lesson's total added area, including its rise and entire infinite tail, is $qx/k$; it is not an assertion that every available record is novel.
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=.9\linewidth,height=2.8in,xlabel={Completed lessons $n$},ylabel={Normalized units},xmin=0,xmax=8,ymin=0,ymax=8,grid=major,legend style={at={(.03,.97)},anchor=north west,font=\small}]
+\addplot[black,thick,mark=*] coordinates {(0,0)(1,.5)(2,.75)(3,.875)(4,.9375)(5,.96875)(6,.984375)(7,.9921875)(8,.99609375)};\addlegendentry{Peak / limiting peak}
+\addplot[black,dashed,thick,mark=square*,domain=0:8,samples=9]{x-2*(1-2^(-x))};\addlegendentry{Added area / $1/k$ (pulse example)}
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\textbf{Figure 4.} Instantaneous-input example with $r=1/2$ and pulse amplitude 1: the peak divided by its limiting peak 2 is $1-2^{-n}$, and added area at the $n$th peak is $(n-2+2^{1-n})/k$. The dashed curve is the area divided by $1/k$.\par
+\clearpage
+\section{Ticks, actual service, and permanent acquisition}
+A computational implementation can use integer ticks instead of a differential equation. Let $y_t\ge0$ be the modeled added capacity during tick $t$, $0<\rho<1$ and $a_t\ge0$ be added instructional activation at its end. Set
+\[y_{t+1}=\rho y_t+a_t.\]
+For $N$ ticks, summing the recurrence yields the exact discrete balance
+\[\boxed{\A_N=Nb_0+\sum_{t=0}^{N-1}y_t=Nb_0+\frac{y_0+\sum_{t=0}^{N-1}a_t-y_N}{1-\rho}.}\]
+Take one tick as the unit of time. For boundary sampling of a continuous law at spacing $\Delta$, express $b_0,y_t$ in records per interval (multiply the sampled continuous rates by $\Delta$); then $\rho=e^{-k\Delta}$ and $a_t=\Delta\int_{t\Delta}^{(t+1)\Delta}u(s)e^{-k((t+1)\Delta-s)}\dd s$. This sum is a sample-based capacity convention, not the exact continuous integral. Actual transfers are integers: choose $0\le d_t\le\lfloor b_0+y_t\rfloor$ subject to backlog and any stricter authorized cap. Then $X_N=\sum_{t<N}d_t\le\A_N$. A carry-credit alternative starts with $c_0=0$ and sets $c_{t+1}=c_t+b_0+y_t-d_t\ge0$; telescoping gives the same cumulative bound. Credit carry may exceed the current modeled per-tick rate, so it requires explicit burst authorization and must still respect the actual hard cap. A transfer is charged even if duplicate or rejected.
+
+\begin{definition}[Permanent epistemic yield]
+For each tick, let $D_t$ be newly accessible accepted judgments produced by the declared transfer or learning pathway, and impose $K_{t+1}=K_t\cup D_t$. Write $G_t=D_t\setminus K_t$. In a transfer-only experiment, start with no uncounted pending transfers and require a distinct charged transmission within the observation window for each new judgment. Then $\sum_{t<N}|G_t|\le X_N$ by injection. Bundled certificates require a corresponding record-unit accounting rule. More general autonomous reasoning may generate many conclusions from one transmission, so this count bound must not be extended to arbitrary inference. The disjoint sets $G_t$ yield $K_N\setminus K_0=\bigcup_{t<N}G_t$.
+\end{definition}
+If $m$ is a probability measure on the frozen truth domain with measurable knowledge sets, the permanent epistemic yield is
+\[V_N=m(K_N\setminus K_0)=m(I_0)-m(I_N)=\sum_{t<N}m(G_t).\]
+This is the lifetime-value identity of [2, Thm. 2.2]. The transfer utilization ratio is $X_N/\A_N$ when $\A_N>0$. Distinct-judgment efficiency $\sum_{t<N}|G_t|/X_N$ in the transfer-only model and weighted epistemic efficiency $V_N/\A_N$ answer different questions (each denominator must be positive). If proof verification and teaching cost additional resources, they must also be charged. A large area can coexist with zero permanent epistemic gain: the same receipt might be transmitted repeatedly. Conversely repeated practice may improve examination performance without increasing $K_N$.
+
+\textbf{A finite readiness criterion.} At rank $n$, independently verify coverage of the next finite curriculum $Q_{n+1}\subseteq K_t$ and require a predetermined recent mean partial-credit threshold. The independent promotion exam checks the remaining contract, including any teaching demonstration. The professor may propose an examination once the relevant peaks stabilize, but the actual readiness test is separate from the bandwidth test. If both $n_\epsilon$ and a feasible $n_\theta$ are prescribed, $\max(n_\epsilon,n_\theta)$ is a finite peak-based trigger under the identical-lesson model. If the readiness predicate still fails, change the lesson regime, rather than infer passage from a plateau. If the independent examination fails, preserve BANK and permit retesting; indefinite academic probation remains possible.
+\clearpage
+\section{Frequency, continuous instruction and lesson cessation}
+Let $L>0$ denote an administrative cycle, such as 24 hours or a fixed number of ticks, and integer $D\ge1$ the number of equally spaced sessions. Set $P=L/D$. In the ideal impulse model (each session instantaneously adds $a$ to $Y$), the limiting peak is $a/(1-2^{-L/(Dh)})$. Holding $a$ fixed increases aggregate coaching input as $D$ increases. Instead, hold the total input impulse $A$ per cycle fixed and use $a=A/D$. Then
+\[p_\infty(D)=\frac{A/D}{1-2^{-L/(Dh)}},\qquad v_\infty(D)=p_\infty(D)2^{-L/(Dh)}.\]
+\begin{theorem}[Fixed-budget dense-instruction limit]
+For $A,h,L>0$, both extrema converge to $Ah/(L\ln2)$ as $D\to\infty$; their gap equals $A/D$ and vanishes.
+\end{theorem}
+\begin{proof} Since $1-e^{-z}\sim z$ at zero, substitute $z=L\ln2/(Dh)$. The multiplier in the trough tends to one and the peak minus trough is $A/D$.
+\end{proof}
+This is exactly the limiting equilibrium of constant input $q=A/L$:
+\[Y(t)=Y(0)2^{-t/h}+\frac{qh}{\ln2}(1-2^{-t/h}).\]
+With zero initial added capacity, the area under constant teaching is
+\[\A(T)=b_0T+\frac qk\left[T-\frac{1-e^{-kT}}k\right].\]
+The fixed budget here is total activation, not necessarily monetary or computational cost. The dense limit presumes divisible input and an adequate authorization cap; real lessons require minimum durations and have overhead. If sessions have fixed positive setup costs, the ideal limit need not be attainable under a fixed total resource budget.
+
+After cessation at time $T$, $Y(T+s)=Y(T)2^{-s/h}$ and the extra area in the next $s$ ticks is
+\[\A(T+s)-\A(T)=b_0s+\frac{Y(T)}k(1-2^{-s/h}).\]
+A trough is not a lower floor of the temporary capacity. For an isolated contribution with $Y(T)>0$ the residual fraction after $P$ ticks is at most $\epsilon$ iff $h\le P/\log_2(1/\epsilon)$. This is a criterion for practical dissipation, not for loss of a mathematical fact. If the fitted response satisfies $Y(T+s)/Y(T)=2^{-s/h}e^{\eta(s)}$, $|\eta(s)|\le\delta$, then $h\le P/[\log_2(1/\epsilon)+\delta/\ln2]$ is sufficient. A positive authorized baseline can still support autonomous work after instruction ceases, provided the necessary access and scheduling conditions hold.
+
+\textbf{Testing at a peak.} If the exam starts at the $n$th peak, requires added service $0<y_{\rm test}<p_n$ throughout, and no new coaching is delivered, the time until the added service falls to $y_{\rm test}$ is $h\log_2(p_n/y_{\rm test})$. The capacity condition holds throughout an exam of duration at most that interval; actual service and successful examination still require separate checks. If the exam is meant to test durable independent competence, require a separate no-coaching assessment at a declared baseline; otherwise a peak may measure temporary support rather than autonomy.
+\clearpage
+\section{Professor-specific profiles and general learning dynamics}
+For each teacher--student--lesson type $j$, declare a causal nonnegative coaching kernel $g_j$ and a response half-life $h_j>0$, with $k_j=\ln2/h_j$. Distinct channels add only if the experimental model supports superposition and the total lies within authorization. With lesson start times $s_{ji}$ and amplitudes $a_{ji}$, write
+\[Y(t)=\sum_j Y_j(t),\qquad Y_j(t)=Y_j(0)e^{-k_jt}+\sum_i a_{ji}(g_j*e_{k_j})(t-s_{ji}),\]
+where $e_k(t)=e^{-kt}\mathbf1_{t\ge0}$. Each kernel is locally integrable and zero for negative time; take a finite channel set, nonnegative finite amplitudes, and locally finite starts $s_{ji}\ge0$. The input is $u_j(t)=\sum_i a_{ji}g_j(t-s_{ji})$. For fixed support $[0,x_j]$, the completed response is $e^{-k_j t}\int_0^{x_j}g_j(u)e^{k_ju}\dd u$; the remaining active lessons require their full convolution. Identical equally spaced completed lessons form a geometric series within each channel, as in [1, Sec. 15.1]. Unequal amplitudes produce weighted sums instead. The cumulative exposure is
+\[\boxed{\A(T)=b_0T+\sum_j\frac{Y_j(0)+\int_0^T u_j(t)\dd t-Y_j(T)}{k_j}.}\]
+Distinct decay rates cannot generally be replaced by a single effective half-life; equal total throughput can hide different channel compositions and different future capacities. For a stable linear vector law $z'=Az+u$, after cessation $z(T+s)=e^{As}z(T)$; the measured rate $b_0+c^\top z$ need not determine the state. Positivity, caps and stability must be justified for the chosen matrix.
+
+\textbf{Dense finite-window kernels.} For one normalized continuous causal kernel $g$ with $\int_0^\infty g=1$, start lessons at $jP$ with amplitude $qP$; their combined input is $u_P(t)=qP\sum_{0\le jP\le t}g(t-jP)$. As $P\to0$, this Riemann sum converges uniformly on compact intervals to $q\int_0^t g(s)\dd s$: on $[0,T]$ the error is at most $q[T\omega_g(P)+2P\sup_{[0,T]}g]$, where $\omega_g$ is the modulus of continuity on $[0,T]$. For common initial state, convolution with the bounded exponential kernel preserves this uniform convergence. For support $[0,x]$, the limiting input is $q$ for $t\ge x$; the initial boundary layer remains. For multiple channels the preceding argument applies separately.
+
+\textbf{Autonomous nonlinear dissipation.} If $Y'=-f(Y)$ with continuous $f>0$ on a positive interval, then passage from $a>b>0$ takes
+\[T(a\to b)=\int_b^a\frac{\dd y}{f(y)},\qquad \Psi(y)=\int_{y_*}^y\frac{\dd u}{f(u)}.\]
+On its domain the decreasing trajectory obeys $\Psi(Y(t))=\Psi(Y(0))-t$. Passage times add, and $d_f(a,b)=|\Psi(a)-\Psi(b)|$ is a metric. If the domain is $(0,\infty)$ and all passage times are scale invariant, substituting $y=\lambda v$ shows $\lambda/f(\lambda v)=1/f(v)$ on every interval by continuity, hence $f(y)=ky$. Conversely that law gives $T=h\log_2(a/b)$ and $d_h=h|\log_2(a/b)|$; the decay semigroup is isometric translation in $h\log_2(y/y_*)$. For general $f$, the flow statement is valid only for times remaining in the coordinate range. These preserve the mathematical structural results in [1, Secs. 10--12, 15.2--15.5].
+\clearpage
+\section{The CEO's educational investment problem}
+A CEO (the resource-allocation controller) operates under a fixed aggregate service budget. Bandwidth is not free. The question is not whether an ATP is intrinsically ``dull,'' but whether additional educational resources are likely to generate useful, verified outcomes under the present lesson regime. A slow learner can accumulate valuable knowledge; a high-scoring learner can waste transmissions by repeating known work. A finite plateau may mean that the current lesson is exhausted, not that the student has exhausted its potential.
+
+For candidate lesson allocation $j$, let $c_j>0$ be total incremental charged cost (coaching, service and verification in declared comparable units), and $\Delta_j$ be the difference in weighted permanent gain relative to a declared baseline policy over a common finite horizon, starting from the same state. The baseline must be estimated or specified separately. Let
+\[\eta_j=\frac{\mathbb E[\Delta_j\mid\text{current state, allocation }j]}{c_j}.\]
+This quantity is a decision target; it is not known merely from $h_j$ or a large lesson peak. Estimate it from matched, logged trials with a frozen grading contract. Keep predictions separate from verified receipts and distinguish immediate educational gain from delayed cross-target benefit. Without controlled or otherwise justified comparisons, observed differences do not identify causal returns. Historical $V/\A$ measures exposure efficiency, not causal marginal return.
+
+\begin{proposition}[A restricted optimal allocation rule]
+Suppose an additional divisible budget $W$ is allocated across finitely many independent channels. Let $0\le x_j\le U_j$ be the incremental resource spent, with finite $U_j\ge0$ and $W\ge0$, with $\sum_j x_j\le W$. Assume expected incremental value is exactly $\sum_j\eta_j x_j$ with known constant nonnegative rates. Filling the available channels in nonincreasing order of $\eta_j$ is optimal.
+\end{proposition}
+\begin{proof} If a lower-rate channel receives positive allocation while a higher-rate channel is not full, exchange the minimum of the lower allocation and unused higher capacity. The total cost is unchanged and value does not decrease. Fill channels in the stated order by finitely many such exchanges. Unused capacity can be filled up to the budget without reducing value.
+\end{proof}
+The rule is not generally optimal for indivisible lessons, prerequisites, uncertain returns, shared knowledge or complementary research tasks. For example, two lessons can individually yield zero immediately useful knowledge but together enable a certified proof. A third lesson of positive immediate value may tempt a greedy controller to spend a budget that would have funded the productive pair. In a two-unit budget example with unit costs, the pair's value can be 10, the third's value 1, and all other values additive with that third; immediate greedy takes the third and fails to complete the pair. The objective here is downstream task value rather than the count of accepted records.
+
+\textbf{Preserve an exploration channel.} The CEO can reserve a declared minimum service share for each eligible student or for fair exploratory opportunities, and allocate discretionary service by estimated marginal gain. A positive minimum must be feasible under the total cap; with an infinite population, use a fair schedule rather than promise simultaneous positive constant shares. No claim of uniform optimality is made. Under a countable fair certificate search with the coverage, compatibility, persistence and no-blocking conditions of [2, Thm. 6.1], reserving sufficient computation and receipt service protects eventual acquisition. A budget policy that permanently starves an essential process can invalidate that theorem. Academic probation is not demotion or destruction of a knowledge record.
+\clearpage
+\section{Worked schedule and HU application}
+As a transparent numerical example, take time in computational ticks, $b_0=1$, $h=P=8$, $x=2$, and choose $q=k/[2(1-2^{-1/4})]$ so a lesson adds peak amplitude $a=1/2$. The asymptotic added peak is 1; require the authorized cap to be at least 2. For $n=5$, $T=34$, $Y_5(0)=31/32$ and the 5\% relative saturation condition holds. The added area is $(10q-31/32)/k\approx 20.25$, and total exposure is $34+(10q-31/32)/k\approx 54.25$. The initial professor's input, the bandwidth area, and actual unique admissions are not interchangeable. In a discrete implementation they must be separately logged.
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=.92\linewidth,height=2.8in,xlabel={Computational ticks},ylabel={Potential throughput},xmin=0,xmax=42,ymin=0.9,ymax=2.12,grid=major,legend style={at={(.03,.97)},anchor=north west,font=\small}]
+\addplot[black,thick,samples=421,domain=0:42]{1+0.5/(1-2^(-.25))*( (x<0 ? 0 : (x<=2 ? 1-2^(-x/8) : (1-2^(-.25))*2^(-(x-2)/8)))+(x<8 ? 0 : (x<=10 ? 1-2^(-(x-8)/8) : (1-2^(-.25))*2^(-(x-10)/8)))+(x<16 ? 0 : (x<=18 ? 1-2^(-(x-16)/8) : (1-2^(-.25))*2^(-(x-18)/8)))+(x<24 ? 0 : (x<=26 ? 1-2^(-(x-24)/8) : (1-2^(-.25))*2^(-(x-26)/8)))+(x<32 ? 0 : (x<=34 ? 1-2^(-(x-32)/8) : (1-2^(-.25))*2^(-(x-34)/8))))};\addlegendentry{Five modeled lessons}
+\addplot[black,dashed,domain=0:42]{2};\addlegendentry{Asymptotic peak}
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\textbf{Figure 5.} Repeated finite lessons increase peak throughput toward the limiting value. After the fifth lesson, no sixth lesson is scheduled in this illustration. The remaining tail declines toward baseline, not toward loss of certified knowledge.
+
+For HU, freeze a finite positive maximum rank $J$ (e.g. 100). At rank $n$, the professor specifies a finite curriculum $Q_{n+1}$, readiness predicate, independent examination and teaching contract. The service relationship is allowed to change on promotion, subject to a nondecreasing authorized bandwidth cap and preservation of access to all acquired receipts. At each rank, measure the response to the present professor--lesson pairing; calculate exposure and distinct gain; at saturation evaluate readiness. If readiness fails, a targeted change of lesson type or professor may change the parameters. A plateau is a reason to investigate, not to falsify a mathematical grade.
+
+A passing contract permits promotion. If a required stage never completes, Charlie remains in indefinite academic probation; the graduation-based theorem is a no-go for that run. If all $J$ stages successfully complete in finite time, graduation is finite. The saturation theorem alone proves neither contract passage nor a universal liveness guarantee. After graduation, educational self-sufficiency may permit Charlie to choose his own lessons and compute his own partial credit, with independent verification unchanged. The terminal-coverage and fair-search hypotheses of [2, Thms. 7.4 and 9.1] still govern oracle attainment.
+\clearpage
+\section{Calibration, validation, and limits}
+\small
+The ODE is a plausible service model, not a measured property of existing ATPs. It can be implemented synthetically by a deterministic activation controller and then tested as a predictive model of actual throughput. Use a frozen canonicalization of records, a declared service unit, independent verification, and matched task workloads. Distinguish the coaching input $u$ (activation per tick) from the teacher's charged resource expenditure; a separate measured conversion from expenditure to activation is needed. A teacher may increase a rate by supplying an index or an exercise, rather than literally transferring all certified judgments in the rate curve.
+
+\textbf{Proposed experiment.} For each student, hold baseline $b_0$, cap, lesson width, candidate task set, verification policy, and total cost ledger fixed. Test different professor--lesson schedules in matched resettable or disjoint curricular episodes; do not erase the student's real BANK in order to create a reset. Record scheduled service, utilized service, duplicate records, independently accepted new scoped judgments, partial credit, examination outcomes, latency and total costs. Compare observed $Y(t)$ in no-input windows with semilog straight lines. Where $Y(t)>0$ and differentiable with negative slope, the local apparent half-life is
+\[ h_{\mathrm{app}}(t)=\left[-\frac{\dd}{\dd t}\log_2 Y(t)\right]^{-1}.\]
+Constancy supports the first-order model on the measured window; finite data cannot prove its universal validity. Fit positive parameters and compare held-out predictions against alternatives (constant rate, finite queue exhaustion, nonlinear service or multi-channel response). If the cap is reached, model clipping separately. Estimate uncertainty; do not fit permanent certified knowledge with a decaying law. Verify the exposure formula against the numerical service ledger, and report model error before using it as a scheduling rule. No data or empirical superiority is asserted here.
+
+\textbf{Internal audit (v2).} Verified the continuous and discrete balances, peak thresholds, impulse limit, kernel superposition, passage coordinates and allocation proof. Repaired transfer injection, carry-credit authorization, dimensional sampling, kernel/input conditions and readiness/contract indexing. The proofs are conditional mathematical derivations, not external proof-kernel certification.
+
+\textbf{Mathematical status.} The geometric, area, passage-time, and fixed-budget limit formulas follow from their declared dynamical laws; the finite attainment of a tolerance follows exactly for a repeated identical profile beginning at zero. The choice of profile, inference from feedback, and efficacy of a CEO allocation remain empirical or architecture-specific questions. The correspondence with the original repeated-input paper is mathematical rather than physiological. This manuscript does not require a sovereign authority or change the verifier. A GBG+S realization, if desired, must separately establish legal access, scheduling, promotion and knowledge preservation. The term ``oracle'' retains its scoped least-ignorance or inclusion-minimal meaning in [2]; no assertion of unrestricted mathematical omniscience is made.
+
+\textbf{Conclusion.} A lesson is an opportunity to increase the rate at which an ATP can acquire, retrieve and use verified information. Repeated identical instruction can approach a stable peak while educational exposure grows indefinitely. The crucial educational achievement is permanent conversion of that exposure into verified knowledge and independent learning capacity. The CEO's role is to invest finite bandwidth in productive educational pathways, preserve the possibility of discovery, and distinguish the exhaustion of one teaching method from the exhaustion of a student's potential.
+
+\begin{thebibliography}{9}
+\bibitem{multi} B. Tenneson, \emph{Deriving the Multi-Dose Concentration Formula: From a First-Order Differential Equation via a Geometric Series}, version 6.1 with TOC (internal title Version 6), August 9, 2026, especially Sections 3--12 and 15. Mathematical source for the base-two repeated-input equations. The present educational interpretation is new to this adaptation.
+\bibitem{auto} B. Tenneson, research direction; ChatGPT (Picard and Atlas research roles), \emph{The Autodidactic Oracle: Educational Self-Sufficiency, Permanent Experience, and the Finite University}, internally audited edition 001v2, November 29, 2026, especially Theorems 2.2, 6.1, 7.4 and 9.1. Conditional results, not independently machine-certified.
+\end{thebibliography}
+\end{document}
