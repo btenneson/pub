@@ -1,0 +1,36 @@
+name: Publish Deep Mysteries of a Simulation v2
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/publish-deep-mysteries-v2.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install LaTeX
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y texlive-latex-recommended texlive-latex-extra texlive-pictures lmodern poppler-utils
+      - name: Compile and verify source and PDF
+        run: |
+          cd docs/cs.LO_Logic_in_Computer_Science/deep_mysteries_of_a_simulation_v2
+          echo '02331a27058266e73e7ae19cd8a63a4b011d79bed853b08c2b22b1dc04d1b2ac  Deep_Mysteries_of_a_Simulationv2.tex' | sha256sum --check
+          pdflatex -interaction=nonstopmode -halt-on-error Deep_Mysteries_of_a_Simulationv2.tex
+          pdflatex -interaction=nonstopmode -halt-on-error Deep_Mysteries_of_a_Simulationv2.tex
+          test "$(pdfinfo Deep_Mysteries_of_a_Simulationv2.pdf | awk '/^Pages:/ {print $2}')" = 7
+      - name: Update library
+        run: python3 scripts/publish_deep_mysteries_v2.py
+      - name: Publish only verified article
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add docs/cs.LO_Logic_in_Computer_Science/deep_mysteries_of_a_simulation_v2/Deep_Mysteries_of_a_Simulationv2.pdf docs/cs.LO_Logic_in_Computer_Science/deep_mysteries_of_a_simulation_v2/index.html docs/index.html scripts/publications.json
+          git diff --cached --quiet && exit 0
+          git commit -m 'Publish audited Deep Mysteries of a Simulation v2 in library slot 1'
+          git pull --rebase origin main
+          git push origin HEAD:main
