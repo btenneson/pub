@@ -1,1 +1,38 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Charlie and Professor — Rounds 1, 2, and 3</title><link rel="stylesheet" href="/pub/publications.css"><style>main{max-width:960px;margin:auto;padding:16px}nav{display:flex;flex-wrap:wrap;gap:16px;margin:1em 0}object{width:100%;height:80vh;border:1px solid #aaa}a{overflow-wrap:anywhere}</style></head><body><main><p><a href="/pub/">Back to library</a></p><h1>Charlie and Professor — Rounds 1, 2, and 3</h1><p>Hilbert’s University · Charlie and Professor (ChatGPT research roles) · Research direction: Brian Tenneson</p><p>2 December 2026 · Research transcript · 25 pages</p><p>Three original research rounds from Hilbert’s University’s 1820-room vault challenge, compiled separately and joined end to end without editorial changes. A record of exploratory mathematical work, not an independently certified solution.</p><nav><a href="/pub/cs.LO_Logic_in_Computer_Science/charlie_and_professor_rounds_1_2_3/Charlie_and_Professor_Rounds_1_2_3.pdf" target="_blank" rel="noopener">Open PDF</a><a href="/pub/cs.LO_Logic_in_Computer_Science/charlie_and_professor_rounds_1_2_3/Charlie_and_Professor_Rounds_1_2_3.pdf" download>Download PDF</a></nav><object data="/pub/cs.LO_Logic_in_Computer_Science/charlie_and_professor_rounds_1_2_3/Charlie_and_Professor_Rounds_1_2_3.pdf" type="application/pdf" aria-label="Complete 25-page transcript"><p><a href="/pub/cs.LO_Logic_in_Computer_Science/charlie_and_professor_rounds_1_2_3/Charlie_and_Professor_Rounds_1_2_3.pdf">Open the complete PDF directly.</a></p></object></main></body></html>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Charlie and Professor — Rounds 1, 2, and 3</title><link rel="stylesheet" href="/pub/publications.css">
+<style>
+main{max-width:960px;margin:auto;padding:16px}nav,.reader-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:1em 0}.reader-toolbar{position:sticky;top:0;z-index:2;padding:10px;background:Canvas;color:CanvasText;border:1px solid #aaa;border-radius:8px}.reader-toolbar button,.reader-toolbar select{font:inherit;padding:7px 10px;max-width:100%}.reader-toolbar button:disabled{opacity:.5}#page-frame{width:100%;overflow:auto;background:#e6e6e6;padding:8px;box-sizing:border-box;min-height:10rem}#page-frame canvas{display:block;margin:auto;background:#fff;box-shadow:0 1px 6px #5555}#reader-status{overflow-wrap:anywhere}a{overflow-wrap:anywhere}@media(max-width:520px){main{padding:8px}.reader-toolbar{gap:6px}.reader-toolbar button,.reader-toolbar select{padding:6px}}
+</style></head><body><main>
+<p><a href="/pub/">Back to library</a></p><h1>Charlie and Professor — Rounds 1, 2, and 3</h1><p>Hilbert’s University · Charlie and Professor (ChatGPT research roles) · Research direction: Brian Tenneson</p><p>2 December 2026 · Research transcript · 25 pages</p><p>Three original research rounds from Hilbert’s University’s 1820-room vault challenge, compiled separately and joined end to end without editorial changes. A record of exploratory mathematical work, not an independently certified solution.</p>
+<nav><a href="Charlie_and_Professor_Rounds_1_2_3.pdf" target="_blank" rel="noopener">Open PDF directly</a><a href="Charlie_and_Professor_Rounds_1_2_3.pdf" download>Download PDF</a></nav>
+<h2>Read the complete transcript</h2>
+<p id="reader-status" role="status" aria-live="polite">Loading the document… If the reader cannot load, use Open PDF directly above.</p>
+<div class="reader-toolbar" aria-label="PDF page controls"><button id="prev" type="button" disabled>‹ Previous</button><label for="page-select">Page</label><select id="page-select" disabled aria-label="Choose page"></select><span id="page-total">of 25</span><button id="next" type="button" disabled>Next ›</button><button id="zoom-out" type="button" disabled aria-label="Zoom out">−</button><button id="zoom-in" type="button" disabled aria-label="Zoom in">+</button><button id="fit" type="button" disabled>Fit width</button></div>
+<div id="page-frame"><canvas id="pdf-page" aria-label="Typeset PDF page" hidden></canvas></div>
+<noscript><p>JavaScript is disabled. <a href="Charlie_and_Professor_Rounds_1_2_3.pdf">Read the original PDF directly.</a></p></noscript>
+<p><a href="/pub/">Return to publication library</a></p>
+</main><script src="/pub/vendor/pdfjs/pdf.min.js"></script><script>
+(function(){
+"use strict";
+const filename="Charlie_and_Professor_Rounds_1_2_3.pdf",status=document.getElementById("reader-status"),canvas=document.getElementById("pdf-page"),frame=document.getElementById("page-frame"),sel=document.getElementById("page-select"),prev=document.getElementById("prev"),next=document.getElementById("next"),out=document.getElementById("zoom-out"),inc=document.getElementById("zoom-in"),fit=document.getElementById("fit");
+let pdf=null,n=1,zoom=1,busy=false,pending=false;
+function fail(message){status.textContent=message+" Use Open PDF directly or Download PDF above.";canvas.hidden=true;}
+if(!window.pdfjsLib){fail("The reader library could not load.");return;}
+pdfjsLib.GlobalWorkerOptions.workerSrc="/pub/vendor/pdfjs/pdf.worker.min.js";
+function controls(){sel.disabled=!pdf;prev.disabled=!pdf||n<=1;next.disabled=!pdf||n>=pdf.numPages;out.disabled=!pdf||zoom<=0.65;inc.disabled=!pdf||zoom>=3;fit.disabled=!pdf;sel.value=String(n);}
+async function render(){
+ if(!pdf)return;if(busy){pending=true;return;}busy=true;
+ const pageNo=n;
+ try{const page=await pdf.getPage(pageNo),base=page.getViewport({scale:1}),width=Math.max(100,frame.clientWidth-16),scale=Math.min(3.5,width/base.width*zoom),viewport=page.getViewport({scale}),ratio=Math.min(window.devicePixelRatio||1,2);
+ canvas.width=Math.ceil(viewport.width*ratio);canvas.height=Math.ceil(viewport.height*ratio);canvas.style.width=Math.floor(viewport.width)+"px";canvas.style.height=Math.floor(viewport.height)+"px";
+ await page.render({canvasContext:canvas.getContext("2d"),viewport:viewport,transform:ratio===1?null:[ratio,0,0,ratio,0,0]}).promise;
+ canvas.hidden=false;status.textContent="Page "+pageNo+" of "+pdf.numPages;canvas.setAttribute("aria-label","Typeset PDF page "+pageNo+" of "+pdf.numPages);
+ }catch(e){fail("The selected page could not be rendered.");}
+ finally{busy=false;controls();if(pending){pending=false;render();}}
+}
+function go(k){if(pdf&&k>=1&&k<=pdf.numPages){n=k;controls();render();}}
+prev.onclick=()=>go(n-1);next.onclick=()=>go(n+1);sel.onchange=()=>go(Number(sel.value));out.onclick=()=>{zoom=Math.max(.65,zoom-.25);render();};inc.onclick=()=>{zoom=Math.min(3,zoom+.25);render();};fit.onclick=()=>{zoom=1;render();};
+let resizeTimer;window.addEventListener("resize",()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(render,150);});
+pdfjsLib.getDocument({url:new URL(filename,location.href).href,isEvalSupported:false}).promise.then(doc=>{pdf=doc;document.getElementById("page-total").textContent="of "+doc.numPages;for(let i=1;i<=doc.numPages;i++){const option=document.createElement("option");option.value=String(i);option.textContent=String(i);sel.appendChild(option);}controls();render();}).catch(()=>fail("The PDF could not be loaded."));
+})();
+</script></body></html>
