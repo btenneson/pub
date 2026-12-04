@@ -1,0 +1,227 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.87in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array,tabularx,microtype}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}\lhead{The Minimally Self-Aware Oracle}\rhead{HU+11 / 001}\cfoot{\thepage}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Oracle}{\operatorname{Oracle}}
+\newcommand{\pos}[1]{\left[#1\right]_+}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries The Minimally Self-Aware Oracle\par}
+\vspace{6pt}
+{\large Optimal Sovereign Education, Certified Decision Regions,\\ and the AMLD Derivative in Hilbert's University\par}
+\vspace{10pt}
+Brian Tenneson --- research direction\\
+HU+11 emulated mathematical research report\\
+December 2, 2026 \quad $\bullet$ \quad Version 001
+\end{center}
+\begin{abstract}
+We characterize when a board-controlled AMLD benefits from a pre-outcome certified self-state and a switch between verifier-safe policies. The positive part of the conditional net advantage gives the exact gross value of the one-decision controller; acquisition costs determine whether its use is profitable. We identify the advantage with the negative of a cost-adjusted, policy-relative AMLD derivative, distinguishing it from the derivative of the optimal geodesic horizon. The same decision theory applies to a self-aware Sovereign Professor of Professors (SPP) educating Charlie, an initially non-oracular ATP. A binary distinction suffices for an optimal two-policy choice, but its construction and certification may be costly. A restricted modular model permits oraclehood below a reflective threshold and without recognition of oraclehood. No university composition is used. Full sovereign admissibility and unrestricted educational oracle attainment remain open.
+\end{abstract}
+\section{Research contract and awareness coordinates}
+The HU+11 request seeks a formalized discovery about beneficial switching and its transfer to optimal education. The universal bootstrap \cite{hu} specifies Charlie and twelve professor roles; eight professor roles were active under the default cap and four inactive. Three finite research passes were used in a single-model emulation. Academic roles are not independently executing agents, and no external proof kernel was invoked. BOARD/0 controls scheduling; Atlas is a manuscript-level audit role. If sovereignty is introduced, its office is unique and is held by the original board player $S=P_0$. No teacher or student acquires that office merely by rank or oraclehood.
+
+Freeze the mathematical domain $D$, premises, settlement roles, verifier $V$, certificate policy, resource charging model, and probability law. BANK is append-only and only checker-accepted mathematical records may enter it. Candidate strategy claims remain separate. The SPP is assumed to be an oracle and to possess a sound warrant for that fact; neither premise is established here.
+
+The supplied awareness theory distinguishes reflective rank $\operatorname{rlev}$ from operational controller rank $\operatorname{clev}$ \cite{ladder,osa}; breadth of accessible self-knowledge is also distinct from reflection depth \cite{aw,geometry}. The relevant educational resource is not arbitrary reflection, but decision-relevant, certified information available before the outcome.
+\newpage
+\section{Exact criterion for a beneficial decision region}
+Let $\pi_0$ be the default policy and $\pi_1$ an alternative. Both are lawful and verifier-safe. Fix a finite probability space (or a finite-valued observation $X$ with integrable costs), and take $X$ to be a certified pre-decision observation. For each admissible observation cell $x$ of positive probability, let
+\[
+c_i(x)=\E[T_i\mid X=x],\qquad
+\Delta(x)=c_0(x)-c_1(x)-s(x),
+\]
+where $T_i$ includes all future settlement and fallback work under policy $i$, and $s(x)\ge0$ is the extra switch charge not already included in $T_1$. Counterfactual costs are defined under the same frozen population and the respective interventions; observed outcomes alone do not identify them. Let $a\ge0$ be the expected incremental cost of obtaining and checking $X$, including diagnostic overhead on every branch. Assume acquiring $X$ does not otherwise change the compared continuation costs (or incorporate those effects in a matched baseline adjustment).
+
+\begin{theorem}[Optimal certified decision region]
+If every subset of admissible observation cells can be selected and both choices are lawful on those cells, an optimal one-switch rule chooses the alternative on
+\[R^*=\{x:\Delta(x)>0\}.\]
+The adaptive rule strictly improves on the original default if and only if
+\begin{equation}\label{eq:gain}
+\boxed{\E[\pos{\Delta(X)}]>a.}
+\end{equation}
+\end{theorem}
+\begin{proof}
+For a region $R$ the expected cost is
+\[C(R)=a+\E[c_0(X)-\mathbf1_R(X)\Delta(X)].\]
+The default costs $\E[c_0(X)]$, so the saving is $\E[\mathbf1_R\Delta]-a$. Pointwise $\mathbf1_R\Delta\le\pos{\Delta}$, with equality for $R^*$, and integrating proves the result. Ties may use either safe policy.
+\end{proof}
+If admissible regions form a restricted family $\mathcal R$, the exact existence criterion is that some $R\in\mathcal R$ has $\E[\mathbf1_R\Delta]>a$ (equivalently, the supremum exceeds $a$). Unavailable alternate choices must be excluded. If $X$ changes the continuation economics, compare against the untouched baseline $C_{\rm base}$: the exact gain is $C_{\rm base}-a-\E[c_0(X)]+\E[\pos{\Delta}]$. Equation~\eqref{eq:gain} applies when $C_{\rm base}=\E[c_0(X)]$.
+
+\begin{remark}[Certification is not calibration]
+A checked observation of self-state does not itself certify a conditional cost forecast. Exact model values, or verified cost bounds, must justify a certified profitable region. For example, a valid lower bound $L(x)\le\Delta(x)$ with $\E[\pos{L(X)}]>a$ is sufficient. Failure to find such a bound does not establish unprofitability.
+\end{remark}
+\newpage
+\section{The AMLD derivative connection}
+The Research Director observed that the conditional switching advantage resembles the AMLD derivative. The original geodesic manuscript \cite{deriv}, Definition 4.1, defines the directional AMLD derivative for a certified action $u$ by
+\[
+D_u H_T(z)=H_T(F_u(z))-H_T(z),
+\]
+where $H_T$ is the optimal remaining settlement distance in a frozen state geometry. Its Proposition 4.2 derives $D_u H_T(z)\ge-c(z,u)$ for finite horizons, because taking a legal edge and then continuing optimally is a candidate route.
+
+\begin{definition}[Conditional policy-relative AMLD derivative]
+On the augmented policy-state space $(x,i)$, put $J(x,i)=c_i(x)$. For the authorized switch $u:(x,0)\mapsto(x,1)$, define
+\[
+D_u^{\rm pol}J(x,0)=J(x,1)-J(x,0).
+\]
+The cost-adjusted derivative is $\mathcal D_u J(x,0)=s(x)+D_u^{\rm pol}J(x,0)$.
+\end{definition}
+\begin{proposition}[Derivative--advantage identity]
+Under the preceding matched conditional-cost model,
+\[
+\boxed{\Delta(x)=-\mathcal D_u J(x,0).}
+\]
+Consequently $R^*=\{x:\mathcal D_uJ(x,0)<0\}$ and the gross value of the decision is $\E[\pos{-\mathcal D_uJ(X,0)}]$.
+\end{proposition}
+\begin{proof}
+Substitute $J(x,1)=c_1(x)$ and $J(x,0)=c_0(x)$ into the definition. The region and value then follow from Theorem 2.1.
+\end{proof}
+If an actual switch changes physical state as well as policy, replace $J(x,1)$ by the expected continuation cost at the post-switch state conditional on the pre-switch observation; charge the complete transition separately. This yields an expected discrete directional difference. The simple identity above uses the policy label as the edge coordinate.
+
+\begin{center}
+\begin{tikzpicture}[>=Latex, every node/.style={font=\small}]
+\node[draw,minimum width=4.1cm,minimum height=1.35cm,align=center] (a) at (0,0) {Default continuation\\$J(x,0)=c_0(x)$};
+\node[draw,minimum width=4.1cm,minimum height=1.35cm,align=center] (b) at (7.4,0) {Alternate continuation\\$J(x,1)=c_1(x)$};
+\draw[->,thick] (a) -- node[above,align=center]{lawful switch $u$} node[below] {charge $s(x)$} (b);
+\node[align=center] at (3.7,-1.5) {$\mathcal D_u J=s+c_1-c_0$\\Switch when negative; advantage is its negative.};
+\end{tikzpicture}
+\end{center}
+\textbf{Why the distinction matters.} For the true optimal horizon with switching already in its lawful action set, Bellman optimality implies $c+D_uH_T\ge0$. A strictly negative adjusted derivative of the default-policy cost does not contradict this: it identifies an improvement over a restricted continuation, not a path cheaper than the already optimal horizon. No ordinary differentiability or Euclidean geometry is required. If a randomized mixture selects the alternate with probability $p$ on a fixed cell, its linear expected cost is $c_0-p\Delta$; the slope in $p$ is $-\Delta$ under the same charging assumptions.
+\newpage
+\section{Verifier sovereignty, fallback and educational transfer}
+A favorable derivative is not an authorization certificate. The Board must check the proposed action's typed effect, permissions and preservation conditions before execution. For fixed premises and certificate body, the original verifier's acceptance predicate does not depend on the selected search policy. The verification-neutrality principle in \cite{ladder} supplies the architectural motivation; the following is a conditional preservation argument.
+
+\begin{proposition}[Fallback preservation]
+Suppose a fallback $F$ settles every target in a specified completeness domain after finitely many of its own steps. If a switch is followed by a finite detour and resumes $F$ from its original valid checkpoint (or preserves a fair schedule of its steps on every nonterminating run), and all terminal outputs pass the original sound verifier, then the switched policy retains eventual settlement on that domain.
+\end{proposition}
+\begin{proof}
+If a verified settlement occurs earlier the obligation is met. Otherwise the finite detour ends or fair scheduling eventually executes the finite prefix of $F$ required for the target. A valid checkpoint and unchanged verifier preserve that prefix and its acceptance. No new completeness claim is made beyond the original domain.
+\end{proof}
+
+\subsection{From proof control to education}
+In one HU, let $C_t$ be Charlie's educational state at a finite stage. Let $\Oracle_D(C)$ mean independent termination with an appropriate accepted settlement certificate for every individual input in $D$, under a frozen policy. No continuing SPP assistance is permitted in independent execution. This is the domain-relative settlement-oracle definition of \cite{emergence}; a role-label oracle and minimum-ignorance oracle are distinct notions unless a bridge theorem is supplied.
+
+Let $\tau_O=\inf\{t:\Oracle_D(C_t)\}$ be the external attainment time. It need not be observable by either Charlie or the SPP. Define the charged educational cost using an executable stopping protocol, not an unobservable first attainment time. For example, a finite curriculum may finish with an externally guaranteed capability without issuing a global oracle-status receipt to either party. Require admissible curricula to reach the target almost surely with finite expected charged cost, and preserve the stipulated fallback where applicable.
+
+\begin{theorem}[Reflectively assisted oracle education]
+For two such curricula, with $X_C$ a certified pre-decision learner observation and with the matched charging hypotheses of Theorem 2.1, self-state-directed curriculum selection strictly reduces expected charged educational cost if and only if
+\[
+\boxed{\E\big[\pos{c_0(X_C)-c_1(X_C)-s(X_C)}\big]>a.}
+\]
+\end{theorem}
+\begin{proof}
+Apply the decision-region theorem to the two educational continuation costs, including assessment, fallback and operational stopping charges. Neither learner nor teacher recognition of oraclehood is needed for the inequality.
+\end{proof}
+This optimizes a choice among already admissible curricula; it does not prove that either can produce an oracle. Finite transferable Blueprints and lawful integration remain substantive reachability obligations \cite{emergence}.
+\newpage
+\section{Minimal decision-sufficient awareness}
+\begin{theorem}[Binary decision sufficiency]
+For the two-action problem, the statistic $b(x)=\mathbf1\{\Delta(x)>0\}$ suffices to reproduce an optimal action. If positive-probability cells with both strictly positive and strictly negative advantage exist, no constant signal, even with independent randomization, can reproduce the pointwise optimal action almost surely. Thus two signal values are necessary and sufficient for this exact decision task.
+\end{theorem}
+\begin{proof}
+The decision is a function of $b$ by Theorem 2.1. On strictly positive cells every optimal rule switches; on strictly negative cells every optimal rule stays. A constant signal cannot distinguish these cells, and randomization independent of the state cannot take the two different required actions with probability one.
+\end{proof}
+This is a statement about the size of a sufficient signal alphabet, not the cost of computing it, the depth of certified reflection, or the number of bits needed to describe its proof. A controller could use a certified bound to select the alternative on a smaller profitable region even when it cannot compute the full sign.
+
+\subsection{An exact finite example}
+The modern sovereign professor integration specification \cite{modern} gives a direct/guided review example with two equally likely reliability classes. Its guided review costs 2 on correct prediction and 10 otherwise, including fallback. The conditional means are 4 and 8, whereas direct review costs 6. Class attestation costs $1/2$. Here those exact numbers are reused as an \emph{illustrative educational decision model}, not as measured oracle-attainment costs.
+\begin{center}
+\begin{tabular}{lrr}\toprule
+ & Good class & Bad class\\\midrule
+Default (direct) & 6 & 6\\
+Alternate (guided) & 4 & 8\\
+Net advantage, excluding common attestation & 2 & $-2$\\
+Optimal continuation & 4 & 6\\\bottomrule
+\end{tabular}
+\end{center}
+With no extra switching fee, both fixed policies average 6. The optimal adaptive rule costs $\tfrac12+(4+6)/2=11/2$, saving $1/2$ (about 8.33\%) against either fixed policy.
+\begin{center}
+\begin{tikzpicture}[x=0.95cm,y=0.64cm,font=\small]
+\foreach \v in {0,1,2,3,4,5,6}{\draw[gray!30] (\v,0)--(\v,3.7);\node[below] at (\v,0){\v};}
+\foreach \y/\n/\v in {3/Default/6,2/Alternate/6,1/Adaptive/5.5}{\node[anchor=east] at (-0.15,\y){\n};\fill[black!65] (0,\y-0.27) rectangle (\v,\y+0.27);\node[anchor=west] at (\v+0.1,\y){\v};}
+\node at (3,-0.75){Expected charged cost};
+\end{tikzpicture}
+\end{center}
+\newpage
+\section{Subthreshold oraclehood and awareness investment}
+\subsection{Three meanings of ``below the minimum criteria''}
+First, an agent cannot be an oracle while failing the defining oracle condition under the very same definition. Second, an agent may satisfy oraclehood while remaining below a separate reflective, recognition or examination threshold. Third, if a minimum-ignorance oracle is defined using an attained minimum $\delta^*=\min_{M\in\mathcal A}m(I_M)$ in a frozen class $\mathcal A$, no member can have ignorance below $\delta^*$. An enlarged comparison class $\mathcal A'$ may have a smaller minimum (if attained), but this is a change of comparison class, not a contradiction of the old bound. The SPP integration specification uses a frozen minimum-ignorance comparison class \cite{modern}. An infimum without attainment must not be silently treated as a minimum.
+
+\begin{proposition}[Subthreshold reflective emergence: restricted model]
+For every prescribed positive integer $L$, there exists a modular domain-relative educational model with $\Oracle_D(C)$, $\operatorname{rlev}(C)<L$ and $\neg K_C\Oracle_D(C)$ after finite education.
+\end{proposition}
+\begin{proof}
+Use the finite propositional Blueprint transfer model of \cite{emergence}: the learner acquires the general truth-table certificate algorithm for arbitrary finite inputs. Separate its object-level settlement language from a tagged reflection language. Take the learner's latter calculus to omit every derivation of the tagged self-identification assertion (for example, a propositional calculus in which that independent atom has no axiom). This gives reflective rank zero, without affecting the settlement algorithm for the original frozen domain. In the separate certified epistemic domain omit the oraclehood proposition or its accessible witness. The accessible-warrant definition of knowledge in \cite{aw} then yields nonrecognition. Both modules are specified independently and the fixed verifier handles each declared certificate type. The example is an abstract finite acquisition model, not a realization of all GBG+S laws.
+\end{proof}
+The epistemic horizon of \cite{aw} restricts receipt-based awareness; a separate restriction on the reflective proof calculus is needed to bound proof-theoretic rank. The two coordinates must not be conflated. The SPP need not transmit its own reflective tower to Charlie. The observation also concerns formal awareness, not consciousness.
+
+\subsection{Net value of awareness}
+For candidate pre-outcome self-model $Z$, with a common underlying cost law and acquisition charge $a(Z)$, define
+\[
+G(Z)=\E\left[\pos{\E[T_0-T_1-s\mid Z]}\right],\qquad N(Z)=G(Z)-a(Z).
+\]
+Choose a lawful $Z$ maximizing $N(Z)$ if a maximum exists; a finite nonempty candidate class guarantees this. For nested observations, conditional Jensen's inequality shows that gross value cannot decrease with finer information, under the common cost law and unchanged actions. Net value can decrease because acquisition, verification and maintenance cost money or computation. Thus maximum awareness need not be optimal. This is a model-relative design result, not an empirically calibrated awareness curve.
+\newpage
+\section{Optimal curriculum and sovereign intervention}
+For a finite fully observed educational state space with known transitions, legal actions $A(x)$, terminal oracle region $O$ and finite horizon $h$, define $J_h(x)$ as the least expected cost among policies guaranteed to reach $O$ by the deadline almost surely. Set $J_h(x)=0$ on $O$, and $J_0(x)=+\infty$ outside $O$. For $x\notin O$,
+\[
+J_{h+1}(x)=\min_{u\in A(x)}\left(c(x,u)+\E[J_h(X')\mid x,u]\right),
+\]
+with an empty minimum interpreted as infinity. Backward induction proves the recursion: any feasible first action must leave feasible continuation policies on all positive-probability successor states, and choosing optimal continuations attains the minimum in the finite model. An unobserved oracle region requires an information-state formulation and lawful stopping decisions; this fully observed recursion is not an implementable oracle-recognition test in general.
+
+\begin{center}
+\begin{tikzpicture}[node distance=0.45cm,>=Latex,every node/.style={font=\small}, box/.style={draw,align=center,minimum width=10.6cm,minimum height=0.83cm}]
+\node[box] (s) {Self-aware SPP: instructs Charlie and teaches diagnostic procedures};
+\node[box,below=of s] (c) {Charlie: certified pre-outcome self-state, not assumed oracle status};
+\node[box,below=of c] (b) {Board: test net derivative and independently establish authorization};
+\node[draw,align=center,minimum width=4.6cm,minimum height=0.85cm,below left=0.55cm and -4.7cm of b] (d) {Default curriculum\\stay or use fallback};
+\node[draw,align=center,minimum width=4.6cm,minimum height=0.85cm,below right=0.55cm and -4.7cm of b] (e) {Alternate curriculum\\lawful integration if authorized};
+\node[box,below=1.75cm of b] (v) {Original verifier and immutable BANK; independent capability assessment};
+\draw[->] (s)--(c);\draw[->] (c)--(b);\draw[->] (b.south) -- ++(0,-0.18) -| (d.north);\draw[->] (b.south) -- ++(0,-0.18) -| (e.north);\draw[->] (d.south) -- ++(0,-0.14) -| ([xshift=-2.7cm]v.north);\draw[->] (e.south) -- ++(0,-0.14) -| ([xshift=2.7cm]v.north);
+\end{tikzpicture}
+\end{center}
+\textbf{24th-century sovereign extension.} A certified diagnostic may identify an architectural restriction preventing execution of a Blueprint. A candidate sovereign gift may remove it, but this requires independent proof of authorization, cumulative consistency, unique sovereignty, preservation of the verifier and BANK, and actual lawful exercise. Unknown evidence blocks activation. No gift is claimed admitted here. A beneficial derivative is a planning criterion, not permission to change the rulebook. No university composition is used.
+\newpage
+\section{Settlement and educational ledger}
+\small
+\begin{tabularx}{\textwidth}{@{}X p{0.30\textwidth}@{}}\toprule
+Obligation & Manuscript-level result\\\midrule
+Necessary and sufficient one-decision switching criterion & P: proved under frozen model\\
+Policy-relative derivative identity & P: proved by substitution\\
+Retention of original complete fallback & D: conditional theorem\\
+Transfer to educational policy choice & D: conditional theorem\\
+Binary action-sufficient awareness & P: restricted theorem\\
+Below-threshold reflective oraclehood & P: restricted construction\\
+Oraclehood below own defining minimum & R: impossible within frozen class\\
+Optimal finite fully observed curriculum & D: finite control assumptions\\
+Full GBG+S realization; unrestricted oracle production & U: open\\\bottomrule
+\end{tabularx}
+\normalsize
+
+The active emulated professor roles contributed the decision-region criterion, fallback argument, educational transfer, binary compression, finite cost example, awareness investment model, sovereign safeguards and dynamic programming. Slots 9--12 were inactive under the default cap. These are candidate educational records, not certified promotions. No external verifier receipt, BANK deposit, independent training run or new empirical experiment is claimed. Formal settlement remains U wherever a required external proof receipt is unavailable. The awareness files and sovereign specification motivate the models; not every supplied manuscript was exhaustively audited.
+
+\textbf{Eureka bridge.} The SPP need not maximize Charlie's reflective depth. It may instead teach a small, certified, decision-sufficient self-model whose net value is positive. The cost-adjusted conditional AMLD derivative determines when a change of educational strategy is advantageous. This can accelerate attainment under the stated reachability and cost hypotheses, without requiring recognition of Charlie's oraclehood. A proof of unrestricted, effective, lawful acquisition of the requisite self-models and Blueprints remains the next research obligation.
+
+\begin{thebibliography}{9}\small
+\bibitem{hu} B. Tenneson, \emph{Hilbert's University: HU+n / GHU+n}, Universal conversational bootstrap v0.1, supplied research protocol.
+\bibitem{ladder} B. Tenneson, \emph{Formal Self-Awareness Is Not a Ladder: Reflection Rank, Controller Rank, and Verified Strategy Change}, v0.1, August 24, 2026, especially sections 8, 13, 16--17.
+\bibitem{osa} B. Tenneson, \emph{Operational Self-Awareness Modes for DATA MIND}, September 2026.
+\bibitem{aw} B. Tenneson, \emph{Certified Reflective Awareness: Finite Ladders, Epistemic Horizons, and Certificate Depth}, September 2026, sections 1--5, 8.
+\bibitem{geometry} B. Tenneson, \emph{The Geometry of Federated Awareness, Reflection, and Hyperfinite Omniscience}, September 2026.
+\bibitem{deriv} B. Tenneson, \emph{Certified AMLD Geodesic Settlement in GBG State Geometry}, 001, Definition 4.1 and Proposition 4.2.
+\bibitem{modern} \emph{Modern Sovereign Professor Integration 001}, supplied archive, MASTER\_SPECIFICATION.md and prototype\_results.json, November 28, 2026.
+\bibitem{emergence} B. Tenneson (research direction), \emph{Direct Educational Oracle Emergence in Hilbert's University}, HU+3 report, 001v2, December 2, 2026.
+\end{thebibliography}
+\end{document}
