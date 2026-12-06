@@ -1,0 +1,28 @@
+name: Scholarly SEO audit
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/**'
+      - 'scripts/scholarly_seo.py'
+      - 'scripts/scholarly_metadata.json'
+      - '.github/workflows/scholarly_seo.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: scholarly-seo-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  audit:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Test offline generator
+        run: python3 scripts/scholarly_seo.py --self-test
+      - name: Inventory publications and SEO gaps (read only)
+        run: python3 scripts/scholarly_seo.py --library pub
