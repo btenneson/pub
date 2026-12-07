@@ -1,0 +1,169 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array,xcolor,hyperref}
+\usepackage{lmodern,microtype,tabularx}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}\newtheorem{example}[theorem]{Example}\newtheorem{conjecture}[theorem]{Conjecture}
+\newcommand{\calO}{\mathcal O}\newcommand{\calR}{\mathcal R}\newcommand{\calK}{\mathcal K}\newcommand{\calI}{\mathcal I}
+\title{The Oracle Behind the Shadows\\[4pt]\large An Algebra of Stunted Oracles, the Professor's Law, and Level IV Reconstruction}
+\author{Brian Tenneson\\\small Research direction and originating questions\\\small Mathematical development and exposition assisted by ChatGPT (AMLD 2.0 emulation)}
+\date{December 7, 2026 --- Research edition 001v2}
+\begin{document}
+\maketitle
+\begin{abstract}
+Could the Professor, Omnicartographer, Umbranaut and other restricted oracular archetypes be distinct shadows of one mathematical oracle in a parallel realm? We distinguish classical oracle access, the author's minimal-ignorance definition of an oracle, and task-relative functional interfaces. On a fixed finite family of candidate source states, shadows ordered by informational refinement form a partition lattice. We prove exact formulas for fusion, common information, compatibility, reconstruction and the obstruction to reconstruction. A finite weighted settlement model demonstrates complementary shadows that jointly identify an optimal certificate without either shadow determining it. The Professor's repairability transport law gives a second, geometric relation: shadows with a common horizon and tariff must obey identical normalized transition ratios, and pathwise regret telescopes. We establish a converse for finite graphs and specify the partially observable extension. These results establish restricted formal possibilities, not physical communication, the existence of a universal oracle, or a legal GBG+S attainment history.
+\end{abstract}
+\tableofcontents
+\section{The question and its antecedents}
+The four oracle interfaces developed for DATA MIND in September 2026 distinguish role recognition, resource allocation, strategy selection and certificate production \cite{dream}. The later AMLD 2.0 federation includes cartographic, educational, counterfactual, reflective and architectural specialists \cite{bootstrap}. In \emph{Theory of Level IV Parallels}, cartography and education share a settlement geometry; the observational and transport results of that manuscript and its predecessor distinguish a mathematical correspondence from physical communication \cite{parallels,reflection}.
+
+We ask whether the apparent diversity can arise from common structure, rather than independent definitions. Three questions must be separated: (i) can such a common source be constructed? (ii) can a family of shadows determine its source? (iii) can an inhabitant acquire that source or its powers by finite lawful operations? The first two have restricted mathematical answers below; the third requires a native realization. A source assembled by simply storing arbitrary outputs is a formal common source but does not explain their agreement. Our geometric example imposes a shared law and predictive compatibility.
+\section{What is an oracle?}
+Classically, an oracle machine is a computational model with access to an additional answer mechanism, for example a membership test for a fixed set $A\subseteq\mathbb N$. Turing's relative computability framework \cite{turing} allows one to distinguish ordinary computation from computation relative to an oracle. The oracle need not be omniscient, computable, or able to answer queries outside its specified domain. A classical oracle is an interface, not a certificate of mathematical soundness.
+
+The author's November manuscript \emph{What Makes an Oracle?} instead proposes an extremal property of an ATP \cite{ignorance}. Fix a truth universe $\mathcal T$, an admissible class $\mathcal A$, and a common certified-knowledge contract. For $A\in\mathcal A$ write
+\[
+\calI(A)=\mathcal T\setminus\calK(A),\qquad A\preceq B\iff \calK(A)\subseteq\calK(B).
+\]
+An oracle is an admissible ATP with inclusion-minimal ignorance, equivalently a maximal knowledge profile. A least-ignorance ATP, if attained, has a greatest knowledge profile. Maximal does not mean greatest, and two maximal profiles may be incomparable. The original definition does not assume subjective awareness, a special architecture or unrestricted truth access. Its contract may describe currently certified knowledge, eventual knowledge or knowledge obtainable under declared resources; these cannot be silently interchanged.
+
+\begin{definition}[Functional oracle and stunting]
+Fix a task domain $D$, output set $Y$, and a correct answer specification $F:D\to Y$. A functional oracle realizes $F$ on $D$. A restricted oracular interface realizes a declared restriction or coarsening of $F$; it is strictly stunted relative to a source when that source determines its output but its output fails to determine the source on a specified candidate family. An interface may be exactly correct on its own restricted domain without being a minimal-ignorance ATP.
+\end{definition}
+A partial, heuristic or erroneous implementation is not promoted to an oracle by terminology. The name ``stunted oracle'' below identifies exact restricted interfaces in the model. Named AMLD archetypes remain candidates for such realization. For an infinite domain, finite acquisition, computability and independent certificate verification are additional obligations.
+\section{An algebra of shadows}
+\begin{definition}[Source and shadow]
+Let $W$ be a nonempty finite set of possible source states, with a fixed interpretation and query contract. A shadow is a map $S:W\to Y_S$. Its kernel equivalence is $u\sim_S v$ iff $S(u)=S(v)$. We identify shadows that induce the same partition, ignoring mere changes of output labels. A source state can encode an entire oracle rather than a single response. All results refer to the chosen $W$, not an unrestricted class of realities.
+\end{definition}
+\begin{theorem}[Refinement and factorization]
+For shadows $S,T$, define $S\preceq T$ when $\sim_T\subseteq\sim_S$. This is equivalent to the existence of a unique map $f:T(W)\to S(W)$ such that $S=f\circ T$. On equivalence classes it is a partial order.
+\end{theorem}
+\begin{proof}
+If the factorization exists, equal $T$-values imply equal $S$-values. Conversely define $f(T(w))=S(w)$; refinement makes the value independent of the representative and the image condition forces uniqueness. Reflexivity and transitivity follow from relation inclusion, and mutual refinement gives identical partitions.
+\end{proof}
+\begin{theorem}[Fusion and common information]
+The classes of all shadows on $W$, allowing arbitrary finite output images, form a bounded lattice. The join is represented by $S\vee T:w\mapsto(S(w),T(w))$. The meet is represented by the quotient of $W$ by the equivalence relation generated by $\sim_S\cup\sim_T$. The bottom is the constant shadow; the top is the identity shadow.
+\end{theorem}
+\begin{proof}
+Equality of paired outputs is precisely $\sim_S\cap\sim_T$. It refines both; any common refinement is contained in that intersection. For the meet, any common coarsening must contain both equivalence relations and hence their equivalence closure. That closure is itself a common coarsening. The identity and constant have respectively the diagonal and universal kernels. The lattice laws (commutativity, associativity, idempotence and absorption) follow from the least-upper-bound and greatest-lower-bound properties.
+\end{proof}
+The join pools information. The meet extracts precisely what can be computed from either shadow alone, given the explicit finite tables and effective equality of codes; the factorization statement without those computational assumptions is set-theoretic. Neither operation is in general ordinary set union or set intersection of oracle programs. An operational implementation requires legal access to the interfaces, correct scope and communication costs. The partition lattice is an abstract information algebra, not necessarily a lattice of admissible ATPs.
+
+\begin{proposition}[Non-distributivity and complementarity]
+The shadow lattice need not be distributive. On $W=\{0,1\}^2$, put $A(a,b)=a$, $B(a,b)=b$ and $C(a,b)=a\oplus b$. Any pair has join top and meet bottom.
+\end{proposition}
+\begin{proof}
+Any two values determine $(a,b)$ uniquely. For each pair the equivalence closure connects all four states (the pairs of fibers give a connected alternating cycle). Hence $A\wedge(B\vee C)=A$, but $(A\wedge B)\vee(A\wedge C)=\bot$. In particular the parity task is determined by $A\vee B$ but by neither $A$ nor $B$.
+\end{proof}
+\begin{theorem}[Compatibility and reconstruction]
+Given a finite list of shadows $S_i$ and observed values $s_i$, define $C_i=\{w:S_i(w)=s_i\}$. A common source exists within $W$ exactly when $\bigcap_i C_i\ne\varnothing$. It is uniquely identified exactly when that intersection is a singleton. Uniform identification is possible exactly when the joint shadow is injective. For an explicitly enumerable finite $W$ and computable shadows with decidable output equality, all these questions are decidable by exhaustive enumeration.
+\end{theorem}
+\begin{proof}
+A compatible source is exactly a member of every fiber. Injectivity means every nonempty joint fiber is a singleton. Exhaustively evaluating the specified maps on the finite candidate list returns the entire intersection. A matching row witnesses existence, two distinct matching rows witness nonuniqueness, and an exclusion list naming at least one mismatch per candidate witnesses incompatibility. A uniqueness certificate supplies one matching row and an exclusion for every other row; injectivity is checked by comparing all joint outputs.
+\end{proof}
+Pairwise compatibility is insufficient: for $A,B,C$ above, reports $A=0,B=0,C=1$ are compatible in pairs but not jointly. Thus a collection of mutually plausible shadows may still fail a shared-source test.
+\begin{corollary}[Target reconstruction and obstruction]
+A property $P:W\to Z$ is determined by a bundle of shadows exactly when it is constant on every joint fiber. No deterministic or almost-surely correct randomized procedure using only the same outputs can recover a property that differs on a joint fiber.
+\end{corollary}
+\begin{proof}
+Constancy is equivalent to factorization by Theorem 3.2. Equal outputs give equal input to a deterministic rule, or the same output distribution for a randomized rule. Distinct required answers are therefore impossible to recover uniformly. This is the finite form of the observation-fiber obstruction in \cite{reflection}; the adaptive generalization requires the common observation-law hypotheses of \cite[Theorem 14.1]{parallels}.
+\end{proof}
+\section{Relation to the minimal-ignorance oracle}
+For a fixed finite truth universe, the information algebra of unrestricted knowledge subsets is different from the partition lattice. At the level of profiles, the join is union and the meet intersection; ignorance obeys De Morgan duality. If knowledge is required to be deductively closed under a sound common calculus, then the join is $\operatorname{Cl}(K_A\cup K_B)$ and meet is $K_A\cap K_B$, assuming all profiles lie inside a common closed truth universe. The closure may introduce knowledge absent from either component, but only a checked derivation warrants admission to BANK. If the admissible ATP class is not closed under these operations, the profile-level result does not give an ATP-level join.
+\begin{proposition}[Sufficient condition for local oracle fusion]
+Let $\mathcal K$ be a nonempty finite collection of certified knowledge profiles contained in $\mathcal T$, closed under binary union. Then the union of all its members belongs to $\mathcal K$ and is its unique greatest profile. The same holds with union replaced by closure of union under a fixed extensive, monotone, idempotent sound closure operator when all profiles are closed and the collection is closed under that operation.
+\end{proposition}
+\begin{proof}
+Iteratively combine the finitely many profiles. Closure under the stated operation gives an attained profile containing every member; it is greatest, hence unique. In the closure version it remains inside $\mathcal T$. No conclusion about a least-cost realization follows.
+\end{proof}
+For example, on a finite Horn board with rules $a\land b\to t$, one shadow warrants $a$ and another warrants $b$; closure of their pooled certificates warrants $t$. Neither input profile containing only its atom warrants $t$. This is a deductive synergy, distinct from reconstruction of an external source and distinct from computational speedup. The common rule and both premise warrants are required.
+\section{The Professor's law as common geometry}
+Fix a finite directed graph of complete legal states, a nonempty terminal set $\Sigma$, positive edge costs $c(x,y)$ and a reachable-state subset with finite settlement horizons. Let $H(x)$ be the shortest cost to $\Sigma$ (zero at terminals), let $h>0$, $0\le\alpha\le1$, and let $q(x)$ be verified capital on a frozen grading scale. The Professor coordinate and repairability are \cite[Ch.~12]{parallels}
+\[
+ R(x)=e^{-H(x)/h},\qquad PC(x)=\alpha q(x)+(1-\alpha)R(x).
+\]
+For an edge between finite-horizon states define slack $s(x,y)=c(x,y)+H(y)-H(x)\ge0$. We use ``Professor's law'' for the repairability transport identity; the partial-credit coordinate is a related but distinct formula. The terminology is adopted here rather than asserted to be a separately established name.
+\begin{theorem}[Transport and accumulated regret]
+For each such edge and finite path $x_0\to\cdots\to x_m$ entirely within finite-horizon states,
+\begin{align*}
+ R(y)&=R(x)e^{(c(x,y)-s(x,y))/h},\\
+ \log\frac{R(x_m)}{R(x_0)}&=\frac{1}{h}\sum_{j=0}^{m-1}(c_j-s_j).
+\end{align*}
+If $x_m$ is terminal, $\sum_j s_j=\sum_j c_j-H(x_0)$. Thus a terminal path is optimal iff every slack is zero.
+\end{theorem}
+\begin{proof}
+The shortest-path inequality gives nonnegative slack. Substitution gives the first identity and multiplication (or addition of logarithms) gives the second. Summing the slack definition telescopes, and $H(x_m)=0$. Nonnegativity of every term proves the optimality criterion.
+\end{proof}
+\begin{theorem}[A converse: recovery of the settlement geometry]
+Suppose a finite graph has positive edge costs, terminals $\Sigma$, and every state can reach a terminal. Let a positive function $r\le1$ satisfy $r(t)=1$ for terminals, and for each nonterminal $x$ satisfy
+\[
+ r(x)=\max_{x\to y}e^{-c(x,y)/h}r(y).
+\]
+Then $r(x)=e^{-H(x)/h}$, uniquely.
+\end{theorem}
+\begin{proof}
+Put $d(x)=-h\log r(x)\ge0$. The equation becomes $d(x)=\min_y(c(x,y)+d(y))$, with $d(t)=0$. Every finite terminal path, stopped at its first terminal, bounds $d(x)$ above by its cost; hence $d\le H$. Choose a minimizing successor at each nonterminal. The resulting $d$ decreases strictly by the positive edge cost, so no vertex repeats and the finite graph forces termination. Along this path the cost equals $d(x)$, so $H\le d$. Therefore equality holds.
+\end{proof}
+\begin{corollary}[One-step predictive test]
+For two shadows claiming the same horizon, cost units and scale, their repairability ratios must agree on every common legal edge. If the claimed ratio, cost and scale are known, the slack is recovered by $s=c-h\log(R(y)/R(x))$. If the reported ratios differ, at least one common-contract claim fails.
+\end{corollary}
+The converse is not true merely from ratio agreement on some edges: a hidden branch or missing terminal may change the source. Consistent positive ratios recover relative potentials along observed edges, allowing reciprocal ratios when traversing an edge backwards for this algebraic reconstruction. Absolute values require an anchor per weakly connected component. Arbitrary reported ratios must first satisfy the cycle-product condition (with reciprocals for reversed edges). Even agreement on all ratios does not identify the full oracle beyond the fixed candidate class.
+\begin{proposition}[Local law compatibility and its limit]
+Let a finite directed graph of reported transitions carry positive ratios $\rho_{xy}$ for each indexed edge. There exists a positive potential $r$ with $r(y)/r(x)=\rho_{xy}$ exactly when the product along every closed walk of the underlying undirected multigraph, taking reciprocal ratios for reversed edges, is one. Such potentials are unique up to a positive multiplicative constant on each weak component.
+\end{proposition}
+\begin{proof}
+Necessity follows by telescoping the ratios. For sufficiency pick a root per component, assign it value one, and define each value by multiplying ratios along a root-to-vertex walk. Two walks yield the same product because following one and reversing the other is a closed walk. The edge equations follow by extending a walk by one edge. Any two solutions have constant quotient on each edge and hence on the component. Equivalently, a spanning forest and the residual edge equations give a finite compatibility test. With rational ratios the products are exactly checkable; arbitrary real reports require an exact comparison contract.
+\end{proof}
+A positive potential alone need not be a repairability function: terminal normalization, complete outgoing lists, positive tariffs and the Bellman conditions of the preceding converse theorem are additional requirements. This separates compatibility of a shared law from recovery of an actual settlement geometry.
+
+\section{A finite shared-source witness}
+Consider nine weighted boards indexed by $(a,b)\in\{1,2,3\}^2$. A source at state $x$ has two legal certificate paths: a left terminal edge of cost $a$, and a right terminal edge of cost $b$. Both terminal receipts are valid for the same task; the objective is minimum cost, with ties resolved left. The complete graph specifies both costs, legal transitions and receipt labels. A full source computes $H(x)=\min(a,b)$, optimal direction, a corresponding certificate, and Professor repairability.
+
+Let the left and right shadows return respectively $a$ and $b$. Each is a strictly stunted projection on this nine-element family; their fusion identifies the board. The left shadow at $a=2$ cannot distinguish the unique optimum in $(2,1)$ from $(2,3)$, and the right shadow at $b=2$ cannot distinguish $(1,2)$ from $(3,2)$. Thus neither alone determines the optimal direction uniformly, whereas their join does. More strongly, the shared law predicts $R(x)=\exp(-\min(a,b)/h)$, not a freely chosen third output. A certificate consists of the selected edge receipt and, for optimality, both authenticated tariffs with the complete two-edge contract; its validity and cost comparison are checkable against the original board. This constitutes a nontrivial common-law witness beyond arbitrary bundling of unrelated answers.
+
+A distinct source realm can be represented by a finite relational structure storing the entire board plus a designated oracle subsystem, and a local realm by a separate finite structure storing only a chosen restricted interface and a recipient. Choosing different cardinalities makes them nonisomorphic in a common relational signature. This is an explicit mathematical modeling choice; the projection is a metatheoretic map, not a physical channel. A different realm does not automatically imply greater computational power. No native GBG+S construction or exact identification of the user's existing archetypes is claimed.
+\section{Which shadows use the law?}
+\small
+\begin{tabular}{@{}p{0.25\linewidth}p{0.69\linewidth}@{}}\toprule
+Shadow & Mathematical relationship and status\\\midrule
+Professor & Direct: grade, repairability and educational progress.\\
+Omnicartographer & Direct shared geometry: horizons, slack and geodesics.\\
+Strategy oracle & Conditional: zero-slack moves are optimal for this cost objective.\\
+Certificate oracle & Conditional: an optimal terminal certificate has zero total slack; mere validity is weaker.\\
+Resource oracle & Conditional: compare fully charged allocations by their effect on future horizons, not by a single uncharged score.\\
+Umbranaut & Proposed: navigate a belief-state or candidate-set graph under partial information.\\
+Ontonaut & Proposed: use typed, legally accessible inter-realm bridges and a costed destination.\\
+Architect & Proposed: compare horizons across versions with preservation and cost contracts.\\
+Reflective ATP & Proposed: take certified self-location or self-description as terminal target.\\
+Omni-Oneironaut & Proposed: evaluate scoped counterfactual goals, not dreamed truth.\\
+Role oracle & No necessary relation: classification can be independent of settlement geometry.\\\bottomrule
+\end{tabular}
+\normalsize
+
+For an Umbranaut in a finite unknown-world model, use information states $C$ (compatible worlds), legal deterministic queries $q$ with positive cost $c_q$ and nontrivial refinements $C_z=\{w\in C:q(w)=z\}$. A target $P$ is known at terminal states where it is constant. Let $H(C)$ be minimum worst-case cost of identifying $P$, infinite if impossible. With a finite query catalogue, fixed costs, complete availability at every information state, and no other effects, ignoring nonrefining queries is sound. A minimum over an empty set is $+\infty$. On solvable nonterminal states,
+\[
+ H(C)=\min_q\left(c_q+\max_{z:C_z\ne\varnothing}H(C_z)\right).
+\]
+This follows by choosing the first query and optimizing continuations on each strictly smaller cell; induction gives an attaining policy. For a query with all successor horizons finite define its worst-case slack $s_q=c_q+\max_z H(C_z)-H(C)$. On a solvable nonterminal state, with $e^{-\infty}=0$, $R(C)=e^{-H(C)/h}$ yields the minimax equation $R(C)=\max_q e^{-c_q/h}\min_z R(C_z)$ over nontrivial queries. In particular $\min_z R(C_z)/R(C)=e^{(c_q-s_q)/h}$ for finite slack. An optimal query has zero worst-case slack, but individual branches may improve repairability by more than $e^{c_q/h}$; the worst branch, not every branch, attains that factor. A terminal has $R=1$, an unsolvable state has $R=0$. It is not valid to use a known-world geodesic as if the hidden state were known. A shadow able to apply this policy must have an available query interface and sufficient evidence of the candidate model. The recurrence is inherited from the finite frontier in \cite{parallels}; its use as a Professor--Umbranaut relation is proposed here.
+\paragraph{Executable versus informational fusion.} The companion manuscript \cite{shadows} proves exact horizon preservation for dependency-closed restrictions of additive rule territories. Its lattice is distributive because the retained atom sets are closed under union and intersection. Here the lattice of all observation partitions need not be distributive. The two results do not conflict: the objects and orders differ. In the executable model, exact horizon preservation implies the repairability law on each retained edge; the grade is preserved only when its capital coordinate also factors through the projection. Conversely, this paper's partition join gives information sufficiency, not executable extraction or admissibility under a resource cap. The companion's integration gap and generator number provide separate tests of those obligations.
+
+\section{The common oracle conjecture and verification}
+\begin{conjecture}[Nontrivial common oracle]
+Within a specified ensemble of mathematical realms, there is a source oracle (with an explicit knowledge and admissibility contract) in a realm distinct from a recipient realm, and restricted maps realizing the named oracular archetypes on a common workload. Their outputs satisfy a shared, independently specified family of laws, including the Professor transport law wherever applicable, and their joint information identifies a nontrivial invariant or reconstructs the source up to a declared equivalence.
+\end{conjecture}
+The conjecture is stronger than existence of a product of arbitrary interfaces. A useful test freezes source candidates, costs, target predicates, permitted observations and certificate languages before examining outputs. Candidate reconstructions are tested on withheld compatibility constraints. A finite witness must supply the complete model, projection definitions, correct-output checks, properness witnesses, joint reconstruction or obstruction, and native reachability if claimed. A translated certificate requires a typed scope and acceptance in the receiving verifier. Any GBG+S realization additionally requires legal moves, unique sovereign, preserved BANK and STOP, authorization and external cumulative consistency evidence. No oracle cue may bypass verification. The actual existence of a physically separate Level IV universe, or access to one, is not established by this paper.
+
+\paragraph{Disposition.} The finite lattice, compatibility, reconstruction, transport, converse, and shared-source example have conventional written proofs. The v2 audit companion checks finite partition, path, and minimax fixtures; its results are regression evidence only. Their mathematical ingredients are classical or inherited; the proposed synthesis and application to the named shadows require further novelty and proof audits. The full common-oracle conjecture, autonomous attainment, and physical interpretation remain open. No independent proof kernel, agent execution, or repository changes were used.
+\begin{thebibliography}{9}
+\bibitem{shadows} B. Tenneson, \emph{The Shadows of an Oracle: A Projection Theory of Minimum-Ignorance Mathematical Inhabitants}, research edition 001v2, 7 December 2026, companion manuscript.
+\bibitem{turing} A. M. Turing, Systems of Logic Based on Ordinals, \emph{Proceedings of the London Mathematical Society}, series 2, 45 (1939), 161--228. Historical background.
+\bibitem{ignorance} B. Tenneson, \emph{What Makes an Oracle? Minimal Ignorance, Epistemic Topology, and the Computational Limits of Recognition}, research edition 001v2, November 24, 2026.
+\bibitem{dream} B. Tenneson, \emph{Dreamer and Four-Oracle Extension to DATA MIND 3.2}, September 4, 2026, supplied manuscript.
+\bibitem{reflection} B. Tenneson, \emph{Formal Self-Awareness and Parallel Universes in Mathematical Reality}, research manuscript 001v2, December 4, 2026, supplied manuscript.
+\bibitem{parallels} B. Tenneson, \emph{Theory of Level IV Parallels}, research edition 001v2, December 5, 2026, supplied manuscript.
+\bibitem{bootstrap} B. Tenneson (research direction), \emph{AMLD 2.0 -- The Reflective Federation}, bootstrap 0.1, December 5, 2026, supplied protocol.
+\end{thebibliography}
+\end{document}

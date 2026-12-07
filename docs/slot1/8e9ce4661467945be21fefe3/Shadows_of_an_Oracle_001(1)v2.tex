@@ -1,0 +1,379 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.88in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,tabularx,array,tikz,hyperref,fancyhdr,microtype}
+\usetikzlibrary{arrows.meta,positioning,fit}
+\hypersetup{hidelinks,pdftitle={The Shadows of an Oracle},pdfauthor={Brian Tenneson}}
+\pagestyle{fancy}\fancyhf{}\lhead{The Shadows of an Oracle}\rhead{Research edition 001v2}\cfoot{\thepage}\setlength{\headheight}{14pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}\newtheorem{example}[theorem]{Example}\newtheorem{conjecture}[theorem]{Conjecture}
+\newcommand{\A}{\mathcal A}\newcommand{\Ocal}{\mathcal O}\newcommand{\F}{\mathcal F}\newcommand{\Cl}{\operatorname{Cl}}\newcommand{\dep}{\operatorname{dep}}\newcommand{\id}{\operatorname{id}}\newcommand{\N}{\mathbb N}\newcommand{\R}{\mathbb R}\newcommand{\Pow}{\mathcal P}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\raggedbottom
+\title{\textbf{The Shadows of an Oracle}\\[.35em]\large A Projection Theory of Minimum-Ignorance Mathematical Inhabitants}
+\author{Brian Tenneson\\\small Research direction and originating concepts\\\small Mathematical development assisted by ChatGPT (AMLD 2.0)}
+\date{7 December 2026 \quad Research edition 001v2}
+\begin{document}\maketitle
+\begin{abstract}
+We distinguish oraclehood by minimal ignorance, numerical optimization, and exact certified settlement. A two-gap theorem characterizes when one parent can simultaneously attain the independent optima of its specializations. In finite additive proof territories, prerequisite-closed restrictions preserve exact settlement horizons and permit autonomous extraction, lossless gluing and an executable common core. We prove finite generator and information-support criteria, give complexity bounds and counterexamples, and connect these results to the Professor's repairability transport identity. The construction is a restricted shared-kernel model, not an existence proof for all original inhabitants, a GBG+S realization, or evidence of physical inter-realm communication.
+\end{abstract}
+\section{The simultaneous minimum theorem}
+Can one Oracle generate several narrower Oracles without transferring its ignorance to any of them? The first mathematical issue is not the definition of an extraordinary machine, but the compatibility of several independent optimization problems. A globally optimal parent may be a poor specialist. We give an exact decomposition of that failure before introducing a model in which specialization succeeds.
+
+\begin{definition}[Frozen specialization contract]
+For a finite nonempty index set $J$, let $\A$ be a nonempty class of admissible parent architectures, $\A_i$ a nonempty independent comparison class for specialist $i$, and $\pi_i:\A\to\A_i$ a specialization map. These maps may be partial in an application; here $\A$ is the common domain on which every required map is defined and admissible. Let $I_i:\A_i\to\R_{\ge0}$ be finite-valued ignorance measures and $w_i>0$. Put
+\[
+ b_i=\inf_{C\in\A_i}I_i(C),\qquad d_i=\inf_{M\in\A}I_i(\pi_i M),\qquad I(M)=\sum_{i\in J}w_iI_i(\pi_i M).
+\]
+The classes, maps, and weights are fixed before comparing architectures. Settlement, executable independence and certificate requirements are additional predicates; they are not silently absorbed into an ignorance score. If the desired claim concerns only parents whose projections are autonomous Oracles, restrict $\A$ to such parents before forming the infima, and report failure of feasibility if that class is empty. The independent comparison classes must be specified separately, not changed to force agreement.
+\end{definition}
+\begin{theorem}[Projection and integration gap]\label{thm:gap}
+Let $d=\inf_{M\in\A}I(M)$. Define the internal integration gap and external realization gap by
+\[
+ \Delta_{\rm int}=d-\sum_i w_id_i,\qquad
+ \Delta_{\rm ext}=d-\sum_i w_ib_i.
+\]
+Both are nonnegative, and
+\begin{equation}\label{eq:gap}
+ \boxed{\Delta_{\rm ext}=\Delta_{\rm int}+\sum_iw_i(d_i-b_i).}
+\end{equation}
+If $d$ is attained, $\Delta_{\rm int}=0$ if and only if some parent simultaneously attains every projected infimum. Under the same attainment assumption, $\Delta_{\rm ext}=0$ if and only if some parent simultaneously attains every independent specialist infimum. Whenever the corresponding gap vanishes, \emph{every} global minimizer has the stated simultaneous property. In the absence of attainment, zero gap is equivalent to simultaneous arbitrary approximation, not necessarily attainment.
+\end{theorem}
+\begin{proof}
+The image $\pi_i[\A]$ is contained in $\A_i$, so $d_i\ge b_i$. For every $M$,
+\[
+ I(M)-\sum_iw_i d_i=\sum_iw_i(I_i(\pi_i M)-d_i)\ge0.
+\]
+Taking the infimum proves nonnegativity. Adding and subtracting the projected lower bound yields (\ref{eq:gap}). If a global minimum is attained, all the displayed nonnegative summands vanish exactly when their sum vanishes. Replacing $d_i$ by $b_i$ proves the external assertion. If the internal gap is zero, for any $\varepsilon>0$ choose $M$ with total excess less than $\varepsilon\min_i w_i$. Then every coordinate excess is less than $\varepsilon$. Conversely, simultaneous excess less than $\varepsilon$ implies total excess less than $\varepsilon\sum_i w_i$, whence the gap is zero. The external case is identical.
+\end{proof}
+
+\begin{example}[Three distinct obstructions]
+With unit weights, suppose the projected pairs of ignorance scores are $(0,4)$ and $(1,1)$. The global minimum is $2$, the coordinate minima are $0$ and $1$, and the internal gap is $1$. Thus even an attained global minimum does not imply specialist minima. If the independent second specialist can attain $0$, the external gap is $2$: it includes both incompatibility and failure of the parent image to reach an independent optimum. Finally, for the family $(t,t)$ with $0<t\le1$, the internal gap is zero but no minimum is attained. These examples concern numerical optimization; they do not, by themselves, establish or refute settlement competence.
+\end{example}
+\begin{corollary}[Compatibility rather than aggregation]\label{cor:compat}
+If each independent minimum is attained, a simultaneous minimum parent exists exactly when the sets
+\[
+ B_i=\{M\in\A:I_i(\pi_iM)=b_i\}
+\]
+have nonempty intersection. For an arbitrary index family the same equivalence holds without summation. If $\A$ is compact and the $B_i$ are closed, nonempty intersections for all finite subfamilies imply a common parent. Without compactness, finite compatibility is not enough.
+\end{corollary}
+\begin{proof}
+The intersection is the definition of a simultaneous minimizer. The compactness statement is the finite intersection property. For failure, take $\A=\N$, $B_i=\{n:n\ge i\}$: every finite intersection is nonempty and the full intersection is empty. These sets can be realized as zero sets of $0$--$1$ ignorance measures.\end{proof}
+
+The two terms of (\ref{eq:gap}) suggest different remedies. The first asks for a compatible parent; the second asks whether the projection language can reach the best independent architectures at all. It would be a mistake to treat either defect as a shortcoming of a particular search schedule. This extends the fixed-comparison-class distinction in the finite coalition graduation work \cite{graduation}; no sovereign axiom is used here.
+
+\section{Oraclehood is a capability, not a label}
+The original extremal definition in \emph{What Makes an Oracle?} \cite{ignorance} is an ATP whose ignorance $\mathcal T\setminus K(M)$ is inclusion-minimal in a fixed admissible class, where $K(M)$ is certified knowledge in the fixed truth universe $\mathcal T$. Equivalently $K(M)$ is maximal, not necessarily greatest. In contrast, this article's numerical minima and exact settlement contracts are additional, separately specified notions. If a numerical ignorance functional is strictly increasing under proper inclusion of ignorance sets, every attained numerical minimizer is inclusion-minimal (a strictly smaller ignorance set would have a strictly smaller score). The converse need not hold: incomparable minimal ignorance sets can have different scores. For arbitrary scores, even the forward implication need not hold. We do not identify the three notions without a linking hypothesis. Classical Turing oracle access \cite{turing} is yet another notion: an idealized query interface, possibly noncomputable.
+\begin{definition}[Settlement Oracle and autonomous extraction]\label{def:oracle}
+A settlement contract consists of a coded query domain $D$, an answer/certificate relation $V(q,a,c)$ with a terminating checker, and a specified semantics for the acceptable answers. Soundness means that acceptance implies the answer meets that semantics. An effective Oracle on this domain is an ordinary finite program that terminates with an accepted pair $(a,c)$ for every $q\in D$. It need not solve any query outside $D$. A minimum-ignorance Oracle also attains the minimum of the declared ignorance functional in the frozen comparison class. We distinguish a machine's own access to an appropriate warrant of these properties from the properties themselves.
+
+A specialization is \emph{autonomous} when a finite extracted program and data settle every specialist query without querying the parent as an external service or accessing undeclared parent state. Copying a permitted common kernel is allowed; hiding a call to the parent is not. A representation-only projection need not be autonomous, and a narrower interface need not have a smaller implementation.
+\end{definition}
+\begin{proposition}[Certificate-transport criterion]\label{prop:transport}
+Suppose an effective parent Oracle $M$ settles $D$. For a specialist domain $D_i$ let $e_i:D_i\to D$ be computable and let $r_i$ be a computable procedure terminating on every such accepted input and returning an accepted specialist answer and certificate from every parent answer and certificate accepted for $e_i(q)$. Then $q\mapsto r_i(q,M(e_i(q)))$ is an effective specialist Oracle. If finite executable copies of the encoding, return procedure, and all needed parent code and data are installed in the extracted machine, with no undeclared external dependencies, the construction is autonomous. Minimum ignorance and strict size reduction do not follow from this criterion alone.
+\end{proposition}
+\begin{proof}
+The encoding, parent settlement and return procedure terminate on the promised domains. Their composite is accepted by the specialist checker by hypothesis. The autonomy claim follows by executing the copied dependencies rather than invoking the parent. There is no inequality involving an ignorance functional or a description size among these hypotheses.\end{proof}
+\begin{example}[Restriction without extraction]
+A remote Oracle can correctly answer all queries of a restricted client; a client storing only its address cannot answer when the service is removed. Likewise, a finite log of correct answers for some queries does not constitute a total settlement algorithm on an infinite domain. The fact that an answer is correct is not a proof that the method producing it is universally correct.
+\end{example}
+The transport criterion is the Oracle analogue of the proof-return contract in \emph{The Umbranaut}, Theorem 1.2 and Proposition 2.1 \cite{umbranaut}. Its use here is explicitly semantic and executable. We do not equate a successful tag with an extracted machine.
+
+\section{A common mathematical engine}
+The research hypothesis becomes nontrivial when distinct specialist tasks use a single mathematical engine and overlapping native resources, rather than a dispatcher to independently installed solvers. We first establish such a mechanism for exact finite navigation, then identify conditions for physically smaller program data and exact preservation of settlement cost.
+
+\begin{definition}[Weighted additive rule territory]\label{def:territory}
+A territory $F=(X,R,w)$ has a finite set $X$ of typed atoms, finite indexed rules $r:P_r\to h_r$ with $P_r\subseteq X$, $h_r\in X$, and nonnegative rational tariffs $w(r)$. A state is a subset $S\subseteq X$ of acquired facts. A legal edge labelled $r$ goes from $S$ to $S\cup\{h_r\}$ when $P_r\subseteq S$ and $h_r\notin S$. Empty-premise rules are permitted. All side effects are explicitly included in the state; in this restricted model a rule only adds its head and its tariff is independent of the other acquired facts. Rule validity is a fixed trusted or separately checked input contract. A target predicate $B$ is decidable on this finite state set. Write
+\[
+ H_F(S,B)=\min\{\textstyle\sum_{r\in p}w(r):p\text{ a legal path from }S\text{ to a state satisfying }B\},
+\]
+with $+\infty$ for absence and cost zero for the empty path. A common navigation kernel reconstructs reachable states and computes a minimum path or a nonreachability witness. It checks every rule use against the original rule identifiers and scope.
+\end{definition}
+\begin{definition}[Dependency-closed projection]
+A subset $L\subseteq X$ is closed under prerequisites if $h_r\in L$ implies $P_r\subseteq L$ for every rule $r$. Let $F|L$ consist of atoms $L$ and all original rules with heads in $L$, with the same identifiers and tariffs. The state projection is $p_L(S)=S\cap L$. A target $B$ supported on $L$ means $B(S)=B_L(S\cap L)$ for a declared predicate $B_L$ on $\Pow(L)$.
+\end{definition}
+\begin{theorem}[Exact Oracle specialization by dependency closure]\label{thm:cone}
+For a dependency-closed $L$ and every $L$-supported target, every initial state satisfies
+\begin{equation}\label{eq:exact}
+ \boxed{H_F(S,B)=H_{F|L}(S\cap L,B_L).}
+\end{equation}
+Moreover, every path in the full territory projects, after deletion of steps whose heads lie outside $L$, to a local path of no greater cost. Every local path lifts from any original state with the same projected state, with exactly the same cost and projected endpoint. The specialist can therefore settle all such queries autonomously using the same navigation kernel and only $F|L$, the local input state, and the local target semantics. Its returned paths can be checked in the original territory. Nonreachability and optimality also transport when the projection contract is checked.
+\end{theorem}
+\begin{proof}
+Consider a full legal step with head in $L$. Its premises lie in $L$ by closure and are present in the projected state, and its head is absent there. Thus it projects to the same legal rule. A step with head outside $L$ leaves the projection unchanged. Deleting such steps yields a legal projected path, with cost no larger because discarded tariffs are nonnegative. Its target predicate is unchanged. Hence any full settlement path provides a local settlement path with no greater cost.
+
+Conversely, start from any full state whose intersection with $L$ is the local start. If a local rule is applicable, its premises are present in the full state and its head is absent there. Apply the very same rule. This adds only the local head, maintains the projected correspondence and charges the same tariff. Induction lifts every finite local path. If it settles $B_L$, the lifted path settles $B$. This proves both feasibility implications, and taking minima yields (\ref{eq:exact}), including the value $+\infty$. The lift is a finite list of original rule identifiers, requiring no search in the parent.
+
+The local state graph is finite and effectively enumerable. A minimum path has a finite certificate consisting of a path and a distance lower bound, as made explicit below. A closed nonreachability witness in the projected graph lifts by inverse image under $p_L$, since all full edges either stutter or map to local edges. Thus both kinds of evidence return, subject to the already checked dependency-closure and target-support conditions.\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth, every node/.style={font=\small}, box/.style={draw,rounded corners=2pt,minimum width=5cm,minimum height=9mm,align=center}]
+\node[box] (a) at (0,1.4) {Full state $S$};
+\node[box] (b) at (6.3,1.4) {Full state $S'$ satisfying $B$};
+\node[box] (c) at (0,-.5) {Projected state $S\cap L$};
+\node[box] (d) at (6.3,-.5) {Projected state satisfying $B_L$};
+\draw[->] (a)--(b);\node[font=\footnotesize] at (3.15,2.02) {Full path};
+\draw[->] (a)--node[left,align=right]{retain $L$} (c);
+\draw[->] (b)--node[right]{retain $L$} (d);
+\draw[->,very thick] (c)--(d);\node[font=\footnotesize] at (3.15,-1.17) {Local path, cost $\le$ full cost};
+\draw[->,dashed] ([xshift=5mm]c.north) --node[right,font=\footnotesize]{Lift original rules} ([xshift=5mm]a.south);
+\end{tikzpicture}
+
+\small Figure 1. Projection discards irrelevant rule applications; a local plan lifts without paying for them. The two inequalities establish equality of optimal horizons, not just preservation of provability.
+\end{center}
+
+\begin{proposition}[Finite independent certificates]\label{prop:cert}
+Let $L$ be closed and the query as above. A reachable answer of finite cost $h\ge0$ is certified by a checked path of cost $h$ in $F|L$ and a rational function $p$ on all its states, with $p(S\cap L)=h$, $p=0$ at target states, $p\ge0$, and $p(U)\le w(r)+p(U\cup\{h_r\})$ for every legal edge. Nonreachability is certified by a subset of local states containing the local start, disjoint from targets and closed under every legal edge. Each certificate exists for the corresponding correct answer, and finite checking is sufficient.\end{proposition}
+\begin{proof}
+Sum the potential inequalities along any local target path. The sum telescopes to a lower bound $h$. The supplied path gives the upper bound. For existence take the true horizon truncated above at $h$, assigning $h$ to infinite horizons. The inequality follows from the shortest-path inequality and nonnegative costs. For a negative answer take the set of reachable states; closure rules out every target path by induction. A checker enumerates the finite state set, checks all relevant edges, and checks $L$ closure and the declared target form. Equation (\ref{eq:exact}) transfers the result. If actual full states are not provided, the certified lifted query is stated for every state having the specified local projection.\end{proof}
+
+The model applies even to negative or nonmonotone predicates \emph{on the retained state bits}; it is not an unrestricted theory of negation in logic. Exact cost here means the tariff of legal paths, not the running time of computing them. For $k=|L|$, the local graph has at most $2^k$ vertices and $|R|2^k$ edges, and can be explored by a finite shortest-path algorithm; output certificates may be exponential. This is an explicit parameter reduction, not a claim of universal acceleration. Constructing the cone, extracting the code, checking the original rules and returning evidence all incur costs. For zero tariffs, irrelevant full steps may occur on an optimal path; the theorem preserves the optimum and supplies optimal relevant directions, not necessarily every optimal full first move.
+
+\begin{example}[Failure without dependency closure or fixed side effects]
+Take rules $\varnothing\to a$ and $\{a\}\to b$, and try to retain only $b$. A head-only filter leaves an unusable rule, while deleting the premise falsely makes $b$ freely available. The target $b$ is reachable from the empty full state but not under a sound local restriction lacking $a$. Also, if an outside action consumes a resource or changes the price of an inside action, erasing it need not preserve legal paths or optimal costs. Such resources must be retained as dependencies in a richer state model, and the projection theorem must then be proved for that model rather than invoked by analogy.
+\end{example}
+
+\section{The algebra of specialization and reconstruction}
+\begin{definition}[Dependency cone]
+For a set of desired atoms $T\subseteq X$, $\dep(T)$ is the least prerequisite-closed set containing $T$. Compute it by repeatedly adding $P_r$ for every rule whose head belongs to the current set. The procedure terminates in at most $|X|$ strict enlargements of the retained set.\end{definition}
+\begin{theorem}[Canonical syntactic specialization]\label{thm:algebra}
+The prerequisite-closed subsets form a finite distributive bounded lattice under ordinary intersection and union (bottom $\varnothing$, top $X$). The operator $\dep$ is extensive, monotone and idempotent, and preserves unions. For closed $L,M$,
+\[
+ p_Lp_M=p_Mp_L=p_{L\cap M},\qquad (F|L)|M=F|(L\cap M),
+\]
+where the second restriction retains the intersection of the two atom sets. The cone $\dep(T)$ is the unique least prerequisite-closed projection containing the specified target support $T$.\end{theorem}
+\begin{proof}
+If a head lies in an intersection, every premise lies in every member; if a head lies in a union, some member contains the head and hence all its premises. Thus both sets are closed. Intersections of closed supersets define $\dep$; monotonicity, extensivity and idempotence follow. The union of two least closed supersets is closed and contains both generators, yielding union preservation by two inclusions; the same argument works for arbitrary unions. The identities follow from associativity and commutativity of intersection and from retention of all rules with retained heads. The last assertion is the defining leastness.\end{proof}
+This is a uniqueness theorem in a syntactic language, not a universal minimal program theorem. A semantically equivalent rule replacement might eliminate a syntactic dependency, and a query may admit more than one sufficient support. For example, with $a\to b$ and $b\to a$, either fact can serve as an encoding of their common consequence class when query and certificate transformations are allowed. The unique least cone is not the only possible shadow.
+
+\begin{theorem}[Lossless gluing of closed projections]\label{thm:glue}
+Let $L_i$ be prerequisite-closed subsets and $L=\bigcup_i L_i$. The family of projected territories $F|L_i$, with original atom names, rule identifiers, prerequisites and tariffs retained, determines $F|L$ by union. For any common source state $S$, the projections determine $S\cap L$. Conversely, given a finite family of finite local territories on $L_i$ with all rules contained in their declared sets, compatible local states and compatible rule lists on overlaps (agreement on the complete list of indexed rules for every shared head, with identical data whenever a rule identifier is shared), their union is a territory whose restriction to each $L_i$ is exactly the corresponding local territory.\end{theorem}
+\begin{proof}
+For the forward direction each rule of $F|L$ has its head in some $L_i$, and that local territory contains the entire original rule; there are no extraneous rules. The state identity follows from distribution of intersection over union. For the converse take the union of the atom sets, indexed rules and local states. A rule whose head belongs to $L_i$ and originates in another $L_j$ is a rule for a shared head, hence appears with identical data in $L_i$. Thus restriction to $L_i$ recovers exactly its own rules and prerequisites, and $L_i$ is closed. The compatibility of local state bits on overlaps yields the original local states on restriction.\end{proof}
+
+If $L=X$, reconstruction of the rule territory and state is exact; otherwise it is only reconstruction of the covered territory. One can attach invisible atoms and rules with heads outside $L$ without changing any projection, so uniqueness of the full parent fails. Even with $L=X$, this is not uniqueness of arbitrary executable program syntax. The gluing hypothesis deliberately concerns complete rule lists, not merely agreement on some observed answers.
+
+\begin{proposition}[Finite projection towers]
+Every sequence starting from the full territory and applying prerequisite-closed restrictions is descending in the retained atom sets; at most $|X|$ strict reductions occur. For a fixed finite family of such projections applied fairly, the retained set equals the intersection of the family once every member has been applied at least once, and remains unchanged under further applications. In contrast, arbitrary idempotent maps on a finite space need not commute and alternating them need not stabilize.\end{proposition}
+\begin{proof}
+A strict restriction deletes at least one atom. For a sequence starting from the full territory, once each of a finite family has been applied, composition is intersection by Theorem~\ref{thm:algebra}, hence further applications change nothing. For the contrast take $f,g$ on $\{0,1\}$ constant at $0,1$ respectively; both are idempotent and alternating produces an infinite oscillation. Neither is a descending restriction in the subset order.\end{proof}
+
+\section{A constructive common parent and its cost of fragmentation}
+\begin{proposition}[Inheritance of the Professor's repairability law]\label{prop:prof}
+Under Theorem~\ref{thm:cone}, fix a supported target and scale $\eta>0$. On states of finite horizon write $R_F(S)=\exp(-H_F(S,B)/\eta)$ and define $R_L$ analogously. Then $R_F(S)=R_L(S\cap L)$. Every retained edge has equal slack $w(r)+H(\text{end})-H(\text{start})$ in both territories, and its repairability ratio equals $\exp((w(r)-\mathrm{slack})/\eta)$ in both. An erased edge has repairability ratio one and slack equal to its tariff. The Professor's full grade $\alpha q+(1-\alpha)R$ is also preserved if the verified-capital coordinate $q$ factors through $p_L$, with a common scale and weight.
+\end{proposition}
+\begin{proof}
+The horizon equality gives repairability equality by substitution, and for retained edges the identical tariff and endpoint horizons give identical slack. For an erased edge the projected state does not change; hence its horizon does not change. The grade statement follows by substitution. The claim makes no assertion about ratios at infinite horizons or about arbitrary capital functions.
+\end{proof}
+This connects exact executable specialization to the geometric law in \emph{Theory of Level IV Parallels} \cite{parallels} and the companion article \cite{behind}. Shared law is necessary under this contract, not evidence by itself of a unique common parent. In particular, the distributive lattice of closed atom sets in Theorem~\ref{thm:algebra} is distinct from the generally nondistributive lattice of all observation partitions in the companion article.
+
+We now construct a parent whose specializations are not unrelated programs glued together by a switch. They share one weighted rule territory, one inference operation and one settlement kernel. The names of the facts illustrate typed obligations; the interpretation is restricted to the encoded tasks, not all capabilities of the named research inhabitants.
+
+\begin{example}[Four specialist shadows]\label{ex:parent}
+Let $X=\{s,p,e,b,t,r\}$, start at $\varnothing$, and use the following rules with tariffs:
+\[
+ \varnothing\xrightarrow{2}s,\quad s\xrightarrow{1}p,\quad s\xrightarrow{2}e,\quad
+ s\xrightarrow{3}b,\quad s\xrightarrow{1}t,\quad t\xrightarrow{1}r.
+\]
+Interpret $s$ as a common verified enabling fact, $p$ as an accepted proof-route task, $e$ as an acquired skill goal, $b$ as a checked bridge goal, and $t,r$ as a shadow transformation and checked return obligation. The semantics of these symbols are the stipulated finite rules, not a claim that a bare symbol certifies a real educational or inter-reality event. The same engine solves each target and their conjunction.
+\end{example}
+\begin{center}
+\begin{tikzpicture}[>=Stealth, n/.style={draw,rounded corners,minimum width=12mm,minimum height=8mm,font=\small},every edge/.style={draw,->}]
+\node[n] (s) at (0,0) {$s$};\node[n] (p) at (-4,-1.55) {$p$};\node[n] (e) at (-1.4,-1.55) {$e$};\node[n] (b) at (1.4,-1.55) {$b$};\node[n] (t) at (4,-1.55) {$t$};\node[n] (r) at (4,-2.8) {$r$};
+\node[font=\small] (z) at (0,1.05) {$\varnothing$};\draw[->] (z)--node[right]{2}(s);
+\foreach \dest/\cost in {p/1,e/2,b/3,t/1}{\draw[->] (s)--node[above,sloped,font=\small]{\cost}(\dest);}
+\draw[->] (t)--node[right]{1}(r);
+\node[font=\footnotesize,align=center] at (-4,-2.08){Proof route};\node[font=\footnotesize] at (-1.4,-2.08){Education};\node[font=\footnotesize] at (1.4,-2.08){Bridge};\node[font=\footnotesize] at (4,-3.35){Shadow return};
+\end{tikzpicture}
+
+\small Figure 2. One connected territory with shared prerequisite $s$ and four overlapping specialist cones. Edge labels are tariffs of rule applications, not unverified estimates.
+\end{center}
+\begin{center}
+\begin{tabular}{llll}\toprule
+Specialist task & Least cone & Exact horizon & Local atom bound\\\midrule
+Proof-route goal $p$ & $\{s,p\}$ & 3 & 2\\
+Skill goal $e$ & $\{s,e\}$ & 4 & 2\\
+Bridge goal $b$ & $\{s,b\}$ & 5 & 2\\
+Return goal $r$ & $\{s,t,r\}$ & 4 & 3\\\bottomrule\end{tabular}
+\end{center}
+All four are independently executable from their extracted rule sets. Each has the same optimal horizon as the original parent. In a comparison class of complete, checked finite navigation solvers, define ignorance as a count of unanswerable declared queries on the finite local territory (or use all exact answer values as the target profile in Section~\ref{sec:obs}); each solver attains the lower bound zero. If residual ignorance concerns additional properties not settled by this interface, zero cannot be asserted without a separate proof. This is a constructive finite version of one parent generating multiple minimum-ignorance specialist Oracles, with independent autonomy and genuinely smaller data. The parent is not given the answer table; it can enumerate its territory and acquire its map by the procedure of Theorem 6.1 of \cite{umbranaut}.
+
+\begin{proposition}[Shared enabling cost]\label{prop:shared}
+For the family in Example~\ref{ex:parent}, the sum of isolated optimal costs is $16$, but the joint cost to acquire $p,e,b,r$ in one persistent state is $10$. More generally, suppose a common enabling rule of cost $c\ge0$ is necessary for each of $m$ tasks, and each task then requires its own distinct fixed list of actions of total cost $d_i$, with no other alternative actions. Separate executions from an empty state cost $mc+\sum_i d_i$, while a combined execution costs $c+\sum_i d_i$.\end{proposition}
+\begin{proof}
+Necessity follows because each listed head can be acquired only by its prescribed rule, and the stated prerequisites force the enabling rule. Applying the enabling rule once and completing each task attains the lower bound. Separate executions each pay its cost. In the example the four exclusive costs are $1,2,3,2$, yielding $4\cdot2+8=16$ versus $2+8=10$.\end{proof}
+This is shared action cost, not a measured runtime speedup. It quantifies a reason to study common parents beyond naming a disjoint collection. In general independently optimal plans can compete for scarce resources; the additive persistent model excludes those effects. No finite construction proves that all original inhabitant definitions reduce to this model.
+
+\section{The Oracle generator number}\label{sec:generator}
+\begin{definition}[Admissible generators]
+Fix a finite nonempty family $\F=\{1,\ldots,m\}$ of specialist contracts, a finite parent catalogue $\mathcal P$, and a decidable extraction-witness predicate, including settlement, autonomy, and the frozen specialist ignorance criterion. Let $C(M)\subseteq\F$ consist of the specialists for which an accepted extraction exists. In the finite algorithmic version the set of candidate extraction witnesses for each pair is finite and completely enumerable, or an equivalent total decision procedure is supplied. Parent admissibility and resource limits are fixed independently of coverage. Define
+\[
+ g(\F)=\min\{|Q|:Q\subseteq\mathcal P,\ \bigcup_{M\in Q}C(M)=\F\},
+\]
+with $g=+\infty$ if no cover exists. Empty families have generator number zero.\end{definition}
+\begin{theorem}[Generator problem and certificate complexity]\label{thm:cover}
+Under the finite effective contract the generator number is computable, and is finite exactly when every specialist belongs to at least one $C(M)$. It equals one for a nonempty family exactly when a single admissible parent covers the whole family. On an explicit binary coverage table the decision $g\le k$ is NP-complete; unrestricted table instances are exactly finite set cover. A certificate of an upper bound lists chosen parents and accepted extraction evidence. An exhaustive certificate of a lower bound $g>k$ lists, for each subset of at most $k$ parents, an uncovered specialist, and a complete checked coverage table. Nonexistence is certified by an uncovered column.\end{theorem}
+\begin{proof}
+Enumerate all witness candidates, compute the coverage table, then enumerate parent subsets by increasing size. The first covering subset is optimal; if all fail there is no cover. The stated finite and single-parent criteria follow from union. For NP membership on a supplied table, a list of at most $k$ indices is polynomially checkable. Reduce finite Set Cover to the problem by making its universe the specialist indices and each offered set a parent row with ones exactly at its elements. This preserves the optimum, and finite Set Cover is NP-complete. Conversely the table defines a Set Cover instance. The lower-bound checker enumerates all required subsets and checks the supplied uncovered index against each; the certificate can be exponential. A table asserted without a complete witness-enumeration contract is not evidence of negative entries. This complexity claim concerns the explicit table, not arbitrary program semantics.\end{proof}
+A more compact lower bound is sometimes available: assign nonnegative rational weights $y_i$ to specialist indices such that $\sum_{i\in C(M)} y_i\le1$ for every parent. Every cover then has at least $\lceil\sum_i y_i\rceil$ members, since summing covered weights over the chosen parents counts each specialist at least once. A matching upper bound certifies optimality. Such fractional bounds need not always attain the integer optimum.
+
+\begin{theorem}[Resource-bounded common parent criterion]\label{thm:budget}
+In a fixed weighted additive territory, let $T_i$ be the declared support of specialist $i$ and $L_i=\dep(T_i)$. Let admissible parent territories be all closed subsets of $X$ with size at most $B$; a parent covers specialist $i$ precisely when it contains $L_i$ and uses the common kernel, with the exact query contract of Theorem~\ref{thm:cone}. Then
+\[
+ g=1\iff\left|\bigcup_i L_i\right|\le B
+\]
+for a nonempty family. More generally $g$ is the minimum number of blocks in a partition of the specialist indices for which each block $A$ obeys $|\bigcup_{i\in A} L_i|\le B$. If any individual cone exceeds $B$, $g=+\infty$.\end{theorem}
+\begin{proof}
+Any covering parent contains the union of its assigned cones. Their union is closed, so that union itself is a permitted parent if it respects the cap. A cover yields a partition by assigning each specialist to one covering parent and dropping empty groups. A feasible partition yields a cover by its cone unions. These implications give equality of the optima. The one-parent and individual infeasibility cases follow.\end{proof}
+\begin{example}[The number of parents depends on the admissible architecture]
+In Example~\ref{ex:parent} the union of the four cones has six atoms. If $B\ge6$, one parent suffices. If $B=4$, one cannot suffice, but two do: use $\{s,p,e,b\}$ and $\{s,t,r\}$. Hence $g=2$. For $B=2$ the return cone cannot be extracted from any admissible parent, so $g=+\infty$. The comparison class and cost cap are not changed in the course of any of these three separate tasks.\end{example}
+If the cap is removed and closed union is admissible, every finite family has the common union parent. The mathematically interesting part is then shared executable structure, independent extraction, and information/cost preservation, not mere existence of a container. If the cap remains, the generator problem is a covering problem with overlapping prerequisites. With disjoint cones of given sizes the partition criterion is bin packing; with overlaps, counting a shared prerequisite only once can change the optimum. A simpler alternative restriction is incompatibility: for a finite graph on specialist indices, permit exactly independent sets as parent domains. For singleton specialist targets a minimum cover by independent sets equals the chromatic number (assign each vertex to one covering set). Thus meaningful admissibility can force more parents even when every individual is realizable. These are explicit mathematical models of the restriction, not claims that a particular pair of original inhabitants is incompatible.
+
+\section{Oracle information, intersections and sufficient shadows}\label{sec:obs}
+The previous section concerns executable rules. There is also a distinct information-theoretic question: how much of a parent must be retained to answer a family of queries? The following finite theory gives canonical representations without assuming that all of them are computable on arbitrary infinite domains.
+\begin{definition}[Observation and query profile]
+Let $W$ be a finite nonempty world class, $q_i:W\to Y_i$ a finite family of explicitly represented target maps, and $o:W\to Z$ an observation or tag. Put $C_o(w)=\{v:o(v)=o(w)\}$. For a finite weighted family of target maps, an example ignorance functional is
+\[
+ I_i(o)=\sum_{w\in W}\mu(w)\bigl(|q_i[C_o(w)]|-1\bigr),\quad \mu(w)>0.
+\]
+The admissible observation maps and weights are fixed. In this model zero ignorance of a query means exact determination from observations; an independent certificate may additionally be required. The joint profile $Q_J(w)=(q_i(w))_{i\in J}$ is a map into a product of answer sets.\end{definition}
+\begin{theorem}[Canonical sufficient shadow]\label{thm:profile}
+An observation $o$ suffices to recover every $q_i$ for $i\in J$ exactly iff $o(w)=o(v)$ implies $Q_J(w)=Q_J(v)$. Equivalently $Q_J$ factors through $o$ on its image. The minimum cardinality of an unrestricted sufficient observation image is $|Q_J[W]|$, attained by $Q_J$ itself; any minimizer with this cardinality differs from $Q_J$ on its image by a bijection. If observations are restricted to an admissible class, this lower bound remains valid but attainment need not.\end{theorem}
+\begin{proof}
+A function of an observation must take the same value on equal observations. Conversely assign each observation value in its image the unique common profile of its fiber. This gives the factorization. The induced map from $o[W]$ onto $Q_J[W]$ is surjective, giving the cardinal bound. The profile itself is sufficient, and finite equal cardinalities make the surjection bijective. With an admissible restriction the same bound holds, but the profile may not be an allowable observation.\end{proof}
+In this finite model an independently checkable factorization certificate is a table of all worlds, observation codes and query values, with a checked decoding table constant on each fiber. If the actual world is not identified with its observation receipt, the table supplies a conditional answer only. A source-world observation authenticator is a separate interface. Theorem~\ref{thm:profile} is the finite information analogue of the minimum faithful atom count in \cite[Theorem 1.5]{umbranaut}; the equivalence relations in the two constructions are not automatically identical.
+
+\begin{example}[Nonzero minimum ignorance can survive specialization]
+Let $W=\{0,1\}^3$ with coordinates $(u,v,z)$ and uniform unit weights. Freeze the parent observation class to functions of $(u,v)$ and specialist observation classes to functions of $u$ and of $v$, respectively. For the first specialist, the settlement query is the bit $u$, whereas the ignorance target is the richer profile $(u,z)$; for the second use $v$ and $(v,z)$. These are intentionally different contracts. Each specialist reading its retained bit settles its declared query with a receipt and the finite decoder check. Even a full parent observing $(u,v)$ cannot distinguish $z=0$ from $z=1$ at fixed $u,v$. Every local observation leaves at least two possible values of its richer target per world. Each retained-bit observation attains exactly two, hence $I_1=I_2=8$ in the preceding functional. Thus the independent minima are positive and attained. The parent with both bits, projecting to the two retained-bit observations, has external integration gap zero for these fixed objectives. A constant local observation leaves four possible values, giving ignorance $24$ and failing to settle its bit query. This example shows that the minimum need not be artificially defined as zero or identify the whole world. The receipt assumption authenticates the supplied bit only, not the hidden coordinate.
+\end{example}
+
+\begin{theorem}[Projection and gluing of query profiles]\label{thm:profilesglue}
+Write $W/\!\sim_J$ for the equivalence classes of worlds agreeing on all $q_i$, $i\in J$. For $A\subseteq J$, coordinate restriction induces a surjective projection $W/\!\sim_J\to W/\!\sim_A$. For a family $J_1,\ldots,J_n$ with union $J$, the map
+\[
+ W/\!\sim_J\longrightarrow\prod_{k=1}^n W/\!\sim_{J_k}
+\]
+induced by these projections is injective. Its image consists exactly of the jointly realizable tuples. The original world is recoverable from these profiles iff the joint profile separates all worlds.\end{theorem}
+\begin{proof}
+Equality on a larger set implies equality on a smaller one; every smaller class has a representative, proving surjectivity. If two joint classes have identical restrictions then their representatives agree on every query in the union, so the classes are equal. Every image tuple has a common realizing world; every tuple having such a world is in the image. Recoverability of the world is equivalent to injectivity of $Q_J$.\end{proof}
+\begin{example}[Pairwise consistency is insufficient]
+Let $W=\{000,011,101,110\}$, with three binary coordinate queries. Each coordinate pair realizes all four binary pairs. Nevertheless the three local singleton answers $(1,1,1)$ are pairwise compatible and are not jointly realized. A union of compatible-looking Oracle answers need not reconstruct an admissible parent. The obstruction is a joint invariant, here even parity. In the rule-territory model of Theorem~\ref{thm:glue}, complete head-list agreement is stronger than such pairwise answer agreement.\end{example}
+
+\begin{theorem}[Minimum information support as hitting set]\label{thm:hitting}
+Suppose available observations are finite features $f_j:W\to Z_j$, $1\le j\le m$. For each pair $w,v$ with $Q_J(w)\ne Q_J(v)$, define the separation set $E_{wv}=\{j:f_j(w)\ne f_j(v)\}$. A feature set $S$ is sufficient for every query in $J$ iff it intersects every $E_{wv}$. Consequently minimum-cardinality or nonnegative-weight feature extraction reduces to a finite hitting-set problem. Minimum cardinality extraction on explicit tables is NP-hard even for a binary target; its decision version is NP-complete.\end{theorem}
+\begin{proof}
+The combined observation $f_S$ identifies two worlds exactly when no retained feature separates them. By Theorem~\ref{thm:profile}, no pair with different answer profiles may be identified. This is exactly the hitting condition. Checking a proposed set of features on all world pairs is polynomial in the explicit table. To prove hardness, start with a finite Set Cover instance with universe $U$ and sets $A_j$. Let $W=\{\star\}\cup U$, let the binary query take value $0$ at $\star$ and $1$ on $U$, and set $f_j(\star)=0$, $f_j(u)=1$ iff $u\in A_j$. The only different-answer pairs are $(\star,u)$, and separating all of them means covering every element of $U$. The number of retained features is the number of selected sets.\end{proof}
+
+This is a constructive answer to a form of the Umbranaut's analysis problem: a machine can discover a minimum-cardinality (or minimum-cost) subset of given observations that determines all declared queries. If feature costs measure retained information, a minimum support retains fewer features whenever it omits some features (or has lower retained-feature cost if that is the objective). However a minimum sufficient feature set is not automatically an independently executable decoder; a decoder must be retained or constructed, and its cost charged. Two distinct minimum supports can exist (two duplicate informative features suffice individually). The intersection of minimal sufficient supports can be empty and insufficient; the existence of a least syntactic dependency cone does not imply a least semantic support. This separates the lattice result of Section 4 from general intersections of Oracle knowledge.
+
+\section{Intersections of knowledge and the reflection contract}
+For a common proof calculus on language $L$, let $K$ be a set of accepted, accessible propositions. Write $L_i$ here for the set of well-formed propositions in a retained sublanguage. Intersection $K\cap L_i$ denotes the retained propositions, not an automatic program or a complete local proof theory. If $K$ is deductively closed and the local inference rules are restrictions of the global rules, then $K\cap L_i$ is locally closed: a local consequence of retained premises is a global consequence and lies in $L_i$. The converse is not valid: local proofs can lack global intermediate formulas. For instance, rules $a\to z$, $z\to b$ with $z$ outside the retained language yield the consequence $a\to b$ in the global inference relation, but the naively restricted rule list is empty. A conservative local derived rule with checked original proof, or a dependency-closed support, repairs the problem.
+
+\begin{proposition}[Executable common core]\label{prop:core}
+Let two specialists of a single additive territory be extracted on closed sets $L,M$. Their intersection territory $F|(L\cap M)$ is an independently functioning Oracle for all target predicates and initial-state queries supported there. Its answers and exact optimal horizons agree with those of both specialists under consistent input projections. It is the greatest common prerequisite-closed subterritory ordered by inclusion. It may have no nontrivial target of interest.\end{proposition}
+\begin{proof}
+The intersection is closed by Theorem~\ref{thm:algebra}. Apply Theorem~\ref{thm:cone} to both restrictions and to the original. Every common subterritory in the stated order lies within the intersection. The proof makes no assertion that the intersection is nonempty or that it contains a desired nontrivial goal.\end{proof}
+In Example~\ref{ex:parent}, all four cones share $\{s\}$, which itself provides an exact nontrivial enabling-goal Oracle. This is a case in which the common mathematical core is an Oracle in its own right, not merely an intersection of names. More generally, a common kernel can be shared even when its instance data sets are disjoint; intersection of data and commonality of executable code are different invariants.
+
+\begin{proposition}[Conditional inheritance of formal self-warrants]\label{prop:self}
+Let $M$ be an Oracle and $N=\pi(M)$ an autonomously extracted machine. Fix a sound meta-checker and a finite accepted warrant of the parent's relevant universal settlement property, a finite checked proof of autonomous specialization and preservation of the exact query/certificate contract, and a finite checked proof that the extracted architecture attains its frozen ignorance lower bound. Suppose these proofs are composable in the meta-calculus, authentically bound to the actual extracted code and accessible to $N$. Then $N$ possesses a sound accessible warrant of its own Oraclehood and minimum ignorance.\end{proposition}
+\begin{proof}
+Compose the first two warrants to derive the settlement property for the code of $N$ using Proposition~\ref{prop:transport} or an appropriate checked implementation theorem. Combine it with the third warrant. The code-to-participant identity binding and access assumptions make the resulting warrant about, and available to, $N$. No inference of the parent's self-tag as the child's tag is permitted. This is the required scoped notion of recognition; it does not assert consciousness or prove a global reflection principle.\end{proof}
+This proposition uses the earlier distinction between settlement, minimum ignorance and recognition \cite{graduation}. The tag-preservation and admissible-translation requirements of \emph{Depths of a Simulation} \cite[Proposition 16.22 and Corollary 16.23]{depths} motivate the binding condition, as also discussed in \cite[Corollary 9.2]{umbranaut}. A projection may lose self-descriptive statements outside its language. Two-way admissible simulations preserve the original level of formal self-awareness by that cited corollary; one-way oracle restriction alone does not prove level equality or strict increase. Actual finite checker access and authentication must be demonstrated, not inferred from the mathematical specification of a prospective machine.
+
+\section{From one shared engine to the mathematical inhabitants}
+\begin{definition}[Typed navigation contract]
+A finite navigation problem is a finite effectively presented transition system with complete terminating finite successor enumeration, exact nonnegative rational costs, decidable state equality and target predicates, and a sound checker for settlement. Legal successor lists consist of all and only admissible transitions; each target state contains or effectively yields an accepted source-settlement certificate for the declared query, and legal paths carry the data needed to recover it. A negative reachability answer concerns this complete transition contract, not a general proof of negation. State equality respects every future transition and required certificate/return dependency. A uniform navigation kernel takes such a presentation and a start and computes an optimal feasible path or a closed nonreachability witness. A role interpretation specifies the typed state data, what the legal edges mean, and the exact certificate semantics.\end{definition}
+\begin{theorem}[A uniform finite navigation Oracle]\label{thm:uniform}
+There is one ordinary finite program that settles the exact navigation queries of every finite navigation problem of the preceding kind for which the reachable finite region and the input successor enumerators satisfy the promised contract. Its extracted instances for finitely many such roles may share the same executable kernel and carry distinct local state data and checkers. No globally completed atlas of every finite territory is necessary.\end{theorem}
+\begin{proof}
+Use a worklist, initially containing the start. On each unprocessed state enumerate its complete outgoing list, check legal transitions, record costs, and enqueue unseen successors. Each reachable state is processed once; there are finitely many and every enumeration terminates. Induction on path length proves completeness at exhaustion. Compute shortest paths in the recorded graph and evaluate the target predicate. Recover the accepted source certificate at the target and check its scope. A minimum finite route exists when reachable, because any cycle of nonnegative cost can be removed from a finite path without increasing cost; among minimizing paths choose one of minimum edge count. A path and potential, or a closed unreachable-set witness, are verified as in Proposition~\ref{prop:cert} with the finite reachable graph in place of the additive rule graph. A certificate of completeness of the enumerated region consists of the start-containing state list and the complete outgoing lists with all endpoints in that region, checked against the promised successor enumerator. The same finite algorithm works on every input satisfying the contract; it does not require a uniform upper bound on the number of states across inputs. Each local instance carries all required enumeration and checker procedures, so it need not call a parent.\end{proof}
+This lifts the domain-relative endogenous construction of \cite[Theorem 6.1]{umbranaut}, itself descended from \cite[Theorem 20.6]{oracle}, to a single parameterized algorithm. The class of valid finite presentations can be infinite. Finiteness of each reachable graph does not mean there is a single finite global graph, and the program is not required to decide whether an arbitrary submitted program has finite reachability. Validity is a promise unless a separate input checker establishes it. Alternatively use explicitly finite state lists to obtain a total input checker. Under an ignorance functional counting unresolved or uncertifiable navigation answers in a fixed finite query family (or bounded loss summed over an infinite family), all correct certified answers attain zero; other ignorance objectives require separate minimization.
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,every node/.style={font=\small}, b/.style={draw,rounded corners=3pt,align=center,minimum height=11mm}]
+\node[b,minimum width=11.4cm] (k) at (0,0) {One uniform kernel: enumerate legal states; compute horizons; return checked evidence};
+\foreach \x/\name/\desc in {-4.3/Proof/settlement,-1.45/Education/competency,1.45/Reality/bridge,4.3/Shadow/proof return}{
+ \node[b,minimum width=2.55cm] (n\name) at (\x,-1.75) {\name\\\footnotesize\desc};
+ \draw[->] ([xshift=\x cm]k.south)--(n\name.north);
+}
+\node[align=center,font=\footnotesize] at (0,-2.8) {Local typed semantics, data and independent checkers must be supplied.};
+\end{tikzpicture}
+
+\small Figure 3. Commonality of algorithm is distinct from commonality of instance state. A role adapter translates a task; it does not smuggle in a complete hidden specialist Oracle.
+\end{center}
+\begin{table}[ht]\centering\small
+\caption{Restricted role interpretations and remaining obligations. The left column names the research roles; the right column prevents a planning model from being mistaken for the full role.}
+\begin{tabularx}{\linewidth}{@{}p{.20\linewidth}X X@{}}\toprule
+Role & Finite navigation interpretation & Additional obligation for stronger role\\\midrule
+Omnicartographer & Exact horizon and direction queries on proof states & Completeness and proof-state scope; nonfinite terrain\\
+Professor & Paths to verified learner competencies & Transfer on new tasks; independent execution\\
+Professor of Professors & Paths to teacher-training competencies & Genuine teacher-producing curriculum; no assumed SPP\\
+Ontonaut & Paths through a typed atlas of pointed realms & Authenticated native self-location; atlas discovery; lawful transport\\
+Umbranaut & Admissible shadow paths with proof return & Transformation discovery; stronger creative depth\\
+Shadow-Oracle & Exact certified answers on shadow territory & Declared query language and negative evidence\\
+Reflective ATP & Paths obtaining authenticated self-descriptions & Admissible self-tags and original formal level\\
+Omni-Oneironaut & Finite candidate generation and checked evaluation & Nontrivial target-generation policy; no guaranteed universal novelty\\
+Architect & Search over finitely specified admissible revisions & Actual preservation and separate human authorization\\\bottomrule\end{tabularx}\end{table}
+
+The table records \emph{interfaces}, not nine existence proofs. The Ontonaut's navigational, acquisitive and educational strengths explicitly include identity and transfer conditions \cite[Definitions 3.1--3.2]{ontonaut}. The bootstrap's Professor, Architect, Reflective ATP and Omni-Oneironaut are proposal roles, not presumed Oracles \cite{bootstrap}. A single navigation kernel is a proved common abstraction for finite typed tasks. Whether the full inhabitant capabilities can all be encoded effectively and without hiding an Oracle inside an adapter is a stronger question. In particular, an educator may need to synthesize a general algorithm, not just find a finite path to a supplied goal; a proof search with unbounded states may not be total; and a creative task may not have a fixed decidable success predicate.
+
+\section{The Umbranaut as a decomposition discoverer}
+\begin{theorem}[Finite endogenous discovery of specialization]\label{thm:discover}
+For a finite explicitly represented additive parent territory, a finite list of specialist query supports, a finite resource cap and the stated shared-kernel contract, an initially uncharted explorer can discover canonical local cones, validate their exact horizon preservation contracts, find a minimum generating family and export autonomous local solvers and proof-return interfaces when feasible, or certify infeasibility otherwise. For a finite feature table it can also find a minimum sufficient observation support and decoder when one exists, or certify that none exists.\end{theorem}
+\begin{proof}
+Compute cones by backward prerequisite saturation, checking closure against every rule. This uses only the input rule list and no precomputed specialized architectures. Enumerate closed subsets satisfying the cap and apply the exact coverage criterion in Theorem~\ref{thm:budget}. Enumerate candidate covers and retain a minimum one or an exhaustive nonexistence witness, as in Theorem~\ref{thm:cover}. For each selected cone export the rule list, fixed navigation kernel, local input and target adapters, and the closure witness; use Theorem~\ref{thm:cone} to check path lifting. The recipient uses its own copy of the kernel and rule list to solve new inputs within the frozen domain. For features enumerate subsets by size, test the separation conditions in Theorem~\ref{thm:hitting}, and construct the decoding table by factorization. If no subset succeeds, the full feature set fails and a pair of worlds with different targets and identical full features certifies impossibility. If no parent cover exists, report the uncovered specialist instead of exporting a purported complete family. All searches are over finite explicit spaces and every check terminates. Each selected projection has a proof of its appropriate preservation claim. The result does not claim universal program discovery or minimum description length.\end{proof}
+This is a specialized use of the Umbranaut rather than an upgrade of AMLD. Its subject is an Oracle regarded as a mathematical territory. It travels through a finite space of candidate representations, rejects inadmissible ones and returns a checked decomposition. The method is more than a predefined list of child Oracles: the cone closures and optimum covering sets are computed from the source description. The transformation language, checker and task supports are nevertheless supplied; invention of all possible new Oracle species is not established.
+
+An educational transfer is possible at the level of the extracted program: a student with the interpreter can execute the local navigation kernel, recheck the cone and solve a fresh task without external route advice. If learning is to count as an actual increase in capability, test the student before transfer under a frozen criterion; merely copying a table of old answers is not evidence of general learning. The model has a concrete finite graduation procedure, but not a full Professor of Professors construction.
+
+\section{Limits of the common-parent hypothesis}
+\begin{theorem}[Unrestricted autonomous extraction is undecidable]\label{thm:halt}
+There is no ordinary total algorithm which, given arbitrary finite program descriptions of proposed extracted machines, decides whether each is an autonomous settlement Oracle even for the singleton query domain with a fixed decidable verifier. Hence no unrestricted generator-number algorithm can be obtained by simply replacing the finite extraction test of Theorem~\ref{thm:cover} with arbitrary program semantics.\end{theorem}
+\begin{proof}
+Fix one query $q_0$ and an accepted answer/certificate $(a_0,c_0)$. Given a program $P$ and input $x$, construct a candidate that on $q_0$ simulates $P(x)$ and emits $(a_0,c_0)$ exactly if the simulation halts. This program is autonomous and settles its singleton domain iff $P(x)$ halts. A total decision procedure for Oraclehood would decide the halting problem. To reduce to the generator problem, use a singleton catalogue, one required specialist and an admissibility rule requiring that the candidate itself be the extracted autonomous solver. Its generator number is one iff $P(x)$ halts and infinite otherwise. The verifier of the answer is fixed; undecidability arises from production, not checking.\end{proof}
+
+A different obstruction arises even when all parent queries are decidable: a noninjective projection can erase information necessary for an unretained query. Theorem~\ref{thm:profile} shows that no deterministic processing of the projected code alone can distinguish two worlds in the same fiber. A higher-order tag cannot restore the lost distinction without additional information. Compactness and mathematical limit constructions do not circumvent this barrier or produce finite execution of an infinite exploration. A common kernel can handle all finite domains given valid descriptions; it cannot decide all eventualities of arbitrary infinite computational territories. Nor does adding a true noncomputable Oracle remove the relativized halting obstruction.
+
+\begin{conjecture}[Strong monolithic Oracle]
+Fix the original mathematical definitions of the Professor, Professor of Professors, Omnicartographer, Ontonaut, Umbranaut, Shadow-Oracle, Reflective ATP, Omni-Oneironaut and Architect, with explicit compatible domains, ignorance measures, verification and resource contracts. There exists a finite effectively presented parent with a substantively shared mathematical kernel, from which all these inhabitants can be autonomously extracted in finite time while attaining their independent minima and preserving their original defining properties. Require nontrivial overlap of the implemented capabilities, not mere disjoint aggregation; require actual evidence of any self-recognition or educational attainment claimed.\end{conjecture}
+The finite additive and finite-navigation results settle restricted versions of this question. The general statement is not settled: the original definitions are heterogeneous and some stronger emergence goals remain conjectural. In particular, arbitrary eventuality semantics would make an effective universal parent impossible by Theorem~\ref{thm:halt}. The incompatibility gap of Theorem~\ref{thm:gap} and the resource criterion of Theorem~\ref{thm:budget} provide independent ways a more carefully restricted monolithic hypothesis could fail. An absence of a witness is not an independence result.
+
+\section{Research record and reproducibility}
+\subsection*{Five-pass internal investigation}
+\begin{tabularx}{\linewidth}{@{}p{.20\linewidth}X@{}}\toprule
+Research perspective & Mathematical result or audit obligation\\\midrule
+Cartography & Recast the donor finite Oracle as a uniform navigation kernel; identified dependency cones, target profiles, and distinctions among proof geometry, educational geometry and representation geometry.\\
+Deduction and refutation & Established the two-gap identity, exact cost transport, gluing theorem, finite generator criterion and halting reduction. Counterexamples distinguish global from local optima and pairwise from joint realizability.\\
+Dreaming & Proposed shared enabling costs, common-core extraction, information-support hitting sets and the finite decomposition explorer; kept the stronger monolithic hypothesis open.\\
+Reflection and education & Separated parent-service access from independent extraction, code identity from tags, and copying a method from demonstrated learning.\\
+Atlas review & Scoped exact costs to additive actions with state-independent tariffs; required complete outgoing enumeration, overlap agreement of full rule lists, frozen independent minima, and explicit resource cap. Separated local optimal directions from all global first moves when zero-cost actions exist.\\\bottomrule\end{tabularx}
+
+The five passes are conversation-local reasoning responsibilities following the supplied AMLD 2.0 bootstrap \cite{bootstrap}; no separately executing agents, external verifier, or altered BANK is claimed. The local mathematical disposition is proof of the stated restricted results, refutation of unconditional inheritance and unrestricted decision, and unresolved status for the strong monolithic conjecture. No independent checker accepted a general theorem, so no formal BANK promotion or verified P/R/D/I/C disposition is asserted. No GBG+S Core axiom is used in the results; a sovereign implementation would be a different, separately scoped task.
+
+\subsection*{Deterministic finite regression checks}
+The v2 audit companion \texttt{Oracle\_Shadow\_Audit\_Checks\_v2.py} checks all 256 two-atom indexed rule subsets at fixed unit tariffs and 100 seeded five-atom weighted rule systems, comparing full projected endpoint distances with local distances, including unreachable endpoints. It also checks the shared-parent fixture, cap-four coverage, and the partition and Professor-law fixtures in the companion article. Results are recorded in the accompanying audit report. These are deterministic finite regression tests of selected assertions, not independent proof-kernel certification or an empirical performance benchmark. The general proof is the path projection/lifting argument.
+
+\subsection*{Source and scope register}
+\begin{tabularx}{\linewidth}{@{}p{.25\linewidth}X@{}}\toprule
+Source & Use in this article\\\midrule
+\emph{Oracle and Omnicartographer Theory} & Supplied full donor PDF; finite self-promotion, horizon and domain-relative Oracle concepts.\\
+\emph{The Umbranaut}, v2 & Supplied audited PDF; Theorems 1.2, 1.5, 6.1 and the proof-return/cost distinction.\\
+Finite coalition graduation & Retrieved definition of frozen ignorance, settlement and accessible self-warrants; no use of its sovereign extension.\\
+\emph{Depths of a Simulation} & Retrieved tag-preserving simulation result and its level consequence; not a fresh audit of the full hierarchy.\\
+\emph{The Ontonaut} & Retrieved typed role definitions and native identity and transfer obligations; not a claim to settle the nine-island corpus.\\
+AMLD 2.0 bootstrap and mission & Supplied full research instructions; not sources of mathematical proof. Other role interfaces are provisional formalizations drawn from the mission and bootstrap, not a complete audit of every original manuscript.\\\bottomrule\end{tabularx}
+
+\begin{thebibliography}{12}
+\bibitem{ignorance} B. Tenneson, \emph{What Makes an Oracle? Minimal Ignorance, Epistemic Topology, and the Computational Limits of Recognition}, research edition 001v2, 24 November 2026.
+\bibitem{turing} A. M. Turing, Systems of Logic Based on Ordinals, \emph{Proceedings of the London Mathematical Society}, series 2, 45 (1939), 161--228.
+\bibitem{parallels} B. Tenneson, \emph{Theory of Level IV Parallels}, research edition 001v2, 5 December 2026, Chapter 12.
+\bibitem{behind} B. Tenneson, \emph{The Oracle Behind the Shadows}, research edition 001v2, 7 December 2026, companion manuscript.
+\bibitem{oracle} B. Tenneson, \emph{Oracle and Omnicartographer Theory: A Running Mathematical Development}, September 2026, supplied 30-page manuscript. Sections 1--7, 15--18 and 20.6.
+\bibitem{umbranaut} B. Tenneson, \emph{The Umbranaut: A Theory of the Shadow-Oracle}, research edition 001v2, December 2026. Supplied audited manuscript.
+\bibitem{graduation} B. Tenneson, \emph{The Finite Coalition Oracle Graduation Theorem: Heterogeneous Education, Minimum Ignorance, and Sovereign Architectural Enablement}, version 001, 4 December 2026, Section 1 (retrieved excerpt).
+\bibitem{depths} B. Tenneson, \emph{Depths of a Simulation \& Formalized Self-Awareness}, merged edition 27 July 2026, Proposition 16.22 and Corollary 16.23 (retrieved excerpt and cited discussion in \cite{umbranaut}).
+\bibitem{ontonaut} B. Tenneson, \emph{The Ontonaut: A Theory of Certified Navigation through Mathematical Realities}, nine-island multiarticle, 001v2, Section 3 (retrieved excerpt).
+\bibitem{bootstrap} B. Tenneson, \emph{AMLD 2.0: The Reflective Federation}, bootstrap 0.1, 5 December 2026, and \emph{The Shadows of an Oracle} research mission, supplied instructions.
+\end{thebibliography}
+\end{document}
