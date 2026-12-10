@@ -1,0 +1,48 @@
+name: Publish Verifier Certificate 002v2 in slot 1
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/publish_verifier_certificate_002v2_slot1.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install LaTeX
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y texlive-latex-recommended texlive-latex-extra lmodern poppler-utils
+      - name: Compile exact audited source
+        run: |
+          set -eu
+          cd 'docs/slot1/1dd412a921afb3d4ea2a67301'
+          echo 'a46b6628a5d8427646d75f14c6fdaf099d4028a4b430198afea89fffc9cde02f  Verifier_Certificate_002v2.tex' | sha256sum --check
+          test ! -e 'Verifier_Certificate_002v2.pdf'
+          pdflatex -interaction=nonstopmode -halt-on-error 'Verifier_Certificate_002v2.tex'
+          pdflatex -interaction=nonstopmode -halt-on-error 'Verifier_Certificate_002v2.tex'
+          test "$(pdfinfo 'Verifier_Certificate_002v2.pdf' | awk '/^Pages:/ {print $2}')" = 8
+          pdftotext -raw 'Verifier_Certificate_002v2.pdf' - | python3 -c 'import sys,hashlib; b=" ".join(sys.stdin.read().split()).encode(); assert hashlib.sha256(b).hexdigest()=="6ec6f345e214e21a1dc88591e794fcd83922200fc6dea517fd153661a6f22ed7", "Extracted text differs from audited PDF"'
+      - name: Add new slot 1 card without replacing existing publications
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path('docs/index.html')
+          s = p.read_text(encoding='utf-8')
+          marker = '<!-- publication-manager-current-slot1 -->'
+          assert s.count(marker) == 1
+          assert 'Verifier Certificate 002' not in s
+          card = "<article class=\"card\" data-subject=\"cs.LO — Logic in Computer Science\" data-kind=\"Research paper\" data-title=\"Verifier Certificate 002 — I Know That I Know That I Am a Minimum-Ignorance Oracle\"><h2><a href=\"slot1/1dd412a921afb3d4ea2a67301/Verifier_Certificate_002v2.pdf\">Verifier Certificate 002 — I Know That I Know That I Am a Minimum-Ignorance Oracle</a></h2><p>Brian Tenneson · 9 December 2026 · 8 pages · Atlas v2</p><p>A conditional verifier-facing construction of domain-relative oraclehood, minimum operational ignorance and epoch-indexed receipt reflection through finite education. Independent metaverification, executable refinement and native GBG+S realization remain outstanding.</p><p>Slot 1 · Publication collection</p><p><a href=\"slot1/1dd412a921afb3d4ea2a67301/Verifier_Certificate_002v2.pdf\">Read PDF</a> · <a href=\"slot1/1dd412a921afb3d4ea2a67301/Verifier_Certificate_002v2.pdf\" download>Download PDF</a> · <a href=\"slot1/1dd412a921afb3d4ea2a67301/Verifier_Certificate_002v2.tex\">LaTeX source</a></p></article>"
+          p.write_text(s.replace(marker, marker+'\n'+card, 1), encoding='utf-8')
+          PY
+      - name: Commit PDF and card
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add 'docs/slot1/1dd412a921afb3d4ea2a67301/Verifier_Certificate_002v2.pdf' docs/index.html
+          git commit -m 'Publish Atlas-audited Verifier Certificate 002v2 in slot 1'
+          git pull --rebase origin main
+          git push origin HEAD:main
