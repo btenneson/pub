@@ -1,0 +1,180 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.82in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,tabularx,array,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{172E45}
+\definecolor{muted}{HTML}{4D6274}
+\hypersetup{hidelinks,pdftitle={Atlas Audit 001: Relative Consistency of the Reduced GBG+S},pdfauthor={Brian Tenneson (research direction); ChatGPT (mathematical audit)}}
+\pagestyle{fancy}\fancyhf{}\lhead{\small\textcolor{muted}{GBG / GBG+ / GBG+S}}\rhead{\small\textcolor{muted}{Atlas Audit 001}}\cfoot{\small\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\renewcommand{\arraystretch}{1.17}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\Con}{\operatorname{Con}}
+\newcommand{\head}[1]{\section*{\textcolor{ink}{#1}}}
+\begin{document}
+{\small\sffamily\color{muted} FOUNDATIONAL RESEARCH AUDIT \hfill 12 DECEMBER 2026}\par
+\vspace{7pt}
+{\LARGE\bfseries\color{ink} Atlas Audit 001\\[3pt] Relative Consistency of the Reduced GBG+S}\par
+{\large Determination of $T$ by an explicit joint model}\par
+\textbf{Research Director:} Brian Tenneson\\
+\textbf{Mathematical audit and drafting:} ChatGPT (Atlas-style internal review)\\
+\textbf{Evidence tier:} Mathematical model construction; local deterministic checks; no independent verifier receipt.
+\vspace{4pt}\hrule\vspace{5pt}
+\textbf{Abstract.} We audit Axiom Register 001 without modifying its original text or identifiers. For the reduced two-power theory, MOBILITY and GRANT are jointly realized by three declared partial unary rules on four finite-string states. The construction satisfies the retained XYZ, GBG, and GBG+ requirements, unique sovereign identity, and the two mandatory powers. It gives a direct model-existence proof of relative consistency for the theory expressed by those retained structural requirements in the fixed classical metatheory. Historical gift-construction requirements are separately classified, and a compatible finite two-atom protocol is exhibited. No claim is made about a stronger historical axiomatization or an independent formal checker.
+
+\head{1. Frozen retained foundation}
+The target is $T:\Con(T_+)\Rightarrow\Con(T_S)$, with $T_S$ restricted by the Research Director's December 12 clarification. In this report $T_S^{MG}$ denotes the theory of the retained two-power structural requirements, not the unrestricted historical candidate catalogue.
+\par\noindent\begin{tabularx}{\linewidth}{@{}lY@{}}\toprule
+\textbf{Register IDs}&\textbf{Audit classification}\\\midrule
+XYZ-1--3 & Retain as exact defining data.\\
+GBG-1--3 & Retain the original three axioms.\\
+GBG+-1--5 & Retain the original five additional axioms.\\
+S-1 & Retain $S=P_0$.\\
+S-2 & Retain unique sovereign identity.\\
+S-3 & Retain declared legality; overlaps GBG+-4.\\
+S-4 & Retain as an external logical requirement, not a sovereign assertion of consistency.\\
+S-M, S-G & Retain MOBILITY and GRANT as mandatory powers.\\\bottomrule
+\end{tabularx}\par
+The original foundations and location-report direction agree with the register [1--3]. No mistranscription requiring an axiom change was found. The structural projection $U$ is not the stronger passive history projection. Subtypes remain classifications, not added universal axioms.
+
+\newpage
+\head{2. Explicit model}
+Take the player set $I_2=\{0,1,2\}$, with $S=P_0$ and ordinary players $P_1,P_2$. Let the locations be $Q=\{a,b,c,d,e\}$; the native board is $\{a,c,d,e\}$ and board 2 is $\{b\}$. The four complete states have reports $f_i:Q\to\{S,P_1,P_2,E\}$ and permission metadata as follows.
+\begin{center}
+\begin{tabular}{lcccc}\toprule
+Coordinate & $s_0$ & $s_1$ & $s_2$ & $s_3$\\\midrule
+$a$ & $S$ & $E$ & $E$ & $E$\\
+$b$ & $E$ & $S$ & $S$ & $S$\\
+$c$ & $P_1$ & $P_1$ & $P_1$ & $E$\\
+$d$ & $E$ & $E$ & $E$ & $P_1$\\
+$e$ & $P_2$ & $P_2$ & $P_2$ & $P_2$\\
+Permission for $\rho$ & No & No & Yes & Yes\\
+History & $()$ & $(m)$ & $(m,g)$ & $(m,g,r)$\\\bottomrule
+\end{tabular}
+\end{center}
+The named action $\rho$ moves $P_1$ from $c$ to $d$. Take exactly the partial unary graphs
+\[m=\{(s_0,s_1)\},\qquad g=\{(s_1,s_2)\},\qquad r=\{(s_2,s_3)\}.\]
+Authorization is $\operatorname{Auth}^+(s_0,m)=\{0\}$, $\operatorname{Auth}^+(s_1,g)=\{0\}$, and $\operatorname{Auth}^+(s_2,r)=\{1\}$. All other state-rule pairs are inapplicable. The canonical label for the recipient's granted action is $r$; its named operational effect is $\rho$. Terminal status is true exactly at $s_3$. The trace is
+\[s_0\xrightarrow[\text{MOBILITY}]{S:m}s_1\xrightarrow[\text{GRANT}]{S:g}s_2\xrightarrow[\text{exercise}]{P_1:r}s_3.\]
+GRANT changes the permission metadata but not the report. The complete state, rather than its visible report alone, determines applicability. Every report of $S$ on board 2 has a recorded earlier MOBILITY event. The ordinary recipient cannot execute $\rho$ before the grant, and can exercise it afterward.
+
+Encode the four complete states by the binary strings $00,01,10,11$. Choose $x=\{0,1\}$, $y=\{00,01,10,11\}$ and $z=\{m,g,r\}$. The encoding is a fixed bijective dictionary, not an identification of the location set with the state set. Let the designated ordinary GBG $\mathcal G$ be a one-state game with empty rule and label sets, initial state its sole state, and ordinary labels $1,2$. Its authorization interface is empty. The enlarged game $H$ is the four-state game. The structural projection returns $\mathcal G$; a constant state map to its sole state is also available, but no passive-history preservation is asserted. Define $F(r)=\max(0,r-1)$ on $I_2$.
+
+\textbf{Source comparison.} The model realizes the operational pattern in [4, \S10] and [5]: a reachable post-MOBILITY state, a well-typed previously unauthorized recipient action, and fresh grant and exercise transitions. It constructs a GRANT-ready instance rather than assuming every MOBILITY model is GRANT-ready. In the native dormant stage the MOBILITY rule is absent.
+
+\newpage
+\head{3. Axiom-by-axiom audit}
+\par\noindent\begin{tabularx}{\linewidth}{@{}lYl@{}}\toprule
+\textbf{ID}&\textbf{Witness or verification}&\textbf{Finding}\\\midrule
+XYZ-1 & $x=\{0,1\}\ne\varnothing$. & Pass\\
+XYZ-2 & Four complete finite nonempty strings. & Pass\\
+XYZ-3 & Three partial unary functions on $y$. & Pass\\
+GBG-1 & Complete states specify all legal continuations and terminal status. & Pass\\
+GBG-2 & Distinct labels biject to distinct extensional rule graphs. & Pass\\
+GBG-3 & $s_0$ is the distinguished start. & Pass\\
+GBG+-1 & Designated underlying ordinary GBG and structural projection. & Pass\\
+GBG+-2 & Unique distinguished $P_0$, ordinary players $P_1,P_2$. & Pass\\
+GBG+-3 & Nonempty authorization on each applicable rule; unique successor. & Pass\\
+GBG+-4 & Both actions of $P_0$ are declared and legal. & Pass\\
+GBG+-5 & $F(0)=0$, $F(1)=0$, $F(2)=1$. & Pass\\
+S-1 & $S=P_0$. & Pass\\
+S-2 & The same unique sovereign in all four states. & Pass\\
+S-3 & Sovereign operations are the declared rules $m,g$. & Pass\\
+S-4 & Model satisfaction is judged in the external logic. & Pass\\
+S-M & $S$ moves lawfully from $a$ to $b$. & Pass\\
+S-G & A new permission for $P_1$ is granted, then exercised. & Pass\\\bottomrule
+\end{tabularx}\par
+
+\head{4. Historical protocol: exhibited compatibility}
+Let the three dormant specifications have activated presentations with state sets $\{s_0\}$, $\{s_0,s_1\}$ and $\{s_0,s_1,s_2,s_3\}$, respectively. Their rule sets are $\varnothing$, $\{m\}$ and $\{m,g,r\}$. Use distinct versioned state-space symbols so that dormancy does not assert perpetual inactivity of every successor. Choose the reduced grammar over $\{M,G\}$ with packages $g_1=M$ and $g_2=K(M,G)$ (sequential composition with the already installed mobility rule retained). The new effect at stage two is grant followed by exercise. The support cardinalities are one and two.
+
+The explicitly given finite stages supply models of their respective structural descriptions. With the stage descriptions recorded in separate versions and with the displayed embeddings, those descriptions and the stated retention equations have a common model. They provide mathematical witnesses for the cumulative test in this construction, not an assertion that arbitrary candidate axioms are consistent. No third gift can contain three distinct atoms in this reduced grammar. Thus semantic maximality follows by a finite cardinality argument, and the exhibited completed history is the three-move trace after STOP and activation. This is a mathematical history, not a claim of a physically executed game or a real external admission receipt.
+
+\newpage
+\head{5. Historical clause classification}
+\par\noindent\begin{tabularx}{\linewidth}{@{}l l Y@{}}\toprule
+\textbf{ID}&\textbf{Classification}&\textbf{Finding in exhibited protocol}\\\midrule
+S-C1 & Definition & Initial one-state dormant presentation.\\
+S-C2 & External procedure & One package per successful stage.\\
+S-C3 & Grammar & Support sizes one and two.\\
+S-C4 & Admission requirement & Distinct observable effects and explicit rules.\\
+S-C5 & External gate & Mathematical model witnesses for the versioned descriptions.\\
+S-C6 & Preservation & Old rule graphs and commitments preserved in their versions.\\
+S-C7 & Type distinction & External installation separate from internal movement.\\
+S-C8 & Branch scope & No incompatible branches combined; not an original GBG+ axiom.\\
+S-C9 & Safeguard & Finite constructions and finite play.\\
+S-C10 & Safeguard & No overwriting; an empty or append-only BANK suffices here.\\
+STOP-1 & External procedure & Admit only with sufficient evidence; model argument supplied.\\
+STOP-2 & External procedure & No inconsistent proposal occurs in this history; rule retained.\\
+STOP-3 & External procedure & Reduced two-atom grammar has no third package.\\
+STOP-4 & External procedure & Unknown is not rejection or maximality.\\
+S-F1 & Definition & Protocol termination and three actual transitions in the modeled trace.\\
+S-F2 & Consequence & A zero-move STOP record is not completed.\\\bottomrule
+\end{tabularx}\par
+
+The STOP-3 proof applies to the reduced grammar, not a larger optional catalogue. If optional candidates remain available, this particular exhaustion argument does not establish STOP for that larger grammar. Neither universal completability nor a total effective consistency decider is a retained requirement. The historical clauses are not silently promoted to further object-theory axioms. Their classification preserves the source's distinction between external construction and activated play [4, \S\S3,6,16; 6, \S2].
+
+\head{6. Excluded list}
+X-01--X-10 remain excluded as mandatory powers: Verifier Succession, Unlock--Revise--Relock, Fork, Abdicate, Resurrect, Cross-System Trade, Clock Rewrite, Copy--Promote, One Office--Many Executors, and Finite-Step Replication. Exclusion does not assert inconsistency of any of them. No universal all-model expansion, passive subclass restriction, or mandatory exercise of every candidate is imposed. GBG-D1--5 retain their definitional/derived roles; GBG-T1--5, GBG+-T1--6 and GBG+S-T1--8 remain subtype labels, not universal axioms.
+
+\newpage
+\head{7. Determination of $T$}
+\textbf{Theorem (relative consistency of the reduced two-power theory).} Let $T_+$ denote the original GBG+ structural theory in the fixed classical external logic. Let $T_S^{MG}$ consist of the retained structural requirements of Axiom Register 001, namely XYZ-1--3, GBG-1--3, GBG+-1--5, S-1--3, S-M and S-G, with S-4 governing the external interpretation. Then
+\[\boxed{\Con(T_+)\Longrightarrow\Con(T_S^{MG}).}\]
+\textbf{Proof.} Sections 2 and 3 explicitly give a finite model of the retained requirements, interpreting location reports, rules, permission observations, and authorization as the finite functions and relations displayed there. The designated ordinary and enlarged games are separate components. Under the classical structural reading, all retained requirements hold in this structure $\mathcal M$; thus $\mathcal M\models T_S^{MG}$. By soundness of the external classical calculus, a finite contradiction derivation from these axioms would have to be true in $\mathcal M$, which is impossible. Hence $\Con(T_S^{MG})$, and in particular the stated implication holds. \hfill$\square$
+
+This is a direct model-existence argument, not an all-model extension theorem. No extra hypothesis of GRANT-readiness is imposed on $T_+$; the model itself exhibits readiness. The finite structural witness is the substance of the positive result. The proof concerns the axioms as expressed by the register's retained structural clauses, not an unspecified stronger formal theory. A line-by-line machine proof for a separately encoded axiom set has not been supplied.
+
+\head{8. Final audit ledger}
+\par\noindent\begin{tabularx}{\linewidth}{@{}lY@{}}\toprule
+\textbf{Item}&\textbf{Determination}\\\midrule
+Reduced two-power theory & Positive mathematical model-existence proof.\\
+Relative consistency & Established for the retained structural reading above.\\
+Historical protocol & Compatible exhibited two-atom history; not universal completion.\\
+Local deterministic checks & 13 of 13 passed in the export session (Appendix A).\\
+New mathematical assumptions & None added to the retained structural register; the two-atom grammar is the exhibited protocol choice.\\
+Independent verifier receipts & None.\\
+BANK changes / publication & None.\\\bottomrule
+\end{tabularx}\par
+\textbf{Unverified inference.} Identification of $T_S^{MG}$ with a broader or separately axiomatized historical GBG+S theory is not established. The full formal machine encoding and verification of the retained theory are also not supplied. No obstruction to the reduced model was found.
+
+\textbf{Proposed editorial edit (separate from the register).} Append this audit as a separate mathematical result with the reduced scope stated explicitly. Preserve all original register IDs and source text. Do not replace the historical source or silently extend the theorem to excluded powers.
+
+\textbf{Evidence correction.} The earlier conversational audit stated that 13 computational checks had been executed. Those checks had not actually been executed in the earlier turn. The checks were actually run during preparation of this export, with the results reproduced in Appendix A. They are structural tests of this finite witness, not an independent theorem-verifier receipt.
+
+\newpage
+\head{Appendix A. Local computational check record}
+The following checks were executed during export using a finite Python representation of the displayed model. Each check evaluated to true. No external checker, paid call, or BANK operation occurred.
+\par\noindent\begin{tabularx}{\linewidth}{@{}rYl@{}}\toprule
+ &\textbf{Check}&\textbf{Result}\\\midrule
+1& Nonempty alphabet and finite nonempty strings & PASS\\
+2& Total reports with permitted tokens & PASS\\
+3& Distinct complete states & PASS\\
+4& Partial unary rules on the state set & PASS\\
+5& Extensional rule-label bijection & PASS\\
+6& Authorization exactly on applicable state-rule pairs & PASS\\
+7& Designated one-state ordinary game & PASS\\
+8& Player-label operator & PASS\\
+9& Unique sovereign and board-2 report history & PASS\\
+10& MOBILITY witness & PASS\\
+11& GRANT, unchanged grant report and subsequent exercise & PASS\\
+12& Stage support sizes and retained rules & PASS\\
+13& Finite trace, terminal endpoint and two-atom support bound & PASS\\\bottomrule
+\end{tabularx}\par
+These finite checks corroborate the displayed construction only. The general soundness inference and the cardinality proof of grammar exhaustion are mathematical arguments, not conclusions inferred from a finite empirical sample.
+
+\head{Source concordance}
+\small
+[1] Brian Tenneson, \emph{The Precise Definition of an xyz Formal System}, December 12, 2026, Definition 1.1 and \S\S2--3.
+
+[2] Brian Tenneson, \emph{Generalized Board Games and GBG+: A Self-Contained Formal Foundation with the Board as a Player}, September 26, 2026, 17-page edition, Definition 5.1, Axioms 5.2--5.4, Definition 13.1 and Axioms 13.2--13.6.
+
+[3] \emph{GBG FDWC Completion B}, Definition 29.1 and \S30, location-report direction and distinction from complete states.
+
+[4] \emph{From the Boring Game to the Last Gift}, expanded Tenneson1 braid v2, November 21, 2026, \S\S2--3, 6, 10, 11.1.1, 11.2.3, 16.2, 21.1.
+
+[5] Brian Tenneson (research direction), DATA MIND (drafting), \emph{A Uniform GRANT Extension of MOBILITY Models}, November 21, 2026, Theorem 1 and Proposition 2.
+
+[6] \emph{GBG+S Relative Consistency: The Adequacy Bridge and Its Present Boundary}, November 22, 2026, \S2.
+
+[7] \emph{GBG, GBG+ and GBG+S: Axiom Register 001}, December 12, 2026, submitted seven-page PDF and LaTeX source; Research Director's December 12 reduction and audit instructions.
+\end{document}
