@@ -1,0 +1,62 @@
+name: Publish Atlas Audit 001 in PUB slot 1
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/publish_atlas_audit_001_slot1.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install LaTeX
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y texlive-latex-recommended texlive-latex-extra lmodern poppler-utils
+      - name: Compile exact audited source and validate
+        run: |
+          set -eu
+          cd 'docs/slot1/1c0b6cb6a84f9bd6f15183fb'
+          echo '3753d356a5f67c2100e11ceeb74645d0a57160e143111a61ee59adfafd294b7e  GBG_GBGplus_GBGplusS_Atlas_Audit_001.tex' | sha256sum --check
+          test ! -e GBG_GBGplus_GBGplusS_Atlas_Audit_001.pdf
+          pdflatex -interaction=nonstopmode -halt-on-error GBG_GBGplus_GBGplusS_Atlas_Audit_001.tex
+          pdflatex -interaction=nonstopmode -halt-on-error GBG_GBGplus_GBGplusS_Atlas_Audit_001.tex
+          test "$(pdfinfo GBG_GBGplus_GBGplusS_Atlas_Audit_001.pdf | awk '/^Pages:/ {print $2}')" = 6
+          pdftotext -raw GBG_GBGplus_GBGplusS_Atlas_Audit_001.pdf audit-check.txt
+          python3 - <<'PY'
+          from pathlib import Path
+          s = ' '.join(Path('audit-check.txt').read_text(encoding='utf-8').split())
+          for phrase in ('Atlas Audit 001', 'Final audit ledger', 'Local computational check record', 'Evidence correction', 'Source concordance'):
+              assert phrase in s, f'Missing expected text: {phrase}'
+          assert s.count('PASS') >= 13
+          print('Expected audit sections and local check record present.')
+          PY
+          if grep -E 'There were undefined references|Citation .* undefined|Reference .* undefined' GBG_GBGplus_GBGplusS_Atlas_Audit_001.log; then exit 1; fi
+          sha256sum GBG_GBGplus_GBGplusS_Atlas_Audit_001.pdf
+      - name: Add new slot 1 entry without replacing existing publications
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path('docs/index.html')
+          s = p.read_text(encoding='utf-8')
+          marker = '<!-- publication-manager-current-slot1 -->'
+          assert s.count(marker) == 1
+          assert 'GBG_GBGplus_GBGplusS_Atlas_Audit_001.pdf' not in s
+          folder = 'slot1/1c0b6cb6a84f9bd6f15183fb/'
+          pdf = folder + 'GBG_GBGplus_GBGplusS_Atlas_Audit_001.pdf'
+          tex = folder + 'GBG_GBGplus_GBGplusS_Atlas_Audit_001.tex'
+          title = 'Atlas Audit 001: Relative Consistency of the Reduced GBG+S'
+          card = f'<article class="card" data-subject="math.LO — Logic" data-kind="Research paper" data-title="{title}"><h2><a href="{pdf}">{title}</a></h2><p>Brian Tenneson (research direction) · ChatGPT (mathematical audit) · 12 December 2026 · 6 pages</p><p>Explicit finite model of the retained two-power MOBILITY–GRANT theory; axiom-by-axiom audit and local structural checks. The broader historical theory and independent formal verification are outside the established scope.</p><p>Slot 1 · Publication collection</p><p><a href="{pdf}">Read PDF</a> · <a href="{pdf}" download>Download PDF</a> · <a href="{tex}">LaTeX source</a></p></article>'
+          p.write_text(s.replace(marker, marker+'\n'+card, 1), encoding='utf-8')
+          PY
+      - name: Commit validated PDF and card
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add 'docs/slot1/1c0b6cb6a84f9bd6f15183fb/GBG_GBGplus_GBGplusS_Atlas_Audit_001.pdf' docs/index.html
+          git commit -m 'Publish Atlas Audit 001 in PUB slot 1'
+          git pull --rebase origin main
+          git push origin HEAD:main
