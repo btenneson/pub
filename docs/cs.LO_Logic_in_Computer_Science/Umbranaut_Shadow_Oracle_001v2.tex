@@ -1,0 +1,528 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.92in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,longtable,tabularx,array,microtype,tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[hidelinks,pdftitle={The Umbranaut: A Theory of the Shadow-Oracle},pdfauthor={Brian Tenneson}]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small The Umbranaut}\fancyhead[R]{\small Research edition 001v2}\fancyfoot[C]{\thepage}\setlength{\headheight}{14pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}\newtheorem{example}[theorem]{Example}\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Cl}{\operatorname{Cl}}\newcommand{\Dir}{\operatorname{Dir}}\newcommand{\N}{\mathbb N}\newcommand{\R}{\mathbb R}\newcommand{\cP}{\mathcal P}\newcommand{\A}{\mathcal A}
+\title{\vspace{-1.2cm}\textbf{The Umbranaut}\\[5pt]\Large A Theory of the Shadow-Oracle\\[8pt]\large Reversible Proof Transport, Representation Geometry,\\ Higher-Order Oracles and Productive Shadow Depth}
+\author{Brian Tenneson\\\small Research direction and originating concepts\\\small Mathematical development assisted by ChatGPT (AMLD 2.0 / DATA MIND)}
+\date{6 December 2026 --- Research edition 001v2 (Atlas internal audit)}
+\begin{document}
+\maketitle
+\noindent\small\textbf{Evidence status.} This manuscript reports mathematical arguments, restricted constructions and an internal adversarial review. It does not assert independent proof-kernel certification, deployment of separate agents, full GBG+S admission, or literature-level novelty. The attached September 2026 donor manuscript \cite{oracle} is the primary source; earlier shadow and self-awareness results are used with their stated scopes \cite{shadow,depths}.\normalsize
+\section{The Fundamental Theorem of Shadow Proof}
+Before introducing the inhabitant, we establish the legitimacy of its territory. The question is not whether a mathematical problem can be renamed, but whether a proof found in a different representation can be returned to its original setting. The first theorem supplies local, finite, independently checkable obligations for such a journey. We begin with finite Horn calculi; these are a tractable laboratory rather than a restriction on the intended subject of the theory.
+
+\begin{definition}[Horn systems and certificates]
+A finite Horn system $F=(X_F,R_F)$ consists of a finite set of atoms $X_F$ and finitely many rules $S\to x$ with $S\subseteq X_F$ and $x\in X_F$. The empty premise set is permitted. Write $\Cl_F(\Gamma)$ for the least rule-closed set containing $\Gamma$, and $\Gamma\vdash_F x$ for membership in it. A certificate is a finite ordered list of premises and rule applications, with indices of earlier supporting lines. A checker verifies membership, rule identity and all dependencies, and a designated conclusion index with the required target. Premise and rule lines may be reused. If the convention instead requires the last line to be the target, truncate the checked derivation at an occurrence of the target.
+\end{definition}
+
+\begin{theorem}[Fundamental Shadow Proof]\label{thm:fund}
+Let $F,G$ be finite Horn systems. Let $T:X_F\to X_G$ be total, and $U:X_G\to\cP(X_F)$. Write $U[S]=\bigcup_{s\in S}U(s)$. Suppose:
+\begin{align}
+ x&\in U(T(x))\subseteq\Cl_F(\{x\}) &&(x\in X_F),\label{eq:rec}\\
+ U(y)&\subseteq\Cl_F(U[S]) &&(S\to y\in R_G),\label{eq:ret}\\
+ T(x)&\in\Cl_G(T[S]) &&(S\to x\in R_F).\label{eq:fwd}
+\end{align}
+Then for every $\Gamma\subseteq X_F$ and $x\in X_F$,
+\[\boxed{\Gamma\vdash_F x\quad\Longleftrightarrow\quad T[\Gamma]\vdash_G T(x).}\]
+Every finite shadow proof of the translated sequent has an effectively constructible original proof. All three conditions are decidable in polynomial time in the explicit descriptions of $F,G,T,U$.
+\end{theorem}
+\begin{proof}
+For the forward implication, translate initial premises by $T$. For each application of $S\to x$, the translated supporting atoms have already been derived. By \eqref{eq:fwd}, a finite derivation of $T(x)$ from them exists. Concatenation (with appropriate line references) gives a $G$-proof by induction on the original proof.
+
+For the reverse implication, use the invariant that every atom $y$ already proved in $G$ has $U(y)\subseteq\Cl_F(\Gamma)$. A shadow premise belongs to $T[\Gamma]$, so the invariant follows from \eqref{eq:rec}. At a rule $S\to y$, all of $U[S]$ lies in $\Cl_F(\Gamma)$. Equation \eqref{eq:ret}, monotonicity and idempotence of closure give $U(y)\subseteq\Cl_F(\Gamma)$. At the last line $T(x)$, \eqref{eq:rec} implies $x\in\Cl_F(\Gamma)$.
+
+For actual extraction, precompute a forward-chaining derivation for each atom required in \eqref{eq:rec}--\eqref{eq:ret}. Append copies with their premises linked to existing original proof lines. Induction on the shadow certificate verifies every appended line. At the conclusion of the translation, $x$ has a checked line (possibly already present); designate that line as the conclusion, or truncate there. The same construction using \eqref{eq:fwd} provides forward proof transport. A closure computation with counters for unsatisfied rule premises takes polynomial time (linear in an indexed explicit rule-incidence representation). There are at most $|X_F|+|R_G|+|R_F|$ closure computations for the tests, plus polynomial-size set and membership checks. Store one forward-chaining derivation per closure, with pointers to the required conclusion lines. This also gives polynomial-size output and polynomial-time transport in the total explicit input and the supplied certificate length, for a single edge. Iterating this bound across an unbounded number of edges does not establish a polynomial bound in the whole tower description. The empty-premise case is included.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Latex, every node/.style={font=\small}, block/.style={draw,rounded corners=2pt,minimum width=4.9cm,minimum height=1.12cm,align=center}]
+\node[block] (a) {Original problem\\$\Gamma\vdash_{F_0}\,?\,x$};
+\node[block,below=1.05cm of a] (b) {First shadow\\$T_1[\Gamma]\vdash_{F_1}\,?\,T_1(x)$};
+\node[block,below=1.05cm of b] (c) {Second shadow\\$T_2T_1[\Gamma]\vdash_{F_2}\,?\,T_2T_1(x)$};
+\node[block,below=1.05cm of c] (d) {Finite-depth shadow\\$T^*[\Gamma]\vdash_{F_n}\,?\,T^*(x)$};
+\node[block,right=2.1cm of a] (e) {Original certificate $\pi_0$\\Check in $F_0$};
+\node[block,right=2.1cm of b] (f) {Returned certificate $\pi_1$\\Check in $F_1$};
+\node[block,right=2.1cm of c] (g) {Returned certificate $\pi_2$\\Check in $F_2$};
+\node[block,right=2.1cm of d] (h) {Discovered certificate $\pi_n$\\Check in $F_n$};
+\draw[->] (a)--node[left]{$T_1$}(b);\draw[->] (b)--node[left]{$T_2$}(c);\draw[->,dashed] (c)--node[left]{$\cdots$}(d);
+\draw[->] (h)--(g);\draw[->] (g)--node[right]{$E_2$}(f);\draw[->] (f)--node[right]{$E_1$}(e);
+\draw[->,very thick] (d)--node[above]{search}(h);
+\end{tikzpicture}
+\caption{The return diagram is a mathematical contract: each downward translation and upward certificate extraction must be justified. The diagram neither assumes new axioms nor guarantees an efficient search.}
+\end{figure}
+
+\begin{corollary}[Arbitrary finite shadow depth]\label{cor:tower}
+For a finite sequence $F_0\xrightarrow{T_1}F_1\to\cdots\xrightarrow{T_n}F_n$ satisfying Theorem~\ref{thm:fund} at each edge, set $T^*=T_n\circ\cdots\circ T_1$. Then $\Gamma\vdash_{F_0}x$ iff $T^*[\Gamma]\vdash_{F_n}T^*(x)$. If $E_i$ denotes the effective return operation at edge $i$, the composite return is $E_1\circ\cdots\circ E_n$ on the corresponding typed proof domains.
+\end{corollary}
+\begin{proof}
+Apply the equivalence repeatedly. A certificate from $F_n$ is returned one edge at a time, with translated hypotheses and target fixed at each edge. Finite composition of total effective maps on their promised certificate domains is effective. No single bound on all finite depths is needed and no infinite expedition is executed.
+\end{proof}
+
+\begin{example}[A smaller world]\label{ex:small}
+Let $F$ have atoms $a,b,c,d,e$ with rules $a\to b,b\to a,c\to d,d\to c,\{b,d\}\to e$. Let $G$ have $A,B,E$, with sole rule $\{A,B\}\to E$. Tag $a,b$ as $A$, $c,d$ as $B$, and $e$ as $E$. Decode $A$ to $\{a,b\}$, $B$ to $\{c,d\}$ and $E$ to $\{e\}$. All three conditions hold; for instance the return of the final rule uses $b,d\to e$, while the translated unary rules are reflexive. From $\{a,c\}$ the shadow proves $E$ in one inference. Return supplies $b,d,e$ in three original inferences. This is smaller in atoms and rules, not necessarily in total execution cost.
+\end{example}
+
+\begin{theorem}[Minimum faithful atom count]\label{thm:min}
+Define $x\sim y$ iff $x\in\Cl_F(\{y\})$ and $y\in\Cl_F(\{x\})$. Among all finite Horn shadows with total atom map $T$ preserving and reflecting every original sequent, the minimum number of shadow atoms is $|X_F/{\sim}|$. A polynomial-time algorithm constructs an optimal shadow satisfying Theorem~\ref{thm:fund}.
+\end{theorem}
+\begin{proof}
+Mutual singleton consequence is an equivalence relation by reflexivity and transitivity of deduction. If $T(x)=T(y)$, reflexivity in the shadow and reflection imply $x\sim y$. Hence distinct classes cannot collide. For attainability let the shadow atoms be equivalence classes, map $T(x)=[x]$, decode $U([x])=[x]$, and replace each rule $S\to x$ by $T[S]\to[x]$. Recoverability is immediate. The forward rule exists. For return, $S\subseteq U[T[S]]$, so $x$ and all its mutually derivable class members follow. Theorem~\ref{thm:fund} applies. Compute each singleton closure, partition, translate and check. All operations are polynomial in the explicit input.
+\end{proof}
+
+\begin{corollary}[Idempotent quotient]
+The quotient $Q(F)$ in Theorem~\ref{thm:min} satisfies $Q(Q(F))\cong Q(F)$, ignoring duplicate or reflexive rules if these are normalized in both presentations.
+\end{corollary}
+\begin{proof}
+If distinct quotient atoms were mutually derivable, their original representatives would be mutually derivable by reflection, a contradiction. A second quotient has singleton classes and merely changes atom names.
+\end{proof}
+
+The optimality criterion is atom count under total atom-to-atom, all-sequent faithfulness. It is not a statement about arbitrary encodings, rule minimization, minimum description length, constrained tagging, or faster discovery. This distinction protects the mathematical content of the theorem.
+
+\section{The scope of proof return and a sharper certificate language}
+\begin{proposition}[General effective calculus version]\label{prop:general}
+Let $F,G$ have effectively checkable finite proof objects for declared judgments, including their contexts. Suppose computable translations on contexts and judgments and effective local proof transformers take original axioms and rule applications to checked shadow derivations. Suppose there is an effective reverse procedure taking every accepted translated sequent proof to an accepted proof of its exact original sequent. Then forward and reverse provability agree on translated sequents; finite compositions preserve this property. A sufficient way to implement reverse transport is a translation of typed judgments and local derivation templates for every shadow rule, with exact recovery of the original hypotheses and goal.
+\end{proposition}
+\begin{proof}
+Induct on the finite original derivation tree, applying each local template to the transformed subproofs. The reverse procedure supplies the other implication. If reverse transport is given by local templates, the same induction on the shadow derivation applies; the boundary recovery condition identifies the exact original judgment. Composition follows as in Corollary~\ref{cor:tower}.\end{proof}
+
+In a first-order calculus the contracts must also handle binding, substitution, eigenvariables and discharged assumptions. A semantic truth-preserving map is not automatically a proof translator. A decoder of objects is not automatically a decoder of certificates. The proposition does not claim decidable admissibility for arbitrary effective calculi.
+
+\begin{proposition}[Local Horn return is sufficient, not necessary]\label{prop:notnecessary}
+There are finite Horn shadows which preserve and reflect every original sequent but admit no $U$ satisfying the three conditions of Theorem~\ref{thm:fund} for their given $T$.
+\end{proposition}
+\begin{proof}
+Take $F$ on $a,b,c,d$ with rules $\{a,c\}\to d$ and $\{b,c\}\to d$. Let $G$ have the same atoms and an auxiliary $z$, with rules $a\to z,b\to z,\{z,c\}\to d$. Let $T$ be inclusion. For any original premise set, $z$ is derivable exactly if $a$ or $b$ was present, and $d$ is derived exactly when it was present or $c$ and one of $a,b$ were present. Thus the original consequences coincide. But recoverability forces $U(a)=\{a\}$, $U(b)=\{b\}$ and $U(c)=\{c\}$. The first two auxiliary rules require $U(z)\subseteq\{a\}\cap\{b\}=\varnothing$. The final rule would then force $d\in U(d)\subseteq\Cl_F(\{c\})=\{c\}$, impossible.
+\end{proof}
+
+The obstruction is disjunctive provenance: a shadow fact may have different alternative supports. A single fixed conjunction of original consequences can erase the very information needed for return.
+
+\begin{theorem}[Exact provenance shadow test]\label{thm:prov}
+For finite Horn systems and a total map $T$, define, for each $y\in X_G$, the family
+\[\mathcal M_y=\min_{\subseteq}\{S\subseteq X_F:y\in\Cl_G(T[S])\}.\]
+Then $T$ preserves and reflects all original sequents iff for each original atom $x$, $\mathcal M_{T(x)}$ equals the inclusion-minimal support family for $x$ in $F$. The test is decidable. On a successful test, every translated positive proof can be returned with an original certificate. Families of minimal supports may be exponentially large.
+\end{theorem}
+\begin{proof}
+Every finite upward-closed family of subsets is determined by its minimal members. The sets of premises deriving an atom are upward closed by monotonicity. Thus equality of the corresponding families is precisely equality of the consequences on all input sets. Enumerating all $2^{|X_F|}$ subsets and testing closure computes the families; recording original derivations on successful minimal supports enables proof return by selecting a support contained in the input. Alternatively compute the original closure on demand. For the lower bound, with atoms $a_i,b_i,c_i$ and $t$, rules $a_i\to c_i,b_i\to c_i$ for $1\le i\le m$ and $\{c_1,\ldots,c_m\}\to t$, the $2^m$ selections of exactly one of $a_i,b_i$ for each $i$ are distinct minimal supports for $t$.\end{proof}
+
+This theorem does not improve the general complexity of proof search. It shows that the local test is a computationally economical sufficient language, not a universal representation of proof provenance. A Shadow-Oracle could advise when to use it and when a richer return contract is required.
+
+\section{Inhabitants and typed shadow spaces}
+\begin{definition}[Realm, tag and shadow edge]
+A realm is a set-sized structure, or an effective presentation thereof, with a declared proof or operational interface. A shadow edge $e:R\to S$ specifies a transformation, applicability conditions, scope, translated queries and a return contract. In a proof-return edge, accepted certificates in $S$ for translated queries can be effectively extracted into accepted certificates in $R$. A stronger faithful edge preserves and reflects all declared judgments. A structural decoder, if present, is a separate operation. An admissible expedition is a finite composable sequence of checked edges and permitted local work.
+\end{definition}
+A shadow may be lossy about structure while faithful about a particular proof interface. It is therefore incorrect to demand both full reconstruction and useful quotient compression from every shadow. For instance the quotient rule system of Example~\ref{ex:small}, considered without the external tagging and return tables, forgets multiplicity of distinct names but retains all atom-sequent consequences through the specified interpretation. The shadows form a typed directed multigraph; two different transformations can have the same endpoints with different return contracts or tariffs. A path is a word in admissible transformations, not necessarily a shortest or productive one.
+
+\begin{definition}[Operational distinctions]
+A \emph{Shadow-Pioneer} is a search process occupying a state consisting of its current representation, task, authenticated translation history, available evidence and remaining permissions. A \emph{Reflective Shadow ATP} enumerates deductions in a specified shadow-construction calculus. An \emph{Umbranaut} is an effective explorer that discovers admissible finite expeditions from supplied primitives, performs permitted work, and returns checked source results; its claims of completeness are domain-relative.
+
+A \emph{Shadow-Cartographer} supplies some certified geometric information about expedition space. A \emph{Shadow-Omnicartographer} answers a declared exact optimal-direction query throughout its specified domain, reporting impossibility or undefined direction as appropriate. A \emph{Shadow-Oracle} supplies specified correct certified answers to a declared family of shadow queries, such as admissibility, reachability, returnability, cost or equivalence. An \emph{Oracle of Shadow-Oracles} answers declared questions about the lower-level Oracle codes, contracts or capabilities. A higher-order Umbranaut performs admissible expeditions in a space of such representations of explorers or their policies. None of these definitions asserts consciousness, global decidability, or existence of an effective answer algorithm for arbitrary domains.
+\end{definition}
+
+These roles are not a total prestige order. An enumerator can be an ATP without knowing shortest expeditions. An Oracle answering only a specified comparison query need not execute proofs or travel. A machine can possess both interfaces. The donor definition of Oracle and Omnicartographer \cite[Secs.~2--4]{oracle} transfers here by typing the objects and query contract, not by an automatic promotion of every ATP to oraclehood.
+
+\begin{theorem}[Finite-depth reflective enumeration]\label{thm:enum}
+Suppose a finite seed and finitely many total computable constructors on finite codes, with decidable applicability and a terminating computation of the proposed local certificate (followed by decidable checking), are given. A rule-driven enumerator can generate every admissible finite shadow word from the seed, retaining its parent and local certificates. If the construction calculus has precisely the corresponding successor rules, this machine is deductively effective for that calculus. A first-hit version halts when a designated reachable finite word is produced.
+\end{theorem}
+\begin{proof}
+Use words, together with the seed identifier where needed, as distinct syntactic formula codes; a successor appends one constructor symbol. Its applicability and proposed certificate are computed from the encoded word, so that the rule relation is fixed rather than depending on a changing ledger. Put $C(\Gamma,1)=\Gamma$ and $C(\Gamma,m+1)=C(\Gamma,m)\cup\{e(w):w\in C(\Gamma,m),\ e\text{ applicable and accepted}\}$. Take $H\equiv0$. From finite input each stage is computable and finite. Induction gives exactly the consequences reached in at most $m-1$ successor applications from an input. The union is the full finitary deductive closure. All SIC monotonicity and persistence conditions hold; the first-hit halting modification freezes after the first occurrence. If $k$ constructors are available, at most $\sum_{j=0}^d k^j$ words from one seed have depth at most $d$. If infinitely many distinct words are reachable, no finite stage exhausts them.
+\end{proof}
+
+The cumulative quotation-pair construction $\sigma(x)=(x,t(x))$, with projection $u(\sigma(x))=x$, gives the one-branch special case of this theorem. The Reflective Shadow ATP in \cite[Thms.~3.3,4.2]{shadow} is an effective rule-driven witness, not an omniscient inhabitant. The new ingredient is branching, checked admissibility and subsequent search over candidate expeditions.
+
+\section{Expedition geometry: the Oracle correspondence}
+The donor manuscript \cite[Secs.~1,4--6,18,20]{oracle} studies a weighted graph of verified proof states. We transplant the central geometric idea, but the new state must contain sufficient data to make the return journey legitimate. A vertex may contain a representation, translated task, stack of return interfaces, obtained certificates, and authenticated resource state. Edges include applying a checked transformation, local proof work, extracting certificates, and finally checking the original sequent. A settlement vertex requires an accepted source certificate, not just a shadow-level answer. If negative evidence is a settlement mode, its own return contract is required; positive-proof transport alone does not transfer refutations or independence.
+
+Let $\mathcal E$ be the resulting directed graph with nonnegative exact costs $w$ (positive in the shortest-path arguments where needed). For a target $q$, let $\Sigma_q$ denote the source-settlement region and
+\[H_q(x)=\inf\{\text{cost}(p):p\text{ is a finite admissible path from }x\text{ to }\Sigma_q\}.\]
+The empty path is allowed at a settlement vertex; the infimum of an empty set is $+\infty$. The target and cost contract are fixed. This is an existential optimum over expeditions, not the runtime of an algorithm finding one.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Latex, every node/.style={font=\small}, b/.style={draw,rounded corners,align=center,minimum width=3.6cm,minimum height=1.05cm}]
+\node[b] (s) {Source state $s$};\node[b,right=6.0cm of s] (t) {Source proof accepted};
+\node[b,below=2cm of s] (u) {First shadow};\node[b,below=2cm of t] (v) {Second shadow with proof};
+\draw[->] (s)--node[above]{direct proof work: $h$}(t);
+\draw[->] (s)--node[left]{discovery + tag}(u);
+\draw[->] (u)--node[above]{tag + search + checking}(v);
+\draw[->] (v)--node[right]{extraction + return}(t);
+\node[align=center] at ($(u)!0.5!(v)+(0,-0.75)$) {An expedition is a complete source-to-source path;\\the lower route is useful only when its charged cost warrants it.};
+\end{tikzpicture}
+\caption{Shadow settlement is measured after returning to the source. The intermediate representation alone is not the settlement region.}
+\end{figure}
+
+\begin{theorem}[Certified geodesic direction]\label{thm:geo}
+At a nonsettlement vertex $x$, if $H_q(y)<\infty$ is attained, an admissible edge $x\to y$ initiates a minimizing expedition from $x$ precisely when
+\[H_q(x)=w(x,y)+H_q(y).\]
+In a finite graph with positive rational weights, the horizon and set of optimal next edges are computable; unreachable vertices have no optimal finite next edge. At settlement the policy stops (no direction is required). If at a nonsettled vertex all outgoing candidates with finite continuation cost are included (and all excluded candidates are certified unreachable), and their total costs $w(x,y)+H_q(y)$ are known within intervals $[L_i,U_i]$, a unique best choice is certified when $U_j<L_i$ for every $i\ne j$.
+\end{theorem}
+\begin{proof}
+Concatenate the edge with a minimizing continuation from $y$. Its length is the displayed sum. Conversely, a minimizing path beginning with this edge must have a minimizing suffix; any shorter suffix contradicts minimality. A shortest finite path can be made simple by removing positive-cost cycles, and finite enumeration (or shortest-path computation) gives all values. Interval separation implies that every possible exact value for $j$ is smaller than every possible exact competing value. Unreachable successors may be represented by exact $+\infty$ and excluded.\end{proof}
+\begin{proposition}[Certified horizon witnesses]\label{prop:potential}
+In a finite expedition graph with positive rational weights, a certificate of the exact finite horizon from $x$ consists of a feasible finite path of cost $h$ to settlement and a nonnegative rational potential $p$ on vertices such that $p(x)=h$, $p(z)=0$ at every settlement vertex, and $p(v)\le w(v,u)+p(u)$ at every edge $v\to u$. Nonreachability is certified by a vertex set containing $x$, disjoint from settlement and closed under all outgoing edges. Every finite exact horizon has such a certificate; every unreachable vertex has a nonreachability certificate.
+\end{proposition}
+\begin{proof}
+Telescoping the potential inequalities along any settlement path gives $p(x)\le$ its cost. The exhibited path gives the matching upper bound. For existence use the actual horizon truncated at $h$, with $\min(+\infty,h)=h$; the triangle inequality for distances implies the edge inequalities after truncation because weights are nonnegative. A minimizing path exists in a finite graph. For nonreachability, take the complete reachable set; closure proves inductively that no path from $x$ leaves it. Checking either certificate is finite in the explicit graph, and neither requires trusting the claimed Oracle output.
+\end{proof}
+
+\begin{proposition}[Nearest attachment is not necessarily globally optimal]\label{prop:attach}
+For a nonempty finite family $\mathcal G$ of certified simple settlement paths in a finite positive-weight graph, let $r_\gamma(v)$ be the cost of the suffix of path $\gamma$ from vertex $v$. Here settlement paths end at settlement; a route is allowed to stop there. The constrained optimization permits a finite walk (not necessarily simple) with a designated attachment, and assumes an attachment is reachable. The best route constrained to attach to one of these paths and then follow it has cost
+\[\min_{\gamma\in\mathcal G,\,v\in\gamma}\bigl(d(x,v)+r_\gamma(v)\bigr).\]
+Minimizing attachment distance $d(x,v)$ alone need not minimize this cost.
+\end{proposition}
+\begin{proof}
+Every constrained path decomposes into an attachment prefix and a specified suffix. Its cost is bounded below by the corresponding sum. Conversely a shortest prefix and that suffix realize the sum when finite. For strict failure, let $x\to a$ cost 1, $a\to z$ cost 100, $x\to b$ cost 2 and $b\to z$ cost 1, where $z$ is settlement. The family consists of the two shortest paths from $a$ and $b$ to $z$. The nearest attachment is $a$ at cost 1, but via $b$ the complete cost is 3 rather than 101. If the family contains every settlement geodesic from every finite-horizon vertex, distance to the union is already zero at every such vertex; the two-stage notion then becomes vacuous. The family must therefore be defined independently (e.g. previously charted paths).
+\end{proof}
+
+The donor's Proposition 1.1 needs attainment and a finite horizon for its literal geodesic interpretation. In an infinite graph with paths of lengths $1+1/n$ to settlement, infimum $1$ need not be attained. Equality with infinity does not certify a direction. The donor's gap test transfers as $2\varepsilon<\Delta$ for uniformly bounded finite estimation error. Unique direction is not automatic: two distinct equal-cost expeditions can both be best.
+
+\begin{corollary}[Induction along a route]
+In unit-cost geometry, if a finite horizon $N$ is exact and the policy continues at every nonsettlement state by taking an edge reducing it by one, a settlement vertex is reached after $N$ steps. In the weighted variants below the policy instead continues by taking an edge satisfying the weighted geodesic equality. For positive integer costs the same argument bounds the number of moves by $N$; for costs bounded below by $\delta>0$, the bound is $\lfloor H_q(x_0)/\delta\rfloor$. Without such a discrete or positive lower bound, horizon descent alone need not force finite termination.
+\end{corollary}
+\begin{proof}
+Telescope $H_q(x_{i+1})=H_q(x_i)-w(x_i,x_{i+1})$. Nonnegative horizons and a positive lower bound preclude more than the specified number of nonsettling steps, assuming the policy can continue at every finite-horizon nonsettlement vertex and $H=0$ only at settlement. For the unit/integer cases the latter follows from the weight lower bound. In general a sequence of positive costs summing to a finite value can have infinitely many terms.\end{proof}
+
+\begin{proposition}[Cost transport and its limits]\label{prop:cost}
+Let $T$ map source vertices to shadow vertices, and let $a,b,c$ be finite nonnegative constants. Suppose every source edge $u\to v$ has a corresponding shadow path from $T(u)$ to $T(v)$ of cost at most $a$ times its source cost, and every shadow settlement path from a translated start admits a returned source settlement path from the original start of cost at most $b$ times its shadow cost plus $c$. Suppose source settlements translate into shadow settlements. Then the two horizons satisfy $H_S(Tx)\le a H_R(x)$ and $H_R(x)\le b H_S(Tx)+c$ whenever $H_R(x)$ is finite (then $H_S(Tx)$ is finite as well). In particular, exact theoremhood preservation alone implies neither equality of horizons nor preservation of geodesics.
+\end{proposition}
+\begin{proof}
+Translate any source settlement path edgewise, sum the inequalities, and take the infimum. Return any shadow settlement path, apply the return cost bound and take the infimum. For a counterexample to exact horizon preservation, take two equivalent presentations of a unary chain and assign weights $1$ and $2$ respectively, or use Example~\ref{ex:small} where the number of shadow inferences differs from the original.\end{proof}
+
+\begin{theorem}[The certified detour test]\label{thm:detour}
+Let a feasible source route with actual cost $h$ or certified cost upper bound $h$ be known. A shadow expedition with a checked feasible route of total cost $a+s+r$ (acquisition and transformation, local work, return and original verification) improves that route if $a+s+r<h$ when $h$ is its actual cost, or if $a+s+r<L$ where $L$ is a certified lower bound for the comparator. If $h$ is only an upper bound, $a+s+r<h$ improves that upper bound, not necessarily the actual best route.
+\end{theorem}
+\begin{proof}
+The checked path has the stated total cost. Comparison is elementary arithmetic. A lower bound applies to every path in the relevant comparator class, so strict inequality proves strict superiority to that class. An upper bound alone supplies no such lower bound.\end{proof}
+This is the shadow analogue of donor Proposition 20.7: a nonsettling excursion can pay for itself by reducing later work. In a joint graph, all costs of cooperating channels must be charged, including work producing the shared lemma, and the lemma must be valid in the receiving scope. A shortest path in an enriched graph is never worse than the old shortest path if all old paths remain available with their exact original costs. Mandatory shadow overhead can invalidate this inclusion argument. Advice must not be counted as an accepted logical step.
+
+\section{Productive depth: a constructive family}
+The strongest test is not whether one can make a proof shorter by renaming its atoms, but whether a second representation reveals an operation that the first did not expose. We give a finite family with explicit reconstruction and cost comparison. This is a separation against declared generic, target-directed search policies, not against all algorithms on the same data. The latter class can emulate the successful shadow policy, making unrestricted universal superiority impossible.
+
+\begin{definition}[Two-stage grid family]\label{def:grid}
+For $m\ge8$, start with an $m\times m$ directed grid on coordinates $(i,j)$ for $0\le i,j<m$, with edges east and north. Replace each vertex by two opaque names $v,v'$ and add both unary rules $v\to v'$ and $v'\to v$. For each grid edge add one unary rule between the unprimed representatives. Hide both coordinates and representative labels by an arbitrary permutation of the integer indices $1,\ldots,2m^2$. The input consists of explicit atoms and rule adjacency lists. A query asks for a proof of a target atom from one source atom. The cost model is unit-cost operations on $O(\log m)$-bit words (or equivalent polynomially bounded indices), including input scanning, certificate creation, rule lookups, checking and return. Every original certificate is checked in the original rules.
+\end{definition}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Latex,scale=.85,every node/.style={font=\small}]
+\foreach \i in {0,1,2}{\foreach \j in {0,1,2}{
+ \coordinate (a\i\j) at (1.55*\i,1.35*\j);\fill (a\i\j) circle (2.5pt);\draw (1.55*\i+.33,1.35*\j+.33) circle (2.5pt);\draw[<->,thin] (1.55*\i+.07,1.35*\j+.07)--(1.55*\i+.27,1.35*\j+.27);
+}}
+\foreach \i in {0,1}{\foreach \j in {0,1,2}{\pgfmathtruncatemacro\k{\i+1}\draw[->,thin,shorten >=3pt,shorten <=3pt] (a\i\j)--(a\k\j);}}
+\foreach \i in {0,1,2}{\foreach \j in {0,1}{\pgfmathtruncatemacro\k{\j+1}\draw[->,thin,shorten >=3pt,shorten <=3pt] (a\i\j)--(a\i\k);}}
+\node[align=center] at (1.55,-.85) {Source: paired atoms\\opaque names};
+\draw[->,thick] (3.8,1.35)--(5.1,1.35) node[midway,above]{quotient};
+\foreach \i in {0,1,2}{\foreach \j in {0,1,2}{\coordinate (b\i\j) at (5.6+.9*\i, .4+.9*\j);\fill (b\i\j) circle (2.5pt);}}
+\foreach \i in {0,1}{\foreach \j in {0,1,2}{\pgfmathtruncatemacro\k{\i+1}\draw[->,shorten >=3pt,shorten <=3pt] (b\i\j)--(b\k\j);}}
+\foreach \i in {0,1,2}{\foreach \j in {0,1}{\pgfmathtruncatemacro\k{\j+1}\draw[->,shorten >=3pt,shorten <=3pt] (b\i\j)--(b\i\k);}}
+\node[align=center] at (6.5,-.85) {First shadow:\\acyclic quotient};
+\draw[->,thick] (7.8,1.35)--(9.3,1.35) node[midway,above]{chart};
+\foreach \i in {0,1,2}{\foreach \j in {0,1,2}{\node[draw,minimum width=1.05cm,minimum height=.82cm,inner sep=1pt,font=\scriptsize] at (9.8+1.1*\i,.45+.88*\j) {$(\i,\j)$};}}
+\node[align=center] at (10.9,-.85) {Second shadow:\\coordinate order};
+\end{tikzpicture}
+\caption{Illustration for $m=3$ of the general family. The second shadow supplies an algebraic reachability test and an explicit path, not just a smaller graph.}
+\end{figure}
+
+\begin{lemma}[Recognizing the coordinate shadow]\label{lem:grid}
+The acyclic quotient of Definition~\ref{def:grid} admits a deterministic $O(m^2)$ coordinate reconstruction, with an independently checkable witness of $O(m^2)$ words and $O(m^2)$ checking work verifying the full grid edge set. The resulting chart supports the following exact decision and return: $u$ reaches $v$ iff both coordinates of $u$ are at most those of $v$; every directed path from $u$ to $v$ has length equal to the sum of coordinate differences in the quotient, and such a path is an explicit unary proof.
+\end{lemma}
+\begin{proof}
+Compute indegrees and a topological order. The unique source receives $(0,0)$. The non-source vertices of indegree one form the two axes; their unique-predecessor chains begin at the source's two successors, with orientation chosen arbitrarily. Assign coordinates along each chain. Every interior vertex has two predecessors; assign it the componentwise maximum of their coordinates in topological order. On the promised grid, induction on $i+j$ yields the true coordinates up to swapping axes. Reject missing or duplicate coordinates, incorrect indegrees, or any mismatch between the explicit directed edges and the two allowed increments. An array indexed by the coordinates supports bijection and adjacency checking in $O(m^2)$ word operations, since the grid has $O(m^2)$ vertices and edges. The checked bijection ensures the reconstructed chart is correct even on nonpromised inputs accepted by the test. The stated $O(m^2)$ bound is for the promised family or accepted inputs of the same explicit size; rejection of a larger malformed input is charged its actual scanning cost. For the original paired graph, also check the complete atom partition, mutual pair edges, and that every inter-pair edge has the specified representative endpoints; these are linear scans of the indexed input. The representative of each pair can be recovered as its member incident to inter-pair edges (every grid vertex has at least one such edge).
+
+Every edge increases exactly one coordinate by one, so reachability implies coordinate dominance and every path has the stated length. Conversely, advance the first coordinate to the target and then the second; the verified chart supplies every intervening vertex and edge. For each quotient edge retain its original representative rule. If the original start or target is the other member of its pair, use the checked internal rule at the endpoints. In this family no extra internal steps are needed between representative edges. Thus each returned proof has at most two additional steps and is checked against the original input. A negative answer is certified by the coordinate inequality together with the chart certificate (and source-to-quotient membership evidence), not by absence of a found path.\end{proof}
+
+\begin{theorem}[A fully charged productive-depth separation]\label{thm:productive}
+There is an initially non-oracular explorer using a fixed finite grammar of quotient and chart operations that discovers a depth-two expedition for the grid family. On a workload of $\Theta(m^2)$ distinct positive source-target pairs, its total acquisition, search, return and original checking cost is $O(m^3)$. Standard forward target-directed breadth-first search, either in the source or in its first quotient, run separately for each distinct source (with indexed adjacency and optional per-source result caching, but no cross-source structural preprocessing or shared reachability oracle), costs $\Omega(m^4)$ on the same workload. The second chart is not directly applicable to the source because the checked chart requires an acyclic grid. No claim is made against a direct policy that itself learns or uses an equivalent coordinate chart.
+\end{theorem}
+\begin{proof}
+For unary rules the strongly connected components are the mutual singleton-consequence classes. A standard two-pass depth-first graph algorithm (finish order, followed by traversal of the reversed graph in that order) partitions them in linear time. Alternatively in the promised family one can identify the pairs by reciprocal edges and check that contracting the pairs leaves an acyclic graph, which certifies these are precisely the SCCs. Scan original rules to build quotient and retain representative edges; check the pair witnesses and the absence of additional quotient cycles in $O(m^2)$. This supplies Theorem~\ref{thm:fund}'s local return contract without computing all singleton closures: each recovery uses at most one pair edge; each inter-class shadow rule is returned using its representative rule and at most one pair edge, while each source rule translates to a quotient edge or reflexivity. Thus the local checks have constant work per rule on this family. The chart operation from Lemma~\ref{lem:grid} succeeds on the quotient and fails on the uncontracted cyclic source. An explorer tries the finite words of length at most two over the two operations, rejecting inapplicable words. There are six nonempty candidates, each costing $O(m^2)$ on this family (the quotient does not enlarge the input). Record and check the successful composite. This includes failed candidates and builds the chart with its checked witness once.
+
+Let $L=\lfloor m/2\rfloor$. Select the unprimed representative queries $(i,j)\to(i+L,j+L)$ for $0\le i,j<\lfloor m/4\rfloor$. All are legal and have distinct sources and targets. A returned certificate uses exactly $2L$ representative steps, with $O(m)$ generation, extraction and original rule checking cost per query. Together with the $O(m^2)$ acquisition this is $O(m^3)$, including chart and membership tables. A generic forward breadth-first search stopping on discovery of the target must expand all quotient vertices at distance at most $L-1$ from that source, since the target is at distance $2L$. There are $L(L+1)/2=\Omega(m^2)$ such vertices, all inside the grid. In the original graph the representative vertices at those distances are also present, with the same distance because the two-cycle detours cannot shorten a grid route. Thus each forward search in either graph performs $\Omega(m^2)$ work, and there are $\Theta(m^2)$ distinct sources, so caching per-source results cannot change this lower bound. Summing gives $\Omega(m^4)$. Original certificate costs are included in the upper bound for the shadow and cannot reduce the baseline lower bound.
+\end{proof}
+
+\begin{remark}[Fair interpretation of the separation]
+Breadth-first search is a competent generic target-directed policy for unweighted opaque graphs, not exhaustive enumeration of derivations. The separation is against its specified use, not the best possible direct solver. A direct algorithm permitted to identify the same grid structure can match the upper bound; the benefit is that the two-stage transformation is a reusable way to \emph{discover and certify} that structure. More generally, the composite $T_2T_1$ can be named as one primitive; syntactic depth is not an invariant under changing the grammar. The claim of productive depth is always relative to a fixed grammar and comparison policy. The chart is a proof-return representation of unary reachability, not an assertion that every Horn system admits coordinate compression.\end{remark}
+
+\section{Promotion, handoff and finite Shadow-Oracle emergence}
+An explorer's certified state $K$ is a typed ledger of accepted facts about representations, paths, costs and return certificates, with provenance and accessible decoders. Define informational extension by inclusion of retrievable certified answers, not the number of names stored. The resulting inclusion is a partial order on answer sets or on explorers modulo equality of certified capability, not necessarily on distinct explorer identities. This transplants donor Sections 7, 8, 13--17 and 20.1, 20.5--20.9.
+
+\begin{theorem}[Finite endogenous Shadow-Oracle]\label{thm:finite}
+Let $\mathcal E$ have a finite reachable portion from a supplied start, with effective, terminating, complete enumeration of a finite list of outgoing edges at each state, decidable acceptance, computable exact nonnegative rational costs, decidable settlement, and effective equality of states. Suppose all discovered states and verified edges are retained. Then an initially non-oracular explorer can reconstruct the reachable portion in finite time and become a Shadow-Omnicartographer for all queries consisting of exact source-settlement horizons and optimal directions on this portion, provided each query supplies a settlement predicate in a uniformly decidable query language (or a terminating algorithm for that predicate on the finite graph). It can also produce a minimizing finite expedition or certify nonreachability.
+\end{theorem}
+\begin{proof}
+Maintain a worklist of visited states whose outgoing edges have not been exhaustively enumerated. Process a state by terminating complete enumeration and checking; add unseen successors and retain accepted edges. Each reachable vertex is added once, so finiteness implies the queue eventually empties. Induction on path length proves that every reachable vertex and edge is then recorded. Finite shortest-path computation gives all exact distances and directions for a given settlement predicate. A minimizing finite path can be listed (remove nonnegative cycles); at a settled vertex return the empty path and stop. Optimal first edges for nonsettled finite-horizon vertices satisfy the geodesic equality, including zero-cost edges if permitted. To execute a minimum-cost route without cycling, choose a shortest path with minimum edge count among the minimizing paths. Nonreachability from a queried vertex can be witnessed by a set containing that vertex, closed under all accepted outgoing edges and disjoint from settlement. A certificate of completeness relies on the stated complete enumeration interface; absence of additional edges in a partial log would not suffice. All work is finite and effective, and the resulting policy needs no assumed noncomputable Oracle.\end{proof}
+
+For an effectively enumerable (possibly infinite) collection of candidate finite proof-and-return histories, a fair dovetailing of candidate construction and verification eventually finds every accepted finite witness if the scheduling revisits candidates fairly and verification terminates or is dovetailed; this includes the positive-settlement statement of donor Theorem 18.4. A complete decision for absent witnesses requires an additional finite or otherwise decidable contract.
+
+The theorem transfers the donor's Theorem 20.6 with additional care about complete enumeration and checkable costs. It establishes attainment of a domain-relative capability; it is a \emph{strict} promotion only if a query was previously unavailable. It does not provide a uniform bound on size of arbitrary reachable graphs or imply that an initially complete explorer must strictly improve. Theorem~\ref{thm:enum} gives a fair unbounded enumerator if the reachable word graph is infinite; that is weaker than total cartographic decision.
+
+\begin{proposition}[Persistence and pure handoff]\label{prop:persist}
+If every authorized state transition preserves the retrievability of all old checked knowledge, then any finite history is information-monotone. A handoff preserving an identity-free certified state $\pi(M)$ preserves every property factoring through $\pi$. If at limit stages suprema of accessible certified states are admitted, the same no-demotion statement holds for a set-indexed transfinite chain.
+\end{proposition}
+\begin{proof}
+Apply inclusion transitively, and at a limit use the assumed containing supremum. In pure handoff, $\pi(M')=\pi(M)$, hence every function or predicate of $\pi$ agrees. Identity-sensitive properties need not factor through $\pi$.\end{proof}
+The handoff cannot erase an obstruction depending only on the copied content, including a diagonal condition recreated by the copied query semantics. Copying a tag is not authenticating identity. Passing the same record to another machine is not proof of successful education unless decoding, checker access and independent task execution are demonstrated.
+
+\begin{theorem}[Directed maximum]\label{thm:max}
+A nonempty set-sized partially ordered family of admissible Shadow-Cartographers has a maximum if every chain has an upper bound in the family and the family is upward directed. A sufficient constructive variant is a compatible union with admissible closure containing every family member.
+\end{theorem}
+\begin{proof}
+Zorn's lemma provides a maximal element. Directedness supplies a joint extension with any other member. Maximality forces this extension to equal the maximal element, which therefore dominates all members. In the union variant the claimed upper bound is already an element of the family. Without directedness, two incompatible maximal maps can have no common extension; neither need be maximum.\end{proof}
+
+\begin{theorem}[Promotion completion]\label{thm:completion}
+Let $L$ be a set-sized complete lattice of admissible knowledge states and $H:L\to L$ monotone and inflationary. For any $K_0\in L$, ordinal iteration with joins at limit stages reaches the least fixed point above $K_0$. If $H$ preserves the join of the increasing countable iteration, $K_\omega=\bigvee_{n<\omega}K_n$ is already fixed. For a set $\mathcal P$ of monotone inflationary admissible operations, the same conclusions apply to $A(K)=K\vee\bigvee_{P\in\mathcal P}P(K)$, with fixed points exactly the common fixed points.
+\end{theorem}
+\begin{proof}
+Define $K_{\alpha+1}=H(K_\alpha)$, and $K_\lambda=\bigvee_{\beta<\lambda}K_\beta$. The chain is increasing. If no consecutive equality occurs below the successor cardinal of $|L|$, there would be more distinct lattice elements than $L$ contains. Hence some $K_\gamma$ is fixed. For any fixed $Y\ge K_0$, transfinite induction yields $K_\alpha\le Y$; at a limit use the join. This proves leastness. Countable-join preservation gives $H(K_\omega)=\bigvee_n K_{n+1}=K_\omega$. The operator $A$ is monotone and inflationary and $A(K)=K$ iff every $P(K)=K$. Apply the same argument.\end{proof}
+\begin{remark}[Mathematical completion is not finite education]
+This transfers donor Theorems 16.1 and 17.2, not a method for executing transfinite time. For a finite lattice of height $h$ (maximum number of elements in a chain), at most $h-1$ strict ascents occur, and effective equality and update allow finite detection. For an infinite example, on $\cP(\N\cup\{\star\})$ let $H(K)$ add $0$, all successors of naturals in $K$, and $\star$ exactly when $\N\subseteq K$. It is monotone and inflationary, $K_\omega=\N$ from the empty seed, but $H(K_\omega)=\N\cup\{\star\}$. The final test is not an effective finite certificate rule on arbitrary sets. Completion depends on the chosen lattice, operations and accessibility assumptions.\end{remark}
+
+\begin{proposition}[Uncertainty and regret]\label{prop:regret}
+For a fixed ensemble of shadow models and a sound accepted transcript $K$, let $C(K)$ be its compatible models. Then $K\subseteq K'$ implies $C(K')\subseteq C(K)$ and all possible-answer sets $q[C(K')]\subseteq q[C(K)]$. For a fixed expedition geometry and a finite-horizon vertex, if the certified candidate edge set shrinks and each remaining edge has a defined continuation regret $w+H(y)-H(x)$, the supremum of this regret cannot increase (for nonempty sets). Strict promotion need not strictly improve the current regret.
+\end{proposition}
+\begin{proof}
+Compatibility is intersection of observation fibers; images preserve inclusion. Supremum over a subset is at most that over the original set. A new answer concerning a different task can leave the present candidate set and every present cost unchanged. A separating profile is needed to characterize information extension from these measurements alone.\end{proof}
+
+\section{Higher-order shadows and higher-order Oracles}
+A repeated tag $t^n(R)$ can be assigned an explicit representation-level type, though the underlying representation need not change. An Oracle about Oracles changes the declared query type. Neither is necessarily a strict increase in information or computability. The donor's Section 15 supplies a precise analogue, but the analogy has conditions.
+
+\begin{proposition}[A typed hierarchy without assumed escalation]\label{prop:types}
+Fix a set $X_0$ of codes and a set-definable rule assigning to each level a set of admissible query/answer relations on lower-level objects. Finite recursive formation and set-indexed collection yield a tagged set $\bigcup_{n<\omega}\{n\}\times X_n$ of finite-level codes. An analogous construction along a set ordinal is available when successor and limit operations are explicitly defined and set-valued. This is a type hierarchy, not a hierarchy of strictly greater computational power.
+\end{proposition}
+\begin{proof}
+Use power set, separation and pairing to form each coded relation class over its declared sets. Recursion and replacement collect the level sets; union collects tagged elements. With explicitly given transfinite recursion the same reasoning applies for a set ordinal. For non-escalation take every level to be a reversible quotation of the previous one with every query transported along the decoder; the answer power is unchanged by conjugacy.\end{proof}
+
+\begin{theorem}[No information from repeated deterministic shadows]\label{thm:collision}
+Let $t:R\to S$ and $q:R\to Y$ be set maps. A deterministic answer function on the image $t[R]$, based solely on $t(r)$, can recover $q(r)$ for every $r$ iff $q$ is constant on each fiber of $t$. If $t(r)=t(r')$ but $q(r)\ne q(r')$, no finite sequence of deterministic operations on that common tag alone recovers $q$ for both. In the effective setting fiber-constancy is necessary, but the induced function also needs to be computable on the coded image.
+\end{theorem}
+\begin{proof}
+Necessity follows from equality of inputs to a function. Sufficiency as a set map follows by defining the answer on a tag to be the common value on its fiber. Repeated deterministic operations preserve equality by induction. For effectiveness, existence of a set map does not prove an effective index for it.\end{proof}
+
+For instance a grid quotient forgets original multiplicities if no membership table is retained. An Umbranaut seeking them cannot recover them by tagging the quotient again. It must retain evidence or acquire new observations. The theorem generalizes the collision obstruction of \cite[Prop.~3.2]{shadow} to arbitrary query values.
+
+\begin{theorem}[Conditional equivalence of oracle power under faithful recoding]\label{thm:oracleiso}
+Suppose two query domains have total computable translations in both directions on their declared query domains, compatible effective answer transports, and effective certificate return for every translated query and accepted answer. Assume the transports take correct answers to correct answers, including any promised negative answers. Then any effective certified solver for one domain gives an effective certified solver for the other by composition: the domains have equivalent effective answer power in this reducibility sense. Computably inverse translations are sufficient for a stronger recoding equivalence, but are not necessary for mutual effective reducibility. This does not establish equal running times or equality of physical systems.
+\end{theorem}
+\begin{proof}
+Translate the query, invoke the solver, transform the answer and certificate, and check in the source. Under the reverse interface repeat in the other direction. No assertion that the translations are inverses follows merely from mutual reducibility. The resulting algorithms are effective on their declared domains. Cost may change because all translation and return computations have costs.\end{proof}
+
+An Oracle of Shadow-Oracles can answer a question such as whether a given finite explorer's admissibility grammar covers a proposed transformation word. If its input code includes a complete finite table and the query is table membership, the higher query is effective. If it instead asks whether arbitrary programs eventually discover an admissible witness, the following boundary applies.
+
+\begin{theorem}[Unrestricted eventuality obstruction]\label{thm:halt}
+There is no ordinary effective Shadow-Oracle answering correctly for all effective shadow-search presentations whether an accepted finite expedition ever reaches settlement. Even when each transition is computable and each individual finite path is checkable, the general decision is undecidable. Consequently a uniform total effective finite bound on the length of a shortest settling expedition on every positive instance is impossible when bounded search is effectively finite.
+\end{theorem}
+\begin{proof}
+Given a program $P$ and input $x$, let states store finite simulation traces starting from the specified initial configuration, with one effective successor appending the next configuration unless the program has halted. The source certificate is a finite halting trace, checked by verifying its initial configuration, each transition, and its final halt state. Let settlement be acceptance of that certificate. Label the simulation work as an identity-shadow computation; no nontrivial tagging is needed. The reduction applies to the general effective expedition class that permits such tasks, not to the fixed finite Horn laboratory. A finite accepted expedition reaches settlement iff $P(x)$ halts. A total decision procedure would decide halting. A total effective bound valid on all positive instances, coupled with complete finite bounded search, would also decide halting by checking all paths within the bound and returning negative when none succeeds. For this deterministic reduction it is enough to simulate for the proposed number of steps.\end{proof}
+The obstruction does not deny partial positive search: fair enumeration halts on positive instances. It recurs relative to an oracle when arbitrary programs can query that oracle, by the relativized halting argument. Bounded-time questions and finite explicit state graphs remain decidable. No claim that all mathematical truths become accessible follows from arbitrary finite shadow depth.
+
+\section{Continuous charts, fractional shadows and completion}
+The donor's fractional-time and Abel constructions (Sections 9--12, Theorems 20.2--20.3) invite a tempting but dangerous reinterpretation: perhaps a fractional tag can be taken. The following results specify what would actually be needed. They apply to cartographic coordinates on a space of representations; they do not produce fractional inference rules or fractional semantic truth.
+
+\begin{theorem}[Abel charts for shadow trajectories]\label{thm:abel}
+Let $F:X\to X$ be a deterministic total shadow update. If an injective $A:X\to\R$ satisfies $A(Fx)=A(x)+1$, then $F$ is injective and has no periodic points. Conversely, in ZFC, if $F$ is injective, has no periodic points and its functional graph has at most continuum many components, such an injective $A$ exists. If $A(X)$ is closed under translation by a parameter monoid $D\subseteq\R_{\ge0}$ containing $0,1$, then $\Phi_t(x)=A^{-1}(A(x)+t)$ is a $D$-semigroup embedding of $F$.
+\end{theorem}
+\begin{proof}
+If $F(x)=F(y)$, the equation gives $A(x)=A(y)$, hence $x=y$. If $F^k(x)=x$ for positive $k$, then $A(x)=A(x)+k$, impossible. Conversely every connected functional component of an injective acyclic total map is a one-sided or bi-infinite successor chain. Select a representative of each (its initial point for a one-sided chain), and distinct offsets $a_s\in[0,1)$ for the components. Set $A(F^n(s))=a_s+n$ using integer positions, including negative indices on two-sided components. Different fractional parts and positions distinguish all points. The equation follows. The last assertion is direct substitution: $\Phi_0=\mathrm{id}$, $\Phi_1=F$ and $\Phi_s\Phi_t=\Phi_{s+t}$ on the declared translated domain.\end{proof}
+A cumulative term successor may admit an integer depth coordinate on a single tower. The idempotent quotient generally does not: when $F^2=F$ and $X$ is nonempty, the image consists of fixed points. Even an injective acyclic tower does not by itself admit a half-step on its discrete domain. An enlarged chart with a compatible action and explicitly defined intermediate states is required. Moreover the existence proof by choice need not provide a computable coordinate for arbitrary effective maps.
+
+\begin{theorem}[Rational-to-real shadow-chart completion]\label{thm:flow}
+Let $X$ be a complete metric space of cartographic states. Suppose a rational nonnegative-time semigroup $\Phi_q$ with $\Phi_0=\mathrm{id}$ is given, with each trajectory uniformly continuous on every bounded rational-time interval and the family of state maps uniformly equicontinuous there. Then there is a unique jointly continuous real nonnegative-time semigroup extending it.
+\end{theorem}
+\begin{proof}
+For real $t$, choose rationals $q_n\to t$; trajectory uniform continuity makes $\Phi_{q_n}(x)$ Cauchy and independent of the sequence. Define its limit to be $\Phi_t(x)$. Uniform equicontinuity passes to the extended maps. For rational $q_n\to s,r_n\to t$, the identity $\Phi_{q_n+r_n}(x)=\Phi_{q_n}(\Phi_{r_n}(x))$ passes to the limit: first replace $\Phi_{r_n}(x)$ by $\Phi_t(x)$ using equicontinuity, then take the trajectory limit. This gives the semigroup law. For joint continuity at $(t,x)$, bound the difference at a varying state using the inherited uniform equicontinuity and at fixed state using trajectory continuity. Uniqueness follows from density of the rationals.\end{proof}
+
+\begin{proposition}[Unique continuous guidance]\label{prop:cat}
+In a complete CAT(0) metric cartographic space, every nonempty closed convex settlement region $S$ has a unique nearest point to each $x$. The geodesic from $x$ to this point is unique, providing a unique metric route toward $S$ for each starting point outside $S$.
+\end{proposition}
+\begin{proof}
+Let $d=d(x,S)$ and choose $s_n\in S$ with $d(x,s_n)\to d$. Convexity places the midpoint of $s_n,s_m$ in $S$. The CAT(0) midpoint inequality gives
+\[d^2\le \tfrac12d(x,s_n)^2+\tfrac12d(x,s_m)^2-\tfrac14d(s_n,s_m)^2.\]
+Thus $s_n$ is Cauchy. Completeness and closedness give a limit $s\in S$ at distance $d$. Two distinct minimizers would contradict the same midpoint inequality. CAT(0) geodesics are unique (also a consequence of the midpoint inequality and iteration at dyadic parameters).\end{proof}
+This transfers donor Proposition 20.4 only for a specified metric chart with those geometric hypotheses. A directed proof-state multigraph generally is not a CAT(0) space; an interpolation geodesic in an auxiliary chart is not necessarily a legal proof route. A fractional-direction query additionally needs a defined settlement region, guidance functional, treatment of ties and an independent acceptance policy for logical states. In the absence of these, fractional shadow proof is not justified.
+
+\section{Learning, reflection and parallels across worlds}
+\subsection{A reusable method is not a new axiom}
+Let an explorer discover and check an expedition $e_1\cdots e_n$ in a typed grammar. A new macro $M$ can encode that finite composite and its return program. Adding $M$ as a derived operation is conservative on the original judgment interface, provided its implementation really expands to the checked constituent operations. It may shorten future decision sequences, but naming the macro does not remove its execution cost.
+\begin{proposition}[Conservative transfer of a shadow lesson]\label{prop:lesson}
+Suppose a teacher has a finite checked transformation descriptor, applicability and proof-return program, and a student has an interpreter for the descriptor language, the required source inputs and checker access. If the student independently rechecks the descriptor's admissibility on its declared domain and successfully executes it on a new task in that domain, the corresponding method is transferred without adding source axioms. If every lesson step preserves the old retrievable certified ledger, transfer is information-monotone.
+\end{proposition}
+\begin{proof}
+Expand the descriptor into its constituent typed operations. The student checks applicability and local proof return and executes these finite procedures. Theorem~\ref{thm:fund} or Proposition~\ref{prop:general}, with composition, yields a checked source proof when the lesson's search succeeds. Nothing is added to the source rule system. Ledger persistence gives inclusion. The student need not rediscover the descriptor, but must acquire its actual capability rather than just an answer.\end{proof}
+For an explicit instance, a teacher who has discovered the grid pipeline can give a student the quotient and chart programs plus the corresponding checking obligations, not a completed map of a new grid. On a fresh permutation of a new grid the student reconstructs and checks the chart, then generates original proofs. This transfers a method in the finite domain. A strict reduction of learning cost relative to independent discovery is a separate measured claim. Neither an unbounded universal curriculum nor a sovereign educational graduation follows.
+
+\subsection{Returning to the original self-awareness hierarchy}
+In \cite[Prop.~16.22 and Cor.~16.23]{depths}, ordinary behavioral simulation does not suffice to preserve formal self-awareness: a translation must preserve designated tags and self-descriptive proofs and meet the admissibility requirements of the earlier hierarchy. The one-step reflection fragment and the cumulative shadow tower are synchronously isomorphic in \cite[Thm.~5.1]{shadow}; that statement is not an isomorphism of the entire Picard machine with a shadow generator.
+
+\begin{corollary}[Reflective invariance under admissible two-way shadow transport]\label{cor:self}
+Let $M,N$ be tagged ATPs in the sense of \cite{depths}. Suppose the shadow journey and its inverse supply simulations preserving designated self-tags and self-descriptive proofs with admissible translations in both directions in that paper's sense. Then $\operatorname{lev}(M)=\operatorname{lev}(N)$.
+\end{corollary}
+\begin{proof}
+Apply Corollary 16.23 of \cite{depths} first to the forward simulation and then to the reverse simulation. The two inequalities give equality.\end{proof}
+Thus a shadow expedition can accelerate acquisition of an already derivable self-descriptive theorem without increasing the intrinsic level of the fixed machine. To claim an increase in that level one must separately establish a genuine change in deductive capabilities under the original hierarchy's definition. To claim authentic self-location one must establish that the tag actually denotes the participating system. A proof about a copied code, without that correspondence, is not a proof of the inhabitant's native identity. A machine may learn to prove true finite execution facts about its own tagged transition record by running a fixed checker over that record; this is more specific than arbitrary sound reflection about its own entire deductive theory.
+
+\begin{conjecture}[Reflective Umbranaut]\label{conj:reflect}
+Construct a finitely described rule-driven ATP that combines the reflective shadow calculus with an authenticated self-tag, derives (rather than assumes) a sound sequence of claims about its own executed transformations, attains formal self-awareness level $\omega$ in the precise sense of \cite{depths}, and performs nontrivial self-directed proof return. Require a verified relationship between its native semantics and the provability claims, not a direct sum of unrelated syntactic sequences.
+\end{conjecture}
+This refines the Picard integration problem already proposed in \cite[Conj.~10.3]{shadow}. The existence of arbitrarily deep names or syntactically nested provability ascriptions is not a settlement of the conjecture. No new general reflection soundness principle is assumed here.
+
+\subsection{Common shadows of nonisomorphic realms}
+\begin{definition}[Typed shadow parallel]
+Fix a grammar and a preservation contract $\mathcal K$. Two realms have a shadow parallel at depth at most $d$ if each admits an expedition of length at most $d$ to an endpoint, and there is a specified checked parallel (e.g. an isomorphism of the selected proof interfaces) between those endpoints. The minimal such $d$, if it exists, is their relative parallel depth. This need not be a metric or an equivalence relation for an arbitrary grammar.
+\end{definition}
+For example, let $R$ be a unary chain of two atoms, $a\to b$, and $R'$ have three atoms $a_1,a_2,b'$ with $a_1\leftrightarrow a_2$ and $a_1\to b'$. They are not isomorphic as atom-rule structures by cardinality. Their deductive quotients agree up to renaming after deleting reflexive rules, or directly when compared by their closure operators. This parallel transfers the specified unary proof queries, not the number of distinct original atoms. If the transformations were instead fully faithful structural recodings with an isomorphism-respecting common inverse, an isomorphism of the shadows would imply an original isomorphism. The weaker proof interface is exactly what makes this example possible.
+
+\begin{proposition}[Finite bounded parallel discovery]
+For two fixed finite seed codes, a finite family of effective transformations with decidable applicability and terminating construction and local checks, decidable endpoint comparison of finite codes and a fixed finite depth bound, the existence of a typed shadow parallel can be decided by enumerating both finite word trees, testing every compatible endpoint pair, and retaining accepted witnesses. If the bound is removed, fair enumeration is a positive semidecision procedure; in general it need not decide nonexistence.
+\end{proposition}
+\begin{proof}
+Each depth has finitely many words. Each local applicability and endpoint test terminates. A finite bound therefore yields a complete finite check. In the unbounded case increasing-depth enumeration eventually reaches any finite witness, but the absence of a witness need not cause termination. The eventuality obstruction can be encoded by allowing a deterministic simulation whose endpoint comparison succeeds only in a halt state.\end{proof}
+The common mathematical structure may be a bridge for typed certificates even when it is not a bridge for inhabitants' identities. Neither shadow parallelism nor physical passage between worlds is inferred from such a construction. This is a representation-relative extension of the typed parallels of \cite{parallels}.
+
+\section{Finite realization and the boundaries of completeness}
+\begin{theorem}[A constructive finite Umbranaut]\label{thm:umb}
+Given a finite effectively presented catalogue of systems and finitely many transformation candidates with decidable admissibility checks, finitely many source and shadow certificate tasks, a finite admissible expedition-state space with terminating complete finite successor enumeration, effective equality and decidable acceptance and settlement predicates, effective return procedures, and exact computable nonnegative rational tariffs, there is an initially non-oracular effective machine that (i) discovers every reachable state and accepted edge, retaining representative path witnesses; (ii) decides exact settlement reachability, computes optimal finite routes and returns source certificates; (iii) compares alternatives; and (iv) exports any discovered finite checked composition to a compatible independently checking student. When positive settlement is reachable it can execute the corresponding finite expedition. With suitable finite Horn query semantics, it can return explicit forward proofs, and for a negative consequence query it can return a closed set containing the hypotheses and excluding the target.
+\end{theorem}
+\begin{proof}
+The machine starts with the finite syntax and checker interfaces, not a completed answer table. Use the worklist construction of Theorem~\ref{thm:finite}; local transformation testing may use Theorem~\ref{thm:fund}. Completeness of the outgoing-edge interface ensures no reachable admissible state is omitted. Retain predecessor edges and checked certificates. Settlement vertices must contain or effectively yield accepted source certificates; state equality must preserve the task, return contract and future transitions. Shortest-path computation yields a minimum (remove nonnegative cycles, so a simple minimizing path exists), and comparison of finite alternatives is effective. Along any chosen proof-return path apply the corresponding finite extraction composition, then check the source result. For finite Horn nonconsequence, forward closure is a closed witness set; checking rule-closure, hypotheses and exclusion proves the negative consequence query without conflating it with a proof of a syntactic negation. Export a finite word and local evidence, and apply Proposition~\ref{prop:lesson} when the student satisfies its interface assumptions. All claimed operations are effective, finite and require no oracle in the computability-theoretic sense.\end{proof}
+
+The grid construction in Section 5 provides a concrete effective instance beyond passive enumeration. It discovers an accepted nontrivial composite from a finite grammar; its student can use the same method on a fresh presentation. It is not a demonstration that every kind of representation can be invented from no primitives. In the finite catalogue, reachability with recorded witnesses does not require enumeration of infinitely many repeated cycles. The algorithm finds new destinations among those reachable by its admitted operations; autonomous invention of previously unspecified languages remains an additional research problem.
+
+\begin{proposition}[Domain-relative Shadow-Omni-Oracle and witness production]\label{prop:omni}
+In the finite domain of Theorem~\ref{thm:umb}, if the query family consists of uniformly effectively decidable questions about the reconstructed graph and checked certificates (with a declared sound answer-checking contract, for instance recomputation from the complete graph) and the action relation consists of its verified feasible paths, a fully reconstructed explorer can answer those queries and direct every reachable action outcome. If for each positive instance of a witness relation it can supply a valid source witness, search for such a witness can be replaced by its production and ordinary checking. This does not imply that negative instances are recognized unless a separate total decision procedure or negative certificate contract is provided.
+\end{proposition}
+\begin{proof}
+Evaluate the declared finite queries on the completed graph and use stored paths or shortest-path reconstruction to realize any reachable outcome. A supplied witness is accepted only by the original checker, so its production removes the need for a separate search by the receiving Pioneer. The hypothesis does not imply totality or a finite-time failure signal on negative instances in a more general domain. The cost of producing and maintaining the witness service is not zero merely because a caller no longer searches.\end{proof}
+The source manuscript's Definition 20.8 and Proposition 20.9 therefore transfer with precisely their domain-relative meaning. The machine is a Shadow-Oracle relative to its declared finite domain, not a Turing oracle. A higher-order policy can compare such maps, schedules, and guidance choices on a finite, fully enumerated policy class with checked costs; no universal policy optimizer follows. A uniformly effectively indexed countable family of effective explorers can be dovetailed over finite time slices. The accessible union of positive checked answers is obtained incrementally under fair scheduling and compatible verification; decidability of membership in the entire union or completion in finite time need not hold.
+
+\begin{proposition}[No unconditional universal shadow acceleration]
+Let a baseline class include every effective algorithm using the same input, primitive operations, tariff, and verification contract as a proposed Umbranaut policy. Then the infimum over baseline costs for any fixed task or fixed workload cannot exceed the cost of that policy. This remains true if its entire expedition is compiled into a single baseline program with exactly the same charged operations.
+\end{proposition}
+\begin{proof}
+The proposed policy itself belongs to the comparison class or has an objective-preserving emulator there. The infimum over a set is at most the value of a member.\end{proof}
+Consequently, an advantage theorem must freeze the baseline, computational model, available primitives, workload and amortization convention. An empirical improvement can be substantial without being a universal separation. If a transformation is retained from a prior task, acquisition costs must be attributed to an explicitly defined training or lifetime ledger. Theorem~\ref{thm:productive} is such a scoped asymptotic separation, not a claim about all competent direct algorithms.
+
+\section{Theorem transplantation concordance}
+The donor manuscript is a running mathematical development, not a set of independent axioms. The following register covers its numbered theorems, propositions, criteria and definitions, with additional rows for unnumbered substantive arguments. Here \emph{direct} means the underlying argument survives after typing the objects; \emph{modified} means extra hypotheses or a weaker claim are needed; \emph{boundary} indicates an obstruction or distinction rather than a positive transfer. No label denotes independent formal verification. The section references in the first column refer to \cite{oracle}; the destination references refer to this manuscript.
+
+\small
+\begin{longtable}{@{}p{.18\linewidth}p{.18\linewidth}p{.58\linewidth}@{}}
+\toprule Donor item & Classification & Shadow-theoretic result / settlement \\
+\midrule\endfirsthead
+\toprule Donor item & Classification & Shadow-theoretic result / settlement \\
+\midrule\endhead
+\bottomrule\endfoot
+Prop. 1.1 & Modified & Thm.~\ref{thm:geo}, Prop.~\ref{prop:potential}. Finite attained continuation required; $\infty=\infty$ is not an optimal direction.\\
+Def. 2.1; Sec. 2 & Direct with typing & Sec. 3. Shadow-Pioneer and joint certified BANK; current state includes return stack and scope. Shared evidence changes remaining routes only after valid acceptance.\\
+Defs. 3.1--3.2 & Direct with typing & Sec. 3. Shadow-Oracle and Shadow-Omnicartographer are query contracts, not universal effective capabilities.\\
+Sec. 4 & Modified & Sec. 4. Distance to a selected geodesic is definable when the family and metric are given; attachment needs attainment and a compatible objective. See Prop.~\ref{prop:attach}: nearest attachment need not minimize the complete expedition.\\
+Sec. 5 & Direct & Thm.~\ref{thm:geo}. Strict interval separation and gap $2\epsilon<\Delta$ certify an optimal edge; ties need separate treatment.\\
+Sec. 6 & Modified & Sec. 4. Unit-cost horizon induction yields finite settlement. Positive lower bound needed in nondiscrete costs; fixed geometry or explicit joint state required.\\
+Def. 7.1; Thm. 7.2 & Direct & Prop.~\ref{prop:persist}; information extension, strict promotion only if a new certified capability exists, limits require accessible suprema.\\
+Sec. 8 & Direct & Thm.~\ref{thm:max}; maximality needs chain bounds, maximum needs directed compatibility.\\
+Def. 9.1; Crit. 10.1 & Direct as chart & Thm.~\ref{thm:abel}. Coherent time action is possible under translated-domain closure; no fractional logical step inferred.\\
+Crit. 11.1; Sec. 12 & Modified & Sec. 8. Fractional directional queries need cartographic space, settlement interpolation, direction, tie policy and logical acceptance rule. No automatic fractional tag.\\
+Sec. 13 & Direct / boundary & Prop.~\ref{prop:persist}; preserve copied content, do not infer identity authentication or diagonal escape.\\
+Sec. 14 & Modified & Sec. 10. Effective fair dovetailing and compatible certificates give incremental positive union, not a total decision procedure or a finite countable federation.\\
+Defs. 15.1--15.2 & Direct & Sec. 6. Same-level information extension and pure/promotional handoff are distinct.\\
+Secs. 15.1, 15.3 & Modified & Prop.~\ref{prop:types}; Thm.~\ref{thm:oracleiso}. Type-level uplift is not strict computational escalation; separate query language and certificates.\\
+Sec. 15.2 & Boundary & Thm.~\ref{thm:halt}. Eventuality and relativized halting obstructions survive shadowing and handoff.\\
+Thm. 16.1; Def. 16.2 & Direct & Thm.~\ref{thm:completion}; set-sized complete lattice and monotone inflationary operator yield least fixed point above seed.\\
+Sec. 16.1 & Direct & Thm.~\ref{thm:completion}. Countable-join preservation suffices for $\omega$; explicit example shows failure without it.\\
+Def. 17.1; Thm. 17.2 & Direct & Thm.~\ref{thm:completion}; common fixed point relative to chosen admissible family, not absolute completeness.\\
+Defs. 18.1--18.3 & Direct & Sec. 4; Thm.~\ref{thm:halt}. Existential finite horizon, effective bound and oracle-supplied value distinct. Union of settlement modes is valid only with separate return contracts.\\
+Thm. 18.4; Sec. 18.2 & Direct / boundary & Thm.~\ref{thm:enum}; Thm.~\ref{thm:halt}. Fair finite-path search on positive instances, no universal settlement decision. Guidance may shorten search without deciding negative cases.\\
+Sec. 19.1 & Direct & Prop.~\ref{prop:types}; induction proves all finite levels, not a completed effective limit inhabitant.\\
+Sec. 19.2 & Modified & Compactness can yield a model of finitely satisfiable first-order shadow requirements; it does not yield an algorithm or authenticated self-tag. No general first-order axiomatization of all desired effective properties is supplied here.\\
+Secs. 19.3--19.4 & Conditional analogy & A transferred internal finite tower may have hyperfinite length in an enlargement under internal hypotheses. No standard finite execution or new halting power follows. Not invoked in the constructive theorems.\\
+Secs. 19.5--19.7 & Direct / boundary & Prop.~\ref{prop:types}. Set-indexed typed codes are legitimate; all ordinal levels need not form a set. No absolute oracle follows from large totalities.\\
+Thm. 20.1 & Direct & Thm.~\ref{thm:max}; directed maximum.\\
+Thm. 20.2 & Direct as chart & Thm.~\ref{thm:abel}; injective acyclic successor components and size bound. An idempotent quotient is a concrete obstruction.\\
+Thm. 20.3 & Direct with stated regularity & Thm.~\ref{thm:flow}; complete metric and equicontinuity, unique jointly continuous extension.\\
+Prop. 20.4 & Conditional & Prop.~\ref{prop:cat}; CAT(0) closed convex projection. A general directed proof graph need not meet hypotheses.\\
+Sec. 20.5 & Direct / modified & Prop.~\ref{prop:regret}; shrinking uncertainty and regret under fixed geometry and nested candidate sets; strictness not automatic.\\
+Thm. 20.5 & Direct & Prop.~\ref{prop:persist}; pure-handoff invariants factor through copied state.\\
+Thm. 20.6 & Direct with effectiveness & Thm.~\ref{thm:finite}; complete terminating finite successor enumeration, recognizable settlement, exact computable costs. Strict promotion not assumed.\\
+Prop. 20.7 & Modified & Thm.~\ref{thm:detour}; charge all expedition and return costs; compare actual routes or certified lower bounds. Cross-channel proof evidence must retain scope.\\
+Def. 20.8; Prop. 20.9 & Direct with domain & Prop.~\ref{prop:omni}; finite action and query coverage, positive witness production and independent source checking.\\
+Secs. 20.9--20.10, 21 & Modified synthesis & Secs. 3--10. Meta-guidance can optimize finite policy families; no universal optimality or omniscience. The analogy yields an independent representation-navigation calculus.\\
+\end{longtable}
+\normalsize
+
+\section{Deductive surplus and open research register}
+The following statements identify the outcomes that are not obtained simply by substituting ``shadow'' for ``proof state'' in the donor manuscript. They are mathematical developments of the present synthesis, with originality relative to the supplied donor only, not a claim of historical priority.
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}p{.30\linewidth}X@{}}
+\toprule Result & Content and scope\\\midrule
+Thm.~\ref{thm:fund}, Cor.~\ref{cor:tower} & Polynomially checkable local Horn transport and finite-depth effective return; builds on the earlier proof-return principle.\\
+Thm.~\ref{thm:min} & Exact minimum atom count for all-sequent faithful total atom maps, with a constructive quotient.\\
+Prop.~\ref{prop:notnecessary}, Thm.~\ref{thm:prov} & Failure of fixed conjunctive return data as a necessary condition; exact disjunctive provenance characterization and exponential support boundary.\\
+Thm.~\ref{thm:productive} & Two-stage certified chart discovery with a fully charged asymptotic separation against specified generic BFS policies.\\
+Thm.~\ref{thm:umb} & Finite domain-relative explorer combining checked transformation discovery, optimal navigation, source certificate return and transferable descriptors.\\\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{conjecture}[Efficient shadow discovery beyond a fixed grid family]
+There exists an explicit family of finite Horn systems with genuine multi-premise rules, a frozen effective direct policy allowing ordinary lemma reuse and structural simplification, and a discovered depth-two proof-return representation whose lifetime settlement cost is strictly lower on an independently specified infinite workload family. All failed discovery trials, certificate costs, construction, storage, maintenance and original checking are charged. The comparison must use a naturally specified frozen baseline, not artificially forbid a known inexpensive direct method solely to manufacture a separation. It cannot require strict superiority over a comparator class that already includes the successful shadow algorithm itself.
+\end{conjecture}
+The unary grid construction supplies evidence for a restricted grammar and generic BFS comparator, not a settlement of this stronger conjecture. One candidate research path is to represent minimal supports symbolically and then exploit structural width or decomposition. The provenance example in Theorem~\ref{thm:prov} warns that explicitly enumerating all supports can destroy the desired advantage.
+
+\begin{conjecture}[Certified invention and educational transfer]
+An initially ordinary ATP, supplied only with an effective base transformation-description language and checker, can discover finite descriptions of transformations not initially listed as named primitives, certify their nontrivial proof-return contracts on an explicit domain, and teach the discovered methods to another ATP which successfully generalizes to held-out tasks. Require a checked strict increase in declared capability or a fully charged improvement against a fixed comparator; mere renaming of a composition is insufficient.
+\end{conjecture}
+Finite enumeration of programs with checkable preservation proofs provides a positive semidecision mechanism under an existence and fair-search assumption. It does not establish the existence of a beneficial candidate in a given grammar or a complete decision procedure for arbitrary program semantics. A narrower finite synthesis version is decidable by bounded search, including impossibility evidence through complete enumeration.
+
+\begin{conjecture}[Native sovereign shadow admission]
+If the full GBG+S framework is used as a host, exhibit a finite lawful history that realizes the admitted shadow transformations and their checker interfaces while preserving the unique sovereign, authorization, cumulative consistency and STOP requirements of the governing specification.
+\end{conjecture}
+No full GBG+S manual is used as a proof source here. This is a separate host-realization conjecture, not a hypothesis silently imposed on the finite mathematical results. A structural example or conversation-local research protocol alone is not an admission witness.
+
+\section*{Internal adversarial review and evidence ledger}
+\addcontentsline{toc}{section}{Internal adversarial review and evidence ledger}
+The five requested research passes are represented by donor inventory and typed conjecture formation (Sections 3--4, 11), constructive proof search (Sections 1--2, 5--6, 10), exploratory alternative representations (Sections 5, 7--9), reflective and educational investigation (Section 9), and the following mathematical review. These are reasoning responsibilities in one conversational AMLD 2.0 emulation, not independent agent runs or formal verifier receipts.
+\begin{longtable}{@{}p{.33\linewidth}p{.61\linewidth}@{}}
+\toprule Audit challenge & Treatment in the present edition\\\midrule\endfirsthead
+\toprule Audit challenge & Treatment in the present edition\\\midrule\endhead
+\bottomrule\endfoot
+Hidden scope or proof translation assumptions & Exact source hypotheses and target required; finite local inference templates or separately checked effective return. Negative settlements not inferred from positive transport.\\
+Claimed necessity of local conditions & Explicit counterexample and exact minimal-support test; distinguish fixed conjunction from disjunctive provenance.\\
+Overstated compression & Atom count only, not bit length or optimal rules. Cumulative tagging retains source, and quotient may lose structural multiplicity.\\
+Infimum not attained / zero horizon & Finite attained continuation required, nonsettlement termination requires positive lower bound or appropriate additional conditions.\\
+Artificial comparison & Grid family uses standard generic BFS; structural direct emulation can match result. Full lifetime costs scoped; no universal speedup.\\
+Handoff or hierarchy assumed to increase power & Invariants, typed escalation distinction, and halting reduction. No strict promotion without previously absent capability.\\
+Self-awareness claimed from quotation & Tag authentication and self-proof preservation required; reflective integration remains a conjecture.\\
+Infinite iteration executed as a supertask & Transfinite completion is a set-theoretic construction only. Finite explorer uses terminating finite operations.\\
+Unverified implementation or sovereignty & Mathematical arguments and restricted constructions, no proof-kernel receipt, no runtime or full host admission claimed.\\
+\end{longtable}
+
+\subsection*{Revision record: Atlas internal audit, edition 001v2}
+The original PDF and its LaTeX source were retained unchanged. The present revision checks the proof statements against their proofs, including boundary cases, algorithmic termination, certificate scope, complexity accounting and the donor concordance. The following repairs are incorporated in place, with theorem numbering retained.
+\begin{itemize}
+\item Made the conclusion index and proof-extraction convention explicit; bounded single-edge transport without making an unsupported polynomial claim for arbitrary towers. The fundamental Horn theorem, exact atom-count minimum and provenance characterization survive.
+\item Strengthened the enumeration, finite parallel-search and finite explorer hypotheses to require terminating construction/checking, complete finite successor lists and explicit state identity and settlement semantics. Allowed nonnegative tariffs with a cycle-safe execution policy.
+\item Clarified finite geodesic direction, total-cost interval coverage, attachment occurrences and concatenation endpoints in the horizon comparison. Distinguished a certified feasible route from a bound on the optimal route.
+\item Specified opaque indexed atom labels, representative recovery and linear-size checking of the full grid certificate, including local proof-return witnesses. Scoped the lower bound explicitly to separate forward BFS runs, not shared structural preprocessing. Improved spacing in the grid diagram.
+\item Distinguished effective mutual query reduction from invertible recoding; confined deterministic factorization to the tag image; made the halting reduction use an actual checkable source certificate. Required uniform effective indexing for countable federation and explicit answer-checking semantics for the finite oracle.
+\item Rechecked closure, promotion, Abel-chart and CAT(0) arguments; corrected the direction of continuous guidance. Retained the conjectural status of productive depth beyond the stated comparison, reflective integration, unrestricted invention and native sovereign realization.
+\end{itemize}
+\textbf{Finite cross-checks.} A separate deterministic Python test enumerated all 256 two-atom Horn rule systems (including empty-premise rules) and checked their quotient constructions on every premise set. It examined all 262,144 ordered source/shadow/total-map triples on two atoms, of which 82,944 were faithful, and checked all 16 two-atom decoders for every forward-preserving but nonfaithful triple: none met both local return conditions. It checked the provenance counterexample on all 16 original premise sets and all possible decoders compatible with the forced singleton recoveries. Finally, it reconstructed coordinate charts for 24 shuffled quotient grids of side lengths 8, 9, 12, 16, 24 and 32, checking the full edge relation, 532 returned quotient paths, and the corresponding forward-BFS expansion lower bounds. These are finite regression checks of selected statements, not a formal verification or an end-to-end performance benchmark of the paired-atom explorer.
+
+A second internal review of the revised statements and arguments found no remaining specific mathematical defect in the scoped claims. This is not a guarantee of error-freeness, independent formal verification, an empirical benchmark, or a proof of historical novelty. Open research objectives are deliberately not converted into theorems.
+
+\begin{thebibliography}{9}
+\bibitem{oracle} Brian Tenneson, \emph{Oracle and Omnicartographer Theory: A Running Mathematical Development}, September 2026, 30-page supplied manuscript (file: Oracle\_Omnicartographer\_Theory\_003 (1)(3).pdf). Donor numbered items and sections are referenced throughout.
+\bibitem{shadow} Brian Tenneson, \emph{The Shadow of Reality: A Duality Theory of Level IV Parallels}, research edition 001v2, 5 December 2026. Sections 3--7 and conjectures 10.2--10.7 supply cumulative tagging, reflective succession, scoped proof extraction and relevant boundaries.
+\bibitem{depths} Brian Tenneson, \emph{Depths of a Simulation \& Formalized Self-Awareness}, merged edition, 27 July 2026, v2 copy. Proposition 16.22, Corollary 16.23 and Section 19 provide the tag-preserving self-awareness contract.
+\bibitem{parallels} Brian Tenneson, \emph{Theory of Level IV Parallels}, research edition 001v2. Definitions 2.1 and 3.1 supply typed realms and parallels.
+\end{thebibliography}
+\end{document}
