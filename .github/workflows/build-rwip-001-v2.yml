@@ -1,0 +1,38 @@
+name: Publish RWIP 001 v2 PDF
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/build-rwip-001-v2.yml'
+      - 'docs/slot1/rwip-001-v2/Recursive_What_If_Protocol_001(1)v2.tex'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: rwip-001-v2-pdf
+  cancel-in-progress: false
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install LaTeX
+        run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends latexmk texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended lmodern
+      - name: Compile and publish only RWIP
+        shell: bash
+        run: |
+          set -euo pipefail
+          dir='docs/slot1/rwip-001-v2'
+          name='Recursive_What_If_Protocol_001(1)v2'
+          if test -s "$dir/$name.pdf"; then exit 0; fi
+          work="$(mktemp -d)"
+          cp "$dir/$name.tex" "$work/paper.tex"
+          (cd "$work" && latexmk -pdf -interaction=nonstopmode -halt-on-error paper.tex)
+          test -s "$work/paper.pdf"
+          cp "$work/paper.pdf" "$dir/$name.pdf"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f "$dir/$name.pdf"
+          git commit -m 'Publish PDF compiled from the audited RWIP 001 v2 source'
+          git pull --rebase origin main
+          git push origin HEAD:main
