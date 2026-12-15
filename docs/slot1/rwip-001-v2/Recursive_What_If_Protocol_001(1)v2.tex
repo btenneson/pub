@@ -1,0 +1,358 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{booktabs,tabularx,array,enumitem,xcolor,tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\usepackage{fancyhdr,hyperref}
+\definecolor{navy}{HTML}{20354A}\definecolor{teal}{HTML}{176D70}\definecolor{muted}{HTML}{536579}
+\hypersetup{colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,pdftitle={The Recursive What-If Protocol 001},pdfauthor={Brian Tenneson}}
+\pagestyle{fancy}\fancyhf{}\lhead{\small\textsc{RWIP 001 / v2}}\rhead{\small\textsc{AMLD4.0 research manuscript}}\cfoot{\thepage}\setlength{\headheight}{14pt}
+\setlength{\parindent}{1.2em}\setlength{\parskip}{0.35em}\setlist{itemsep=2pt,topsep=4pt}
+\newtheorem{theorem}{Theorem}[section]\newtheorem{lemma}[theorem]{Lemma}\newtheorem{proposition}[theorem]{Proposition}\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\RW}{\operatorname{RWIP}}\newcommand{\Prf}{\operatorname{Proof}}\newcommand{\can}{\operatorname{CanSettle}}\newcommand{\D}{\mathcal D}\newcommand{\Sset}{\mathcal S_H}
+\newcommand{\status}[1]{\par\noindent\textcolor{teal}{\textbf{RWIP status:}} #1\par}
+\tikzset{block/.style={draw=navy,rounded corners=3pt,fill=navy!4,align=center,inner sep=7pt,font=\small}, cert/.style={block,draw=teal,fill=teal!7}, arr/.style={-{Stealth[length=2mm]},draw=muted,thick}}
+\title{\vspace{-1.3em}\textcolor{navy}{\textbf{The Recursive What-If Protocol 001}}\\[0.5em]\large From Counterfactual Mathematical Exploration to Certified Proof Discovery}
+\author{Brian Tenneson\\\small AMLD4.0 Research Programme}
+\date{December 14, 2026\\\small Version 2 --- revised after Atlas-style mathematical review}
+\begin{document}
+\maketitle\thispagestyle{plain}
+\begin{abstract}
+The Recursive What-If Protocol (RWIP) is a mathematical discovery architecture that recursively proposes counterfactuals, extracts proof obligations, and admits conclusions only with verifiable warrants. Its principal theorem establishes the existence of a sound, partial computable conjecture settler whose domain is exactly the sentences provable or refutable in a consistent effectively axiomatized formal system with effective proof checking. The guarantee follows from a protected fair enumeration of proof certificates, independent of an adaptive creative process. We develop the protocol through a complete worked investigation of the Sovereign Expansion of Deductive Reach: a finite educational generator produces stage-relative oracle interfaces for strictly increasing infinite propositional domains, preserving old competencies and certifying strict expansion. The result is operational, not a hierarchy of Turing degrees or proof-theoretic strength; its native reduced GBG+S realization remains conditional. Building on \emph{ATP Creativity I}, we characterize adaptive, mathematically directed creativity, prove its compatibility with settlement and show that a protected search can receive an asymptotically vanishing fraction of computational steps without losing eventual completeness. We distinguish formal refutation from metamathematical nonprovability, examine independence and resource limitations, and propose an empirical extension to medical diagnostic mysteries without transferring formal guarantees to clinical inference.
+\end{abstract}
+\noindent\textbf{Keywords:} automated theorem proving; recursive counterfactuals; proof certificates; fair search; adaptive creativity; conjecture settlement; formal education.
+\tableofcontents
+\section{The originating question}
+The immediate motivation is a conjecture about successive oracle architectures in the AMLD4.0 programme. The research question was not initially whether an algorithm could decide arbitrary mathematical truth. Instead, it was whether a creative investigator could reliably discover a proof or refutation whenever one exists in a specified formal system.
+
+The originating instruction is worth preserving: ``What if the conjecture is provable in this formal system?'' The accompanying demand was that proofs accompany accepted steps, so a contradiction or a positive settlement is itself warranted. The idea is to follow a sequence of counterfactual questions until a branch meets a known theorem, an axiom, a tautology, a certified construction, or a contradiction.
+
+There are two objectives. First, a discovery policy should be capable of mathematical invention rather than merely searching blindly. Second, a settlement architecture should guarantee that creative exploration cannot forever overlook a proof or refutation that exists. Neither objective requires an algorithm that decides independence for all sentences.
+
+The key distinction is between \emph{questions}, which may be freely invented, and \emph{claims}, which must be justified. A question need not be a theorem. A deduction accepted as mathematical knowledge must carry the appropriate certificate. Unsuccessful investigations may still yield useful theorems, new definitions, or counterexamples. The architecture should retain these products without misrepresenting them as a solution to the original conjecture.
+
+This article is an architectural synthesis. The computability of theorem enumeration, formal soundness, and interleaving are classical; no novelty is claimed for those facts in isolation. The contribution proposed here is their integration with recursive counterfactual exploration, certified dependency structure, adaptive creativity, and an explicit example of educational expansion. The mathematical claims are human-readable proofs; this revision underwent an internal adversarial review, not independent peer review or proof-kernel certification. No native sovereign execution is asserted.
+\section{Frozen formal systems and the settlement objective}
+Fix a classical formal deductive system with assumptions $H$, a recursive syntax of sentences, and a total computable predicate $\Prf_H(p,A)$ that accepts exactly the encoded finite derivations of sentence $A$ from $H$. We assume that every derivable sentence has such an encoding, that the negation operation is effective, and that $H$ is consistent. An effectively enumerable axiom set can be accommodated by including finite evidence of axiom enumeration in a proof certificate; bare membership in an arbitrary enumerable axiom set need not be decidable. For contextual deductions we additionally require a uniformly total effective checker $\Prf_{H,\Gamma}(p,A)$ for finite, effectively encoded local contexts $\Gamma$, with $\Prf_{H,\varnothing}=\Prf_H$. For ordinary first-order calculi this is obtained by checking local assumption occurrences against the finite context, and checking global axiom occurrences with their enumeration witnesses. Formula occurrences, binding conventions and any eigenvariable or discharge restrictions are checked by the designated calculus. The contextual requirement is a separate explicit contract, not an inference from the existence of a checker for closed $H$-proofs alone.
+
+\begin{definition}[Formally settleable domain]
+\[\Sset=\{C:H\vdash C\text{ or }H\vdash\neg C\}.\]
+A settlement is a pair $(s,p)$, with $s\in\{+, -\}$, such that $\Prf_H(p,C)=1$ if $s=+$ and $\Prf_H(p,\neg C)=1$ if $s=-$.
+\end{definition}
+The word \emph{sound} will mean derivationally sound relative to $H$: a positive output carries an $H$-proof, and a negative output carries an $H$-proof of the negation. Semantic truth in an intended model additionally requires soundness of the underlying assumptions and deductive calculus in that model. Consistency alone does not guarantee truth in a chosen intended interpretation.
+
+For ordinary first-order logic, soundness and completeness connect $H\models C$ with $H\vdash C$ \cite{enderton}. Truth in a single intended model is a different notion. In the present paper, the central question concerns \emph{provability}, not truth in a privileged model.
+
+\begin{lemma}[Finite support]
+If $H\vdash C$, there is a finite proof and a finite subset $H_0\subseteq H$ such that $H_0\vdash C$.
+\end{lemma}
+\begin{proof}
+A finite derivation uses only finitely many assumption occurrences. Collect the assumptions used and retain the same derivation. The resulting finite subset supports the conclusion.
+\end{proof}
+This is the initial RWIP warrant: if the conjecture is provable, a finite path exists. It does not follow that an arbitrary recursive strategy will find the path, that a short path exists, or that the path can be recognized from partial evidence.
+\section{The Recursive What-If Protocol}
+\begin{definition}[Investigation record]
+A record contains an identifier, a target formula, a finite local assumption context $\Gamma$, a type (question, obligation, certified conclusion, rejected candidate, or open branch), dependencies, and an optional certificate. Meta-level statements also carry an explicit metatheory tag. A proposed inference is not accepted until the designated checker validates the certificate in the designated context. The frozen theory and context identifiers are bound to the certificate; a proof in an altered theory or a meta-level branch does not authorize a conclusion in the original theory.
+\end{definition}
+The protocol has three logically distinct components: a creative proposer, a protected fair-search process, and a verifier. The proposer can generate new mathematical objects, alternative proof strategies, and hypothetical worlds. It may reason by analogy or ask whether a stronger or weaker conjecture would be useful. The protected process searches the entire proof space; the verifier decides whether a proposed formal certificate is legal.
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[node distance=7mm and 12mm]
+\node[block] (root) {Target $C$; frozen $H$};
+\node[block,below left=of root] (creative) {Adaptive what-if search\\questions, lemmas, analogies};
+\node[block,below right=of root] (fair) {Protected enumeration\\proof and refutation};
+\node[cert,below=24mm of root] (check) {Frozen verifier\\context and certificate checks};
+\node[cert,below=of check] (out) {Certified settlement\\or continued investigation};
+\draw[arr] (root)--(creative);\draw[arr] (root)--(fair);\draw[arr] (creative)--(check);\draw[arr] (fair)--(check);\draw[arr] (check)--(out);
+\coordinate (feedback) at ([xshift=-6mm]creative.west);\draw[arr,dashed] (check.west) -- (feedback |- check.west) |- (creative.west);
+\end{tikzpicture}
+
+\small Figure 1. Verified intermediate results may inform creative search; the protected enumeration is not controlled by that feedback.
+\end{minipage}
+\end{center}
+A practical investigation cycle is as follows. Generate a question, formalize its context, identify a sufficient lemma or a possible counterexample, and attempt certification. Recursively investigate outstanding obligations. If an obligation is closed, propagate only the consequence justified by the actual proof rule. A proposed decomposition is a search plan, not an accepted implication: either certify its reduction rule in the parent context or verify the complete assembled parent proof before marking the parent closed. If an attempt fails, record the failure as search history, not as the negation of its target. Commit only unconditional certified results to the permanent reusable library. Local hypothetical results may be retained with their contexts.
+
+An investigation can have a graph of alternative plans, not only a single tree. Conjunctive obligations require every necessary premise to close; alternative proof routes require one fully checked route. A cycle is not itself a proof. Any use of induction, recursion, or a cyclic proof calculus must be validated by the formal rules, rather than by the visual appearance of closure.
+\section{The Certified RWIP Invariant}
+\begin{definition}[Contextual warrant]
+For an accepted object-level conclusion $L_v$ at vertex $v$, store a certificate for
+\begin{equation}\label{eq:inv} H\cup\Gamma_v\vdash L_v.\end{equation}
+Here $\Gamma_v$ is the finite set or list of undischarged local assumptions. A meta-level conclusion is checked separately in its declared metatheory; it may not silently be reclassified as an $H$-theorem.
+\end{definition}
+\begin{theorem}[Invariant preservation]\label{thm:inv}
+Suppose initialization and every accepted graph update are checked against a correct proof checker, with explicit context management and only legal discharge operations. Then every accepted object-level conclusion satisfies \eqref{eq:inv}. In particular, an accepted terminal conclusion with empty local context is derivable from $H$.
+\end{theorem}
+\begin{proof}
+Induct on the finite sequence of accepted updates. Assumption and axiom nodes have the required warrant. A derived node is accepted only after its certificate is checked against its declared context. Alternatively, a legal rule may compose earlier certificates with a locally checked derivation; the resulting certificate is validated in the combined context. A discharge step is accepted only if the underlying calculus authorizes the context change. Rejected candidates make no change to certified knowledge. Thus the invariant is preserved at every finite stage. Empty local context yields $H\vdash L_v$.
+\end{proof}
+\begin{example}[An elementary counterfactual]
+To prove $A\to B$, open a branch with $\Gamma=\{A\}$. If $B$ is established under that assumption, a legal implication-introduction rule closes the branch with $A\to B$ in the parent context. If the branch instead establishes a contradiction, it can support $\neg A$ by the appropriate rule (and hence $A\to B$ in classical logic). An unsuccessful search for $B$ supports neither conclusion.
+\end{example}
+If a branch assumes the metamathematical proposition $H\vdash C$, its conclusions belong to a metatheory. Deriving a contradiction there can establish $H\nvdash C$ relative to the metatheory, but does not by itself produce an $H$-proof of $\neg C$. Conversely, assuming $C$ inside the object theory and deriving a contradiction can establish $H\vdash\neg C$. These are different operations and must have different tags.
+
+\begin{example}[A recursive proof trace with reusable structure]
+In a standard natural-deduction calculus, consider the target $(A\land B)\to(B\land A)$ for arbitrary sentences $A,B$. Ask whether implication introduction reduces it to $B\land A$ in context $\Gamma=\{A\land B\}$. Ask whether conjunction introduction then reduces that obligation to $B$ and $A$ in the same context. Conjunction elimination gives both obligations directly from the local assumption. The two certificates compose by conjunction introduction, and implication introduction discharges the local assumption. The closed proof establishes the target from $H$, without retaining $A\land B$ as an axiom. A reusable, universally instantiated proof template for commuting a conjunction can now be stored. If a later target is $(A\land B)\land D\to (B\land A)\land D$, the policy may recognize the earlier template, use it on the first component, and preserve $D$ by conjunction elimination and introduction. The outer implication is discharged as before. This is an elementary example of history-dependent structural search, not a measured speedup. Each certificate remains subject to the same checker.
+\end{example}
+The invariant constrains accepted steps, not the imaginative process that suggests them. A proposed obligation may be temporarily unsupported; it remains a question. This distinction allows the protocol to explore genuinely novel possibilities without confusing exploration with certification.
+\section{Worked investigation: the Sovereign Expansion of Deductive Reach}
+\subsection{The conjecture and its precise scope}
+The original research target asks whether an initially non-oracular semi-ideal computer (SIC) can acquire a finite, certified and transferable educational architecture capable of producing successively stronger domain-relative oracle architectures. Each finite stage must preserve old settlement capabilities, attain a strictly larger settlement domain, and carry accessible warrants for that expansion. Native realization is sought in the reduced GBG+S system with MOBILITY and GRANT (see Section~\ref{sec:sovereign}).
+
+Here a SIC is modeled externally as an effective architecture with a frozen authorized settlement interface and a separate education interface. The term \emph{oracle} is relative to a declared domain: it means an architecture that independently produces an accepted settlement for every input in that domain. It does not mean a Turing oracle for an undecidable set. We shall construct the operational part of the target, then separate the native admission obligation.
+
+\subsection{What if 1: the conjecture is provable?}
+Assume provisionally in the metatheory that $H\vdash C$. By finite support, there exists a finite proof certificate. This statement is conditional and cannot be used as a terminal certificate of $C$.
+\status{The implication from provability to existence of a finite proof is established. The counterfactual remains hypothetical; it will be abandoned as a premise when a direct construction is found, not declared true from its own assumption.}
+\subsection{What if 2: the proof has intermediate obligations?}
+For a conventional finite, acyclic derivation, unfold the dependencies of the final occurrence into a finite rooted proof tree (or retain shared subderivations in a directed acyclic graph). Leaves are authorized assumptions, axioms or zero-premise rules; discharged assumptions retain their scope. This representation is not a claim that every sound calculus admits arbitrary graph rewrites. This suggests looking for a sufficient intermediate construction rather than trying to settle the entire conjecture in one leap.
+\status{Finite derivation structure is established; the existence of a useful short decomposition is not guaranteed.}
+\subsection{What if 3: a reusable expansion operator is sufficient?}
+The earlier reciprocal zipper investigation \cite{zipper,checkpoint} supplies a model in which finite education can install finite executable modules with infinite settlement reach. Its prefix-state construction has finite convergence under an explicit curriculum. The present question is whether one finite generator can construct a succession of such stages rather than one fixed terminal domain.
+
+Write $K_n^*$ for the certified architecture at stage $n$ and $\D_n$ for its authorized settlement domain. Seek a uniform effective operator
+\[\mathcal E(K_n^*)=K_{n+1}^*,\qquad \D_n\subsetneq\D_{n+1}.\]
+If a base stage exists and each finite application terminates, preserves earlier competencies, and carries a proof of strict expansion, ordinary induction yields the entire finite-stage family. This reduces the target to an explicit construction; it does not yet establish its existence.
+\status{A sufficient proof strategy has been identified.}
+\subsection{What if 4: construct that operator using propositional formulas}
+Fix a computable grammar of finite propositional formulas in variables $p_1,p_2,\ldots$ with connectives $\neg,\land,\lor$. Let $v(\varphi)$ be the number of distinct variables occurring in the formula, and put
+\[\D_n=\{\varphi:v(\varphi)\le n+1\},\qquad n\ge0.\]
+Each $\D_n$ is infinite as a syntactic domain: for example, the formulas $\neg^{2k}p_1$ for $k\ge0$ are distinct. The sequence is strictly increasing because
+\[w_n=p_1\land p_2\land\cdots\land p_{n+2}\in\D_{n+1}\setminus\D_n.\]
+The membership test is effective. Let $V(\varphi,\sigma)$ be a fixed checker of propositional settlement certificates. It verifies either a valuation making $\varphi$ false, or a complete truth table showing that $\varphi$ is true under every valuation of its occurring variables. The ordering of variables is canonical, and the checker rejects incomplete tables. For any finite formula, parsing and recursive evaluation terminate. There are exactly $2^{v(\varphi)}$ assignments to consider. Enumerating them produces a certificate that $V$ accepts: if one evaluation is false, return its valuation; otherwise return the full verified table.
+
+Define an authorized stage interface $P_n$ by
+\[P_n(\varphi)=\begin{cases}\text{truth-table settlement certificate},&v(\varphi)\le n+1,\\\text{abstain},&v(\varphi)>n+1.\end{cases}\]
+A falsifying valuation settles nonvalidity; it is not necessarily a proof of the object-language negation. For example, $p_1$ and $\neg p_1$ are both nonvalid, although each has a falsifying valuation. Thus this worked example is about validity/nonvalidity settlement, not a claim that every propositional sentence or its negation is a theorem of pure propositional logic. One may encode validity as a decidable arithmetic predicate to obtain a corresponding proof/refutation problem in a metatheory that proves the finite computations in question. For example, fix a classical arithmetic theory able to verify concrete terminating computations of the chosen truth-table decision algorithm. For each concrete formula code $a$, the sentence stating that the algorithm returns ``valid'' on $a$ has a proof or a refutation obtained from its finite computation trace. This is a different target encoding, not an inference from a falsifying valuation to a proof of the original formula's negation.
+
+Let $K_n^*$ be a finite package containing the stage tag $n$, the authorized interface, its checker contract, and the correctness warrant instantiated at $n$. The constructor $\mathcal E$ installs a new dispatch clause for formulas with exactly $n+2$ variables (or increments a protected bound), preserves all previous clauses and checker semantics, and produces the witness $w_n$ together with the relevant membership and correctness warrants. These are finite computations, uniformly described in $n$. Here the uniform correctness warrant is an external finite mathematical proof schema, instantiated with a numeral for $n$; a machine-checkable warrant additionally requires an encoding of that proof in a chosen effective metatheory and a checker for that encoding. The theorem below asserts the external construction and its mathematical proof, not a receipt from such a checker.
+\begin{theorem}[Uniform operational expansion]\label{thm:expansion}
+There is a finite effective generator of finite architectures $K_n^*$ such that for every $n$ the authorized interface settles every input in $\D_n$, abstains outside $\D_n$, and is extended by $K_{n+1}^*$ without losing a previous settlement capability. Strictness of expansion has a uniform finite witness.
+\end{theorem}
+\begin{proof}
+For each stage the finite membership test either abstains or invokes the terminating truth-table algorithm. Correctness follows by structural induction on formula evaluation and exhaustion of the finite assignment set. The two stage interfaces agree on their shared domain because the same algorithm and checker are used. The formula $w_n$ proves strictness. Updating the stage tag or adding the finite dispatch clause, and instantiating the uniform warrants, requires finitely many operations. Construct the base stage $K_0^*$ and apply induction on the number of successor operations.
+\end{proof}
+\status{Constructed and proved in the external effective-architecture model. No assumption of $H\vdash C$ was used as a premise of this construction.}
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[node distance=7mm]
+\node[cert] (a) {$K_0^*$\\$v\le1$};\node[cert,right=of a] (b) {$K_1^*$\\$v\le2$};\node[cert,right=of b] (c) {$K_2^*$\\$v\le3$};\node[block,right=of c] (d) {$\cdots$\\finite stages};
+\draw[arr] (a)--node[above,font=\scriptsize]{$\mathcal E$}(b);\draw[arr] (b)--node[above,font=\scriptsize]{$\mathcal E$}(c);\draw[arr] (c)--node[above,font=\scriptsize]{$\mathcal E$}(d);
+\end{tikzpicture}
+
+\small Figure 2. Strict domain inclusion at each stage, not a completed infinite educational history.
+\end{minipage}
+\end{center}
+\subsection{What if 5: the generator itself can be taught?}
+The generator and its correctness argument are finite descriptions. A compatible recipient can install them through a verified finite transfer, provided that it has an interpreter for the representation, the authority to activate it, and the required checker. More precisely, take an initial recipient whose ordinary settlement interface abstains on at least one input of $\D_0$ and which cannot activate the generator through ordinary settlement calls. Give it the finite generator package, verify the transfer, install the initial stage, and authorize the separate education operation. The recipient can then construct any requested finite successor stage, using its own installed program rather than a teacher's answers.
+\begin{corollary}[Transfer of the generator]
+Under a compatible finite code-transfer, verification and activation contract, an initially non-oracular recipient can become a stage-relative oracle and acquire a reusable oracle-producing educational procedure. It can transfer the same procedure to another compatible recipient under the same contract.
+\end{corollary}
+\begin{proof}
+The package contains the base constructor, successor constructor and finite uniform correctness warrants of Theorem~\ref{thm:expansion}. The transfer contract yields a faithful installed copy. The base constructor reaches the initial oracle stage. Each later stage follows by finite induction; no preexisting oracle is required by the constructor, only the specified effective execution and verification facilities. The package can be transmitted again by the same finite contract.
+\end{proof}
+The stage comparisons are relative to the frozen ordinary settlement interface, excluding unauthorized education operations. If the generator were freely callable as part of every settlement query, an architecture could first expand its own bound to fit the query. In that comparison class the strictness argument would not establish a genuine increase in total computational capability. This limitation is essential, rather than an inconvenience to be hidden.
+\status{Proved under the explicit transfer and activation contract.}
+\subsection{What if 6: MOBILITY and GRANT realize the transfer?}
+Consider a compatible remote environment containing the finite generator. A protected interpreter could permit access to the generator by MOBILITY and authorize the relevant execution by GRANT. A B11-style cross-system transfer could then deliver the package and its warrants to the recipient. To complete this branch one must establish exact native legality in the reduced GBG+S register. This is a separate proof obligation, not a consequence of the external construction alone.
+\status{Conditional sovereign realization; native admission unresolved.}
+\subsection{The worked investigation as a proof-obligation graph}
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}[node distance=7mm and 10mm]
+\node[block] (r) {Root question: $H\vdash C$?};
+\node[block,below=of r] (s) {Finite proof and decomposition};
+\node[cert,below=of s] (e) {Construct uniform successor $\mathcal E$};
+\node[cert,below left=of e] (w) {Strict domain witness\\and preservation};
+\node[cert,below right=of e] (t) {Finite generator\\and transfer contract};
+\node[cert,below=21mm of e] (x) {External operational theorem};
+\node[block,below=of x,draw=orange!70!black,fill=orange!7] (g) {Native M/G admission: open};
+\draw[arr] (r)--(s);\draw[arr] (s)--(e);\draw[arr] (e)--(w);\draw[arr] (e)--(t);\draw[arr] (w)--(x);\draw[arr] (t)--(x);\draw[arr,dashed] (x)--(g);
+\end{tikzpicture}
+
+\small Figure 3. Research dependencies, not a formal derivation of native GBG+S legality.
+\end{minipage}
+\end{center}
+The original counterfactual led to a sufficient construction, which was proved directly. The result is not a proof by assuming the desired conclusion; the initial metamathematical hypothesis is not needed for the external proof. Nor does the example demonstrate general speedup. It exhibits the intended creative mode: earlier mathematical knowledge suggests a new operator, the operator suggests explicit domains, and the domains lead to a constructive proof and a precisely stated residual obligation.
+\section{Principal theorem: sound settlement on the formally settleable domain}
+We now apply RWIP to RWIP itself. What if a conjecture is provable? There is a finite proof. What if it is refutable? There is a finite proof of its negation. What if creative search becomes absorbed in an unproductive infinite branch? Protect a complete search from starvation. What if a creative branch delivers an incorrect candidate? Require a terminal certificate to pass the verifier before publication as a settlement.
+
+\begin{definition}[Protected fairness]
+On every nonterminating run, the proof-search process receives infinitely many of its own computational steps, its state is preserved, and every finite candidate proof is eventually checked against both the target and its negation. Creative operations have no authority to cancel this guarantee or modify the frozen verifier or formal system.
+\end{definition}
+A total effective checker ensures that examining any particular finite candidate takes finitely many computational steps. An implementation can use a protected task which enumerates and checks both signs and a separate creative task which performs recursive proposal generation, contextual verification and adaptation. Use a computable interleaving of elementary task transitions. If the creative task halts without settling, replace its transitions by no-ops; if it diverges, suspend it at each scheduling boundary. Candidate handling on the creative side must not block the protected task; a valid protected result has a direct finite output path. This construction requires no effective decision about whether a creative subroutine will terminate. An enumeration of all finite strings in length-lexicographic order is sufficient. The creative process may also propose candidates and help discover useful lemmas, but it need not itself be complete.
+\begin{theorem}[RWIP Conjecture Settlement Theorem]\label{thm:main}
+For every consistent effectively axiomatized formal system $H$ with effective proof checking (including the contextual checker contract of Section 2), there exists a verifier-gated RWIP implementation satisfying the following properties for every sentence $C$:
+\begin{enumerate}[label=(\roman*)]
+\item If $H\vdash C$, it halts after finitely many steps with a verified positive settlement.
+\item If $H\vdash\neg C$, it halts after finitely many steps with a verified negative settlement.
+\item Any terminal settlement is a valid $H$-proof of the corresponding sentence; opposite settlements cannot both be valid.
+\item Accepted intermediate deductions preserve the Certified RWIP Invariant.
+\item If neither $C$ nor $\neg C$ is derivable, the pure settlement process continues indefinitely, never returning a positive or negative settlement.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Fix an effective enumeration $p_0,p_1,\ldots$ of all finite strings. Let the protected process examine $\Prf_H(p_i,C)$ and $\Prf_H(p_i,\neg C)$ for successive $i$, returning the corresponding signed certificate on success. Each check terminates. Interleave the protected process with a creative process using, for example, alternating transitions and the nonblocking output convention above. Preserve both the checker and protected state. Check creative terminal proposals by the same predicate before accepting them; require empty local context and an object-level proof of exactly the input target or its negation. The pure process has no other halting condition. The context invariant follows from Theorem~\ref{thm:inv}.
+
+If $H\vdash C$, some $p_k$ is a proof of $C$. Unless a valid result has already been returned, protected fairness ensures that the finitely many checks through $k$ finish at a finite global time. Thus the positive certificate is returned. No negative certificate can have been accepted, by consistency. The argument for $H\vdash\neg C$ is symmetric. Conversely, any accepted terminal certificate passes the correct predicate, and hence establishes the claimed derivation. If neither derivation exists, neither checker invocation nor a creative proposal can pass the terminal gate. This establishes all five assertions.
+\end{proof}
+\begin{corollary}[Exact partial computable settlement]
+There is a partial computable function $\RW_H$ with domain exactly $\Sset$. Fix a deterministic implementation and let $p_C$ be the certificate it actually returns on a halting input. Then
+\[\RW_H(C)=\begin{cases}(+,p_C),&H\vdash C,\\(-,p_C),&H\vdash\neg C,\\\text{undefined},&C\notin\Sset.\end{cases}\]
+On each halting input the appropriate proof predicate accepts $p_C$. Consistency makes the cases disjoint. No effective test of the displayed cases is assumed.
+\end{corollary}
+\begin{proof}
+Choose a deterministic effective proposer (or disable it) and a computable fair interleaving schedule in Theorem~\ref{thm:main}. The resulting process is a partial computable function. Its convergence and divergence conditions are exactly those in the theorem.
+\end{proof}
+The result is a constructive existence theorem for a class of implementations. It is not evidence that a particular conversational model already executes a persistent fair enumerator. The formal theorem survives arbitrary delays caused by unproductive creative work only when such work is effectively preemptible or otherwise prevented from starving the protected process.
+\section{Why verification alone is insufficient}
+The settlement theorem has two independent pillars: certificate correctness and fair coverage. A perfect verifier does not search on its own. A complete enumeration without correct acceptance criteria cannot guarantee validity.
+\begin{example}[A sound but incomplete investigator]
+An algorithm checks only a fixed finite list of candidate proof strings, then repeatedly investigates the same unresolved hypothetical lemma. It never accepts invalid proofs, but it can miss a theorem whose proofs are outside that list. For a theory with infinitely many theorems, choose one not proved by those finitely many strings. Soundness has not delivered completeness.
+\end{example}
+\begin{example}[An incomplete verifier]
+Suppose a checker rejects every valid certificate for some theorem (including all alternative derivations of it). A fair enumeration of its inputs cannot restore completeness for that theorem. The proof-checking contract must be both correct for accepted certificates and adequate to encode all derivations.
+\end{example}
+A contradiction in a hypothetical branch can close that branch only by an applicable formal rule. A failure to find a proof is not a proof of nonprovability. A failed candidate is not evidence that its conclusion is false. Even if $H$ itself were inconsistent, proof checking could remain derivationally correct while both opposite settlements become possible. Consistency is used to make the settlement sign unambiguous, not to certify the empirical truth of the axioms.
+\section{Scheduling and protected creative freedom}
+Let a scheduled step mean one elementary transition of a selected task in a two-task abstract machine; checking a long proof is a sequence of such transitions, not a unit-cost operation. Scheduler bookkeeping, simulation and communication overhead are separate from these scheduled slots. A universal machine can implement each slot and the computable scheduling decision in finite time, but the slot densities and bounds below are not claims about physical CPU time or elementary transitions of that simulator. Both creative and protected processes must be suspendable with retained state. Verification of creative proposals must also be scheduled so that a backlog or nonterminating creative subroutine cannot obstruct the protected process or its terminal output.
+\begin{theorem}[Creative Freedom]\label{thm:freedom}
+For every real $\varepsilon>0$, there exists a computable schedule giving the protected process a positive fraction at most $\varepsilon$ of scheduled slots and the creative process the remaining slots, while preserving Theorem~\ref{thm:main}. Fractions refer to the infinite schedule, or its nonterminating runs, not to the observed proportion in every finite run.
+\end{theorem}
+\begin{proof}
+Choose an integer $m\ge2$ with $1/m\le\varepsilon$. Allocate one protected step every $m$ scheduled slots and all other steps to the creative process. This is computable and supplies infinitely many protected transitions on every infinite run. Every finite protected computation completes. The protected fraction tends to $1/m$ and the creative fraction to $1-1/m$. Apply Theorem~\ref{thm:main}.
+\end{proof}
+\begin{proposition}[Zero-density protected search]\label{thm:zero}
+There is a computable schedule allocating asymptotic density zero to protected search and asymptotic density one to creative exploration, while preserving the settlement theorem.
+\end{proposition}
+\begin{proof}
+At slot indices $1,2,4,8,\ldots$ execute one protected transition; at other times execute one creative transition. By slot $t\ge1$, the protected process has received $1+\lfloor\log_2 t\rfloor$ steps unless the computation has stopped. This quantity diverges, while its ratio to $t$ tends to zero. Thus every finite protected computation eventually completes. In particular, if a protected settlement needs $k\ge1$ elementary steps, it completes by slot $2^{k-1}$ in this idealized schedule, absent earlier termination. This bound illustrates the potentially severe practical cost of sparse fairness.
+\end{proof}
+The zero-density result is not a recommendation to starve the fallback in practice. A fixed periodic schedule offers a simpler worst-case comparison: if the baseline takes $k$ transitions, the periodic hybrid takes at most $mk$ scheduled transitions, ignoring or explicitly accounting for scheduling overhead. Creative discovery may stop it much earlier. There is no theorem here that any creative policy improves average or worst-case runtime.
+\section{Adaptive creativity: far more than randomness}
+The earlier article \emph{ATP Creativity I} \cite{creativity} states: ``The verifier determines correctness; the search policy supplies creativity.'' It defines a seven-dimensional control vector for theorem proving. Adapting the notation to avoid conflating novelty with the investigation index, write
+\[\mathbf c_t=(\tau_t,w_t,b_t,\eta_t,r_t,\lambda_t,\ell_t).\]
+The coordinates govern action-selection temperature, candidate width, breadth versus depth, novelty bonus, restart rate, willingness to construct intermediate lemmas, and proof-length penalty. The original paper isolates changes in search behavior under a frozen information and resource environment. RWIP retains that principle for controlled comparisons but permits the policy itself to evolve during a run.
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}lX@{}}\toprule
+\textbf{Creative mechanism}&\textbf{Role in recursive investigation}\\\midrule
+Structural analogy&Propose formal bridges between domains, then prove their preservation properties.\\
+Theorem recognition&Match a proof obligation to an applicable known theorem.\\
+Counterfactual variation&Remove, weaken, strengthen, or reverse a premise and inspect consequences.\\
+Conceptual invention&Construct new objects, decompositions, invariants and operators.\\
+Failure-informed search&Recognize recurring obstructions; propose alternative decompositions.\\
+Cartographic exploration&Use certified dependencies and source coordinates to navigate knowledge.\\
+Controlled stochasticity&Vary search ordering and escape repetitive heuristics without weakening verification.\\\bottomrule
+\end{tabularx}
+\end{center}
+\begin{definition}[Adaptive creativity]
+Let $K_t$ be a finite store of unconditional certified discoveries at step $t$, $R_t$ a finite history of questions, local contexts, failures and successes, and $\theta_t$ an effective representation of a creative policy. An adaptation operation may update
+\[ (\mathbf c_{t+1},\theta_{t+1})=\mathcal A(\mathbf c_t,\theta_t,K_t,R_t,C).\]
+The new question may be selected deterministically or from a computably samplable distribution depending on these data. Randomness is permitted, not required.
+\end{definition}
+The certified store evolves cumulatively, $K_{t+1}=K_t\cup\Delta K_t$, where each new element has a valid proof in $H$. Hypothetical lemmas remain in the context-tagged store until discharged. Restarts may discard a creative search frontier; they may not erase protected progress or transform unsupported statements into knowledge.
+
+Adaptive creativity is the capacity to turn the discoveries and obstructions of previous investigations into more informed strategies for subsequent mathematical discovery. The word ``more informed'' describes the use of history; it is not a promise of improved performance. A newly learned heuristic may be worse than its predecessor. A failed branch can yield a valid lemma without settling its target, and a useful analogy can become a bridge theorem only after its formal preservation conditions are proved.
+\begin{theorem}[Adaptive Creativity Preservation]\label{thm:adaptive}
+For every effective creative policy, including a dynamically self-modifying or stochastic one, there exists a protected RWIP architecture incorporating that policy such that every execution respecting the frozen checker, explicit contexts, effective scheduling and protected fairness preserves the conclusions of Theorem~\ref{thm:main}. In particular, random choices cannot compromise eventual settlement when fairness holds on every realization of those choices.
+\end{theorem}
+\begin{proof}
+Run the creative policy in a separate suspendable process with access to a read-only description of the frozen formal environment. Candidate certificates are submitted to the protected verification gate. The process may update its own policy representation and context-tagged history, but has no write access to the checker, protected enumeration or scheduling guarantees. Adaptation, sampling and creative certificate processing are themselves suspendable effective computations; if a proposal procedure never finishes, its task can remain suspended or be restarted without changing protected progress. Any external source of random bits is treated as a supplied stream, not an unbounded noncomputable subroutine. For each execution, the assumptions of Theorem~\ref{thm:main} and Theorem~\ref{thm:inv} remain true. Their proofs do not depend on the creative policy's question ordering, adaptation rule or random choices. The conclusions therefore hold on every such execution.
+\end{proof}
+An implementation whose fairness holds merely almost surely would obtain only an almost-sure termination guarantee on the settleable domain. The architecture above avoids that weakening by requiring pathwise protected progress.
+\section{Measuring creative productivity without confusing it with settlement}
+\emph{ATP Creativity I} proposes a fixed-budget experimental criterion separating verified discovery, structural novelty and target-relative proof scarcity. Let $D(c;p,K_j,T)$ be the probability of verified discovery within budget $T$, at creativity setting $c$, training exposure $p$ and information condition $K_j$. Let $\nu(P)\in[0,1]$ be the structural novelty of a normalized successful proof and define $N=\mathbb E[\nu(P)\mid\text{success}]$ when $D>0$. The unweighted yield is
+\[Y(c;p,K_j,T)=D\,N.\]
+Define $Y=0$ when $D=0$; equivalently $Y$ is the expectation of novelty multiplied by the success indicator, with failed runs assigned zero. This avoids an undefined conditional expectation at zero discovery probability. For an adaptive policy, replace the fixed setting $c$ by the entire prespecified adaptation rule and its initialization, and hold the same total budget across comparisons.
+
+The original paper also introduces a proof-counting envelope $B_F(\Gamma,m)$ and a scarcity factor $R_F(\Gamma,\varphi)=\log_2(B_F(\Gamma,m)/P_F^{\min}(\Gamma,\varphi))$, where $m$ is shortest proof length. When the finite combinatorial counts and envelope are valid, its weighted yield is $Y_F^*=Y R_F$. For example, the bound in that paper needs finite available initial choices and finitely many rule applications per selected premise tuple (or an explicitly counted parameterization). An axiom schema with infinitely many instances or a rule with an unconstrained formula parameter cannot simply be counted as one deterministic rule. This manuscript does not need that bound for the settlement theorem, and imports the scarcity measure only under its counting conditions. Proof novelty must also be defined on an explicit normalization of proof certificates, not inferred from syntactic padding.
+
+For fixed-budget tests, compare deterministic exploitation, randomized search, structured nonadaptive creativity and adaptive RWIP under the same checker, formal problem, initial library, information access and computational accounting. Distinguish creative-only successes from protected-enumeration successes when attributing effects. Assess structural novelty after verification. If previously accumulated knowledge differs across runs, either freeze it or explicitly model the training or transfer effect. The inverted-U creativity curve proposed in \emph{ATP Creativity I} is an empirical hypothesis, not a consequence of the principal theorem.
+\begin{proposition}[No efficiency claim from preservation]
+Theorems~\ref{thm:main} and \ref{thm:adaptive} alone imply no general reduction in settlement cost, even on a fixed settleable benchmark.
+\end{proposition}
+\begin{proof}
+Choose an effective creative policy that repeatedly proposes an invalid certificate and never finds a valid one. Under a periodic schedule reserving one in $m$ steps for protected search, settlement is obtained exclusively through the protected process. On a benchmark requiring $k$ protected steps, the hybrid uses $mk$ scheduled slots rather than $k$ baseline transitions if settlement occurs at the $k$th protected transition, before accounting for implementation overhead. All preservation assumptions are met. Hence they do not imply an improvement in cost.
+\end{proof}
+A separate self-improvement contract could accept a new policy only after a certified comparison under a specified cost criterion. Finite empirical trials could supply statistical evidence, not universal proof of improvement on all mathematical inputs. A finite exhaustive benchmark with a fixed finite budget and all relevant finite random choices enumerated (or an otherwise proved exact expectation) can yield an exact comparison on that benchmark, which still does not imply dominance outside it.
+\section{Independence, contradiction and unexpected settlements}
+The desired guarantee applies only when the conjecture is provable or refutable. This is not a concession that defeats the programme; it precisely defines the intended domain.
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}lX@{}}\toprule
+\textbf{Formal situation}&\textbf{Guaranteed pure RWIP behavior}\\\midrule
+$H\vdash C$&Finite positive settlement with certificate.\\
+$H\vdash\neg C$&Finite negative settlement with certificate.\\
+$H\nvdash C$, $H\nvdash\neg C$&No signed settlement; pure process runs indefinitely.\\
+Finite resource exhaustion&Report unresolved, not independent or false.\\
+Independence proved in metatheory $M$&Separate meta-level report, with an $M$-certificate and explicit assumptions.\\\bottomrule
+\end{tabularx}
+\end{center}
+\begin{theorem}[Limits of a total status classifier]\label{thm:limit}
+If $H$ has an undecidable theorem set and satisfies the consistency and effective-checking hypotheses, there is no total computable classifier correctly labeling every sentence as provable, refutable or independent of $H$. Moreover, $\Sset$ is computably enumerable but not decidable.
+\end{theorem}
+\begin{proof}
+A total correct classifier would decide theoremhood by accepting exactly its provable label. This contradicts the assumed undecidability of theoremhood. Enumerability of $\Sset$ follows by dovetailing the partial settlement process over all sentences, or enumerating proofs and their appropriate targets. If $\Sset$ were decidable, a theoremhood decider could first test membership: outside the domain answer no; inside the domain run Theorem~\ref{thm:main} and answer yes exactly for the positive sign. It would halt everywhere and contradict undecidability.
+\end{proof}
+The hypothesis of undecidable theoremhood matters: some formal theories have decidable theoremhood, and the same obstruction need not apply there. For sufficiently strong consistent effective arithmetic theories, classical incompleteness and undecidability results impose relevant limitations \cite{godel,church,turing}.
+
+A stronger metatheory can sometimes establish an independence claim about a weaker theory, but its certificate must be labeled in that metatheory. Such a finding is a legitimate additional discovery. It is not an $H$-proof or $H$-refutation, nor does it justify returning independence on every unsuccessful search. If $H$ is inconsistent the pure proof search may accept either sign; an external consistency proof is not implied by successful proof checking.
+\section{Reduced sovereign realization and the educational context}\label{sec:sovereign}
+The AMLD4.0 programme uses an explicit distinction between external mathematical construction and the native legality of operations in GBG+S. The research checkpoint \cite{checkpoint} records a reduced sovereign theory, retaining MOBILITY (M) and GRANT (G), unique sovereignty, an immutable BANK, STOP constraints, external consistency checks and finite histories. B11 is treated there as realized cross-system transfer functionality, not a third primitive in the reduced register.
+
+The proposed native realization of the worked example is as follows. A remote admissible system holds a finite educational package. M provides the permitted access; G authorizes the protected predeclared interpreter; the interpreter transports the package through an admissible cross-system transaction. The receiver checks returned certificates under the original target checker. The generator can then construct successive finite stages without requiring another oracle's answer to each query.
+\begin{proposition}[Conditional native transport]
+Assume a reduced host admits the above M/G sequence, a compatible interpreter with faithful finite transport, authorized activation, original-context verification, and all required sovereign guards. Then the external finite educational construction can be carried out in that host using the admitted transport and activation contract.
+\end{proposition}
+\begin{proof}
+The package to be transported is finite. The assumed interpreter faithfully delivers and installs it under the guards. Invoke its finite base constructor, and for any requested finite stage iterate its finite successor constructor. The original-context checker verifies the resulting certificates as required by the contract. Each chosen finite history is finite, and no additional primitive is invoked by this argument.
+\end{proof}
+This is explicitly a conditional transport theorem. The premises are not established merely by the existence of M and G, by the availability of a generic interpreter, or by the external truth-table construction. Native admission requires exact register-level proof of authorization, identity and certificate preservation, cumulative consistency, BANK immutability, STOP behavior, and finite execution. No actual sovereign transition or verifier receipt is reported. In particular, no assertion is made that M alone or G alone suffices, or that the full historical GBG+S manual follows from this reduced model.
+
+The same separation applies to RWIP itself: installing a fair search and protecting its verifier in a native sovereign host is a realizability problem in addition to the external existence theorem. Adaptive creativity may propose architectural changes, but the protected invariants must remain outside its unauthorized write authority.
+\section{An empirical sequel: medical mysteries}
+The author also raises the question of whether recursive what-if reasoning could help investigate difficult medical mysteries. This is a natural application to consider, but one must not transport the formal settlement theorem to empirical reality without changing the epistemic model.
+
+Medical diagnosis already involves iterative hypothesis generation, information gathering, interpretation and revision of a working diagnosis \cite{nas}. A medical version of RWIP might propose alternative explanatory hypotheses, identify expected findings under each hypothesis, compare these predictions with recorded evidence, and suggest discriminating observations for qualified clinicians to evaluate. Adaptive creativity could help expose an overlooked possibility or a premature assumption. It cannot guarantee that a correct diagnosis is identifiable from incomplete or noisy observations.
+\begin{example}[Observational indistinguishability]
+Let two distinct hypotheses $h_1,h_2$ induce the same \emph{joint distribution of the entire observable transcript} under a specified investigation plan, including any recorded choices in an adaptive plan. Then no decision rule using only that transcript and independent random bits can distinguish the hypotheses with certainty in both cases. Indeed, the input law is identical, so its pushforward through the decision rule is identical. A rule returning $h_1$ with probability one under $h_1$ cannot return $h_2$ with probability one under $h_2$. Equal individual observation marginals alone do not suffice: two fair bits may be perfectly correlated in one hypothesis and perfectly anticorrelated in the other. Additional discriminating evidence or assumptions are necessary.
+\end{example}
+In this setting the warrants would be evidence provenance, validated diagnostic reasoning, explicit uncertainty and clinician review, rather than formal proof of the patient's diagnosis. A safe protocol would preserve urgent-care escalation, avoid delaying needed care for recursive exploration, report uncertainty and competing explanations, and prohibit unsupported exclusion of serious conditions. It would not autonomously order tests or treatment. Clinical performance, calibration and patient safety would require independent validation. This proposal is not a diagnostic system and has not been clinically tested.
+
+A sequel, provisionally titled \emph{Recursive Counterfactual Discovery Under Empirical Uncertainty}, could formalize the distinction between proof, evidence and decision. Its principal research question would be whether adaptive counterfactual exploration adds useful diagnostic insight under controlled information and time constraints without increasing unsafe false reassurance. That question is not settled in this paper.
+\section{Conclusion and research register}
+The recursive question that began the investigation was simple: what if the conjecture is provable? The decisive answer is that a finite proof exists, and an effective, fair search can eventually find it. Creative questioning can coexist with that guarantee because verification and protected search do not depend on the quality of the creative strategy.
+
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}lX@{}}\toprule
+\textbf{Claim}&\textbf{Status and scope}\\\midrule
+Certified RWIP invariant&Proved under the stated context and checker contract.\\
+Principal settlement theorem&Proved as an existence theorem for effective, consistent $H$.\\
+Adaptive creativity preservation&Proved for protected, effective implementations.\\
+Creative scheduling freedom&Proved, including zero-density protected search.\\
+Uniform oracle expansion&Proved for the operational propositional construction.\\
+Teaching the generator&Conditional on the stated finite transfer contract.\\
+Native M/G and B11 realization&Conditional; exact host admission remains open.\\
+General proof-search speedup&Not established.\\
+Total independence classification&Impossible under the undecidability hypothesis.\\
+Medical application&Proposed sequel; no clinical validity or performance established.\\\bottomrule
+\end{tabularx}
+\end{center}
+
+The principles can be condensed into four statements: creativity determines exploration; verification determines what is accepted as formal knowledge; fairness guarantees eventual discovery of existing finite certificates; adaptive learning turns retained mathematical knowledge and search history into new investigative strategies. No claim of a universal speedup or unrestricted oraclehood is required.
+
+The central achievement is a mathematical foundation for a conjecture settler whose creative strategy may evolve without sacrificing its fundamental settlement guarantee. The next step is to develop and audit a concrete implementation that realizes these contracts, and to explore subsequent uses of the protocol without confusing their different settlement standards.
+\section*{Version 2 review note}
+The revision preserves the original six-step oracle-expansion investigation, settlement theorem, adaptive creativity vector, zero-density result, and empirical sequel. It makes the contextual proof-checking contract explicit, adds a recursive proof trace, specifies nonblocking task interleaving, separates scheduled-slot density from implementation cost, clarifies the deterministic partial-function notation, and corrects the observational indistinguishability hypothesis to equality of joint transcript laws. Native GBG+S admission, actual implementation, general speedup, and clinical validation remain open. The review is an internal mathematical and typesetting audit, not a claim of exhaustive error-freedom or independent verification.
+\begin{thebibliography}{9}
+\bibitem{creativity} B. Tenneson, \emph{ATP Creativity I: Isolating and Controlling Creativity in Automated Theorem Proving}, July 31, 2026, research manuscript, especially Sections 4--9 and 13.
+\bibitem{zipper} B. Tenneson, \emph{The Geometry of Reciprocal SIC Education: From Symmetric Difference to the Topological Zipper}, version 2, December 2026, research manuscript.
+\bibitem{checkpoint} B. Tenneson, \emph{AMLD4.0 Zipper Education Research Checkpoint 001}, December 14, 2026, internal research checkpoint.
+\bibitem{enderton} H. B. Enderton, \emph{A Mathematical Introduction to Logic}, 2nd ed., Academic Press, 2001.
+\bibitem{godel} K. G\"odel, ``\"Uber formal unentscheidbare S\"atze der Principia Mathematica und verwandter Systeme I,'' \emph{Monatshefte f\"ur Mathematik und Physik}, 38 (1931), 173--198.
+\bibitem{church} A. Church, ``An Unsolvable Problem of Elementary Number Theory,'' \emph{American Journal of Mathematics}, 58 (1936), 345--363.
+\bibitem{turing} A. M. Turing, ``On Computable Numbers, with an Application to the Entscheidungsproblem,'' \emph{Proceedings of the London Mathematical Society}, 42 (1936--1937), 230--265.
+\bibitem{nas} National Academies of Sciences, Engineering, and Medicine, \emph{Improving Diagnosis in Health Care}, National Academies Press, 2015, Chapter 2, \href{https://www.ncbi.nlm.nih.gov/books/NBK338593/}{The Diagnostic Process}.
+\end{thebibliography}
+\end{document}
